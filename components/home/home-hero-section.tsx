@@ -97,15 +97,28 @@ export function HomeHeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="select-none"
+          className="select-none flex flex-col items-center"
         >
-          <h1 className="text-4xl tracking-[0.14em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:text-6xl md:text-7xl lg:text-8xl">
-            <span className="font-extralight">INTERIOR</span>{" "}
-            <span className="font-bold">CONCEPTS</span>
+          <span className="mb-4 text-[10px] font-medium uppercase tracking-[0.55em] text-[#d4af37] sm:text-xs">
+            Architecture · Interior Design
+          </span>
+
+          <h1 className="flex flex-col items-center uppercase drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)]">
+            <span className="font-thin tracking-[0.32em] text-white/95 text-3xl leading-none sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+              INTERIOR
+            </span>
+            <span className="mt-2 font-black tracking-[0.06em] text-[#8E97A0] text-5xl leading-[0.9] sm:text-7xl md:text-8xl lg:text-[7.5rem]">
+              CONCEPTS
+            </span>
           </h1>
-          <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.45em] text-white/75 sm:text-xs">
-            Studio · Art Meets Design
-          </p>
+
+          <div className="mt-6 flex items-center gap-4">
+            <span className="h-px w-8 bg-[#d4af37]/70 sm:w-14" />
+            <p className="text-[10px] font-light uppercase tracking-[0.45em] text-white/80 sm:text-xs">
+              Studio · Art Meets Design
+            </p>
+            <span className="h-px w-8 bg-[#d4af37]/70 sm:w-14" />
+          </div>
         </motion.div>
 
         {/* Slide navigation controls when multiple hero images exist */}
