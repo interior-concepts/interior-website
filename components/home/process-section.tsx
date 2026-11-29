@@ -3,13 +3,7 @@
 import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
 import Link from "next/link"
-import { Noto_Serif_Bengali } from "next/font/google"
 import { ArrowRight, MessageSquare, Paintbrush, FileText, Hammer, CheckCheck } from "lucide-react"
-
-const notoSerifBengali = Noto_Serif_Bengali({
-  subsets: ["bengali"],
-  weight: ["400", "500", "600", "700"],
-})
 
 const processSteps = [
   {
@@ -90,7 +84,8 @@ export function ProcessSection() {
             initial={{ opacity: 0 }}
             animate={isHeaderInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className={`${notoSerifBengali.className} mt-3 text-base font-medium text-[#c89f2f] sm:text-lg`}
+            className="mt-3 text-base font-medium text-[#c89f2f] sm:text-lg"
+            style={{ fontFamily: "'Noto Serif Bengali', serif" }}
           >
             নকশা থেকে বাস্তবায়ন, প্রতিটি ধাপে যত্ন
           </motion.p>
