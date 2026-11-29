@@ -104,10 +104,10 @@ export function HomeHeroSection() {
           </span>
 
           <h1 className="flex flex-col items-center uppercase drop-shadow-[0_6px_30px_rgba(0,0,0,0.75)]">
-            <span className="font-thin tracking-[0.32em] text-white/95 text-3xl leading-none sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+            <span className="font-thin tracking-[0.32em] text-white/75 text-3xl leading-none sm:text-5xl md:text-6xl lg:text-[4.25rem]">
               INTERIOR
             </span>
-            <span className="mt-2 font-black tracking-[0.06em] text-[#8E97A0] text-5xl leading-[0.9] sm:text-7xl md:text-8xl lg:text-[7.5rem]">
+            <span className="mt-2 font-black tracking-[0.06em] text-white/90 text-5xl leading-[0.9] sm:text-7xl md:text-8xl lg:text-[7.5rem]">
               CONCEPTS
             </span>
           </h1>
