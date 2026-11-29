@@ -37,6 +37,11 @@ import {
   Sofa,
   CheckCheck,
   ShieldCheck,
+  Lock,
+  LogOut,
+  LayoutDashboard,
+  GripVertical,
+  EyeOff,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -49,6 +54,21 @@ import {
   resetProjectsToDefault,
 } from "@/lib/projects-data"
 
+// ─── Hardcoded admin credentials ────────────────────────────────────────────
+const ADMIN_USERNAME = "interiorconceptsstudio"
+const ADMIN_PASSWORD = "ics1234"
+const AUTH_KEY = "ics_admin_authed"
+
+// ─── Hero image type ─────────────────────────────────────────────────────────
+interface HeroImageRecord {
+  id: string
+  url: string
+  title: string | null
+  sortOrder: number
+  active: boolean
+  createdAt: string
+}
+
 interface BlobFile {
   url: string
   pathname: string
@@ -57,6 +77,44 @@ interface BlobFile {
 }
 
 export default function AdminSettingsPage() {
+  // ── Auth state ────────────────────────────────────────────────────────────
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [loginUsername, setLoginUsername] = useState("")
+  const [loginPassword, setLoginPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
+  const [loginError, setLoginError] = useState("")
+  const [isLoggingIn, setIsLoggingIn] = useState(false)
+
+  // On mount, check sessionStorage for existing auth
+  useEffect(() => {
+    if (typeof window !== "undefined" && sessionStorage.getItem(AUTH_KEY) === "true") {
+      setIsAuthenticated(true)
+    }
+  }, [])
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsLoggingIn(true)
+    setLoginError("")
+    setTimeout(() => {
+      if (loginUsername === ADMIN_USERNAME && loginPassword === ADMIN_PASSWORD) {
+        sessionStorage.setItem(AUTH_KEY, "true")
+        setIsAuthenticated(true)
+      } else {
+        setLoginError("Incorrect username or password. Please try again.")
+      }
+      setIsLoggingIn(false)
+    }, 600)
+  }
+
+  const handleLogout = () => {
+    sessionStorage.removeItem(AUTH_KEY)
+    setIsAuthenticated(false)
+    setLoginUsername("")
+    setLoginPassword("")
+  }
+
+  // ── Dashboard state ───────────────────────────────────────────────────────
   const [projects, setProjects] = useState<Project[]>([])
   const [searchQuery, setSearchQuery] = useState("")
   const [categoryFilter, setCategoryFilter] = useState("all")
@@ -71,6 +129,7 @@ export default function AdminSettingsPage() {
   const [uploadProgress, setUploadProgress] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const modalMultipleFileInputRef = useRef<HTMLInputElement>(null)
+  const heroFileInputRef = useRef<HTMLInputElement>(null)
 
   // Modal State for Create / Edit
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -78,8 +137,21 @@ export default function AdminSettingsPage() {
   const [isModalUploading, setIsModalUploading] = useState(false)
   const [manualPhotoUrl, setManualPhotoUrl] = useState("")
 
-  // Active Tab: Projects vs Blob Storage
-  const [activeTab, setActiveTab] = useState<"projects" | "blob">("projects")
+  // ── Hero Image state ──────────────────────────────────────────────────────
+  const [heroImages, setHeroImages] = useState<HeroImageRecord[]>([])
+  const [isLoadingHero, setIsLoadingHero] = useState(false)
+  const [isUploadingHero, setIsUploadingHero] = useState(false)
+  const [heroManualUrl, setHeroManualUrl] = useState("")
+  const [heroManualTitle, setHeroManualTitle] = useState("")
+  const [heroUploadTitle, setHeroUploadTitle] = useState("")
+  const [editingHero, setEditingHero] = useState<HeroImageRecord | null>(null)
+  const [editHeroUrl, setEditHeroUrl] = useState("")
+  const [editHeroTitle, setEditHeroTitle] = useState("")
+  const [isUpdatingHero, setIsUpdatingHero] = useState(false)
+  const heroReplaceFileInputRef = useRef<HTMLInputElement>(null)
+
+  // Active Tab: Projects vs Blob Storage vs Hero Images
+  const [activeTab, setActiveTab] = useState<"projects" | "blob" | "hero">("projects")
 
   // Form State
   const [formData, setFormData] = useState<{
@@ -109,9 +181,12 @@ export default function AdminSettingsPage() {
   })
 
   useEffect(() => {
-    fetchProjects()
-    fetchBlobs()
-  }, [])
+    if (isAuthenticated) {
+      fetchProjects()
+      fetchBlobs()
+      fetchHeroImages()
+    }
+  }, [isAuthenticated])
 
   const fetchProjects = async () => {
     try {
@@ -141,6 +216,180 @@ export default function AdminSettingsPage() {
       setErrorMsg("Failed to fetch Vercel Blob assets. Please check network connection.")
     } finally {
       setIsLoadingBlobs(false)
+    }
+  }
+
+  // ── Hero Image API helpers ─────────────────────────────────────────────────
+  const fetchHeroImages = async () => {
+    setIsLoadingHero(true)
+    try {
+      const res = await fetch("/api/hero-images?all=true", { cache: "no-store" })
+      const json = await res.json()
+      if (json.success) setHeroImages(json.data)
+    } catch (err) {
+      console.error("Failed to load hero images:", err)
+    } finally {
+      setIsLoadingHero(false)
+    }
+  }
+
+  const handleAddHeroByUrl = async () => {
+    const url = heroManualUrl.trim()
+    if (!url) return
+    try {
+      const res = await fetch("/api/hero-images", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url, title: heroManualTitle.trim() || null }),
+      })
+      if (res.ok) {
+        setHeroManualUrl("")
+        setHeroManualTitle("")
+        setSuccessMsg("Hero image added!")
+        await fetchHeroImages()
+      } else {
+        const e = await res.json()
+        setErrorMsg(e.error || "Failed to add hero image.")
+      }
+    } catch {
+      setErrorMsg("Network error while adding hero image.")
+    } finally {
+      setTimeout(() => setSuccessMsg(""), 4000)
+      setTimeout(() => setErrorMsg(""), 4000)
+    }
+  }
+
+  const handleHeroFileUpload = async (file: File) => {
+    if (!file) return
+    setIsUploadingHero(true)
+    try {
+      const form = new FormData()
+      form.append("file", file)
+      form.append("category", "hero")
+      form.append("title", heroUploadTitle || file.name)
+      const uploadRes = await fetch("/api/upload", { method: "POST", body: form })
+      if (!uploadRes.ok) {
+        const e = await uploadRes.json()
+        throw new Error(e.error || "Upload failed")
+      }
+      const { url } = await uploadRes.json()
+      // Now register it as a hero image
+      const addRes = await fetch("/api/hero-images", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url, title: heroUploadTitle || file.name }),
+      })
+      if (!addRes.ok) throw new Error("Uploaded but failed to register as hero image")
+      setHeroUploadTitle("")
+      setSuccessMsg(`"${file.name}" uploaded and added to Hero Section!`)
+      await fetchHeroImages()
+      await fetchBlobs()
+    } catch (err: any) {
+      setErrorMsg(err.message || "Hero upload failed.")
+    } finally {
+      setIsUploadingHero(false)
+      setTimeout(() => setSuccessMsg(""), 5000)
+      setTimeout(() => setErrorMsg(""), 5000)
+    }
+  }
+
+  const handleDeleteHeroImage = async (id: string) => {
+    if (!confirm("Remove this image from the Hero Section?")) return
+    try {
+      const res = await fetch(`/api/hero-images/${id}`, { method: "DELETE" })
+      if (res.ok) {
+        setHeroImages((prev) => prev.filter((h) => h.id !== id))
+        setSuccessMsg("Hero image removed.")
+      } else {
+        setErrorMsg("Failed to remove hero image.")
+      }
+    } catch {
+      setErrorMsg("Network error.")
+    } finally {
+      setTimeout(() => setSuccessMsg(""), 4000)
+      setTimeout(() => setErrorMsg(""), 4000)
+    }
+  }
+
+  const handleToggleHeroActive = async (img: HeroImageRecord) => {
+    try {
+      const res = await fetch(`/api/hero-images/${img.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ active: !img.active }),
+      })
+      if (res.ok) {
+        setHeroImages((prev) =>
+          prev.map((h) => (h.id === img.id ? { ...h, active: !h.active } : h))
+        )
+      }
+    } catch {
+      setErrorMsg("Failed to toggle image visibility.")
+      setTimeout(() => setErrorMsg(""), 4000)
+    }
+  }
+
+  const handleOpenEditHero = (img: HeroImageRecord) => {
+    setEditingHero(img)
+    setEditHeroUrl(img.url)
+    setEditHeroTitle(img.title || "")
+  }
+
+  const handleReplaceHeroFile = async (file: File) => {
+    if (!file) return
+    setIsUpdatingHero(true)
+    try {
+      const form = new FormData()
+      form.append("file", file)
+      form.append("category", "hero")
+      form.append("title", editHeroTitle || file.name)
+      const uploadRes = await fetch("/api/upload", { method: "POST", body: form })
+      if (!uploadRes.ok) {
+        const e = await uploadRes.json().catch(() => ({}))
+        throw new Error(e.error || "Upload failed")
+      }
+      const { url } = await uploadRes.json()
+      setEditHeroUrl(url)
+      setSuccessMsg(`Replacement image "${file.name}" uploaded. Click Save Changes to apply.`)
+      await fetchBlobs()
+    } catch (err: any) {
+      setErrorMsg(err.message || "Failed to upload replacement image.")
+    } finally {
+      setIsUpdatingHero(false)
+      setTimeout(() => setSuccessMsg(""), 4000)
+      setTimeout(() => setErrorMsg(""), 4000)
+    }
+  }
+
+  const handleSaveHeroEdit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!editingHero || !editHeroUrl.trim()) return
+    setIsUpdatingHero(true)
+    try {
+      const res = await fetch(`/api/hero-images/${editingHero.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: editHeroUrl.trim(),
+          title: editHeroTitle.trim() || null,
+        }),
+      })
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        throw new Error(err.error || "Failed to update hero image.")
+      }
+      const updated = await res.json()
+      setHeroImages((prev) =>
+        prev.map((h) => (h.id === editingHero.id ? updated : h))
+      )
+      setEditingHero(null)
+      setSuccessMsg("Hero image updated! Changes are now live on the Home Page.")
+    } catch (err: any) {
+      setErrorMsg(err.message || "Failed to update hero image.")
+    } finally {
+      setIsUpdatingHero(false)
+      setTimeout(() => setSuccessMsg(""), 4000)
+      setTimeout(() => setErrorMsg(""), 4000)
     }
   }
 
@@ -476,7 +725,110 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#071919] text-white pt-24 pb-28 font-sans selection:bg-[#a57c00] selection:text-white">
+    <main className="min-h-screen bg-[#071919] text-white font-sans selection:bg-[#a57c00] selection:text-white">
+      {/* ── LOGIN WALL ─────────────────────────────────────────────── */}
+      {!isAuthenticated && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060f0f]">
+          {/* glow blobs */}
+          <div className="pointer-events-none absolute left-1/4 top-0 h-[500px] w-[500px] rounded-full bg-[#a57c00]/10 blur-[120px]" />
+          <div className="pointer-events-none absolute bottom-0 right-1/4 h-[500px] w-[500px] rounded-full bg-[#0d3d3d]/40 blur-[120px]" />
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="relative w-full max-w-md mx-4 bg-[#091e1e] border border-[#a57c00]/30 rounded-3xl p-10 shadow-2xl"
+          >
+            {/* Logo */}
+            <div className="flex justify-center mb-8">
+              <Image
+                src="/Logo/interior-concept-logobg-removed.png"
+                alt="Interior Concepts Studio"
+                width={180}
+                height={60}
+                className="h-14 w-auto"
+              />
+            </div>
+
+            <div className="mb-8 text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#a57c00]/15 border border-[#a57c00]/30 text-[#e6c660] text-xs font-semibold uppercase tracking-widest mb-3">
+                <Lock className="w-3.5 h-3.5" />
+                Admin Access
+              </div>
+              <h1 className="font-serif text-3xl font-light text-white">Settings Login</h1>
+              <p className="text-white/50 text-sm mt-1">Interior Concepts Studio — Control Desk</p>
+            </div>
+
+            <form onSubmit={handleLogin} className="space-y-5">
+              <div>
+                <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-2">
+                  Username
+                </label>
+                <input
+                  type="text"
+                  autoComplete="username"
+                  required
+                  value={loginUsername}
+                  onChange={(e) => setLoginUsername(e.target.value)}
+                  placeholder="Enter username"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00] transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-white/70 uppercase tracking-wider mb-2">
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    required
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    placeholder="Enter password"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 pr-11 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00] transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((s) => !s)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {loginError && (
+                <motion.p
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="text-red-400 text-sm flex items-center gap-2"
+                >
+                  <Info className="w-4 h-4 shrink-0" />
+                  {loginError}
+                </motion.p>
+              )}
+
+              <Button
+                type="submit"
+                disabled={isLoggingIn}
+                className="w-full bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold py-3.5 rounded-xl shadow-lg transition-all mt-2 flex items-center justify-center gap-2"
+              >
+                {isLoggingIn ? (
+                  <><Loader2 className="w-4 h-4 animate-spin" /> Verifying...</>
+                ) : (
+                  <><ShieldCheck className="w-4 h-4" /> Login</>
+                )}
+              </Button>
+            </form>
+          </motion.div>
+        </div>
+      )}
+
+      {/* ── AUTHENTICATED DASHBOARD ────────────────────────────────── */}
+      {isAuthenticated && (
+      <div className="pt-24 pb-28 relative">
       {/* Subtle Background Glow Elements */}
       <div className="fixed top-0 left-1/4 w-[600px] h-[600px] bg-[#a57c00]/10 rounded-full blur-[140px] pointer-events-none -z-10" />
       <div className="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-[#0d3d3d]/40 rounded-full blur-[140px] pointer-events-none -z-10" />
@@ -487,9 +839,17 @@ export default function AdminSettingsPage() {
         <div className="relative border-b border-white/10 pb-10 mb-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#a57c00]/15 border border-[#a57c00]/30 text-[#e6c660] text-xs font-semibold uppercase tracking-widest">
-                <Sparkles className="w-3.5 h-3.5 text-[#a57c00]" />
-                <span>Interior Concepts Control Desk</span>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#a57c00]/15 border border-[#a57c00]/30 text-[#e6c660] text-xs font-semibold uppercase tracking-widest">
+                  <Sparkles className="w-3.5 h-3.5 text-[#a57c00]" />
+                  <span>Interior Concepts Control Desk</span>
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/50 hover:text-red-400 hover:border-red-500/40 text-xs font-medium transition-all"
+                >
+                  <LogOut className="w-3.5 h-3.5" /> Logout
+                </button>
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-light text-white tracking-tight">
                 Project & Asset Management
@@ -638,6 +998,18 @@ export default function AdminSettingsPage() {
           >
             <CloudUpload className="w-4 h-4 text-[#a57c00]" />
             <span>Media Library ({blobs.length})</span>
+          </button>
+
+          <button
+            onClick={() => { setActiveTab("hero"); fetchHeroImages() }}
+            className={`px-6 py-3 rounded-full text-sm font-medium transition-all flex items-center gap-2.5 ${
+              activeTab === "hero"
+                ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
+                : "bg-black/30 text-white/60 hover:text-white border border-white/5"
+            }`}
+          >
+            <LayoutDashboard className="w-4 h-4 text-[#a57c00]" />
+            <span>Hero Images ({heroImages.length})</span>
           </button>
         </div>
 
@@ -929,7 +1301,202 @@ export default function AdminSettingsPage() {
           </div>
         )}
 
+        {/* TAB 3: HERO IMAGES */}
+        {activeTab === "hero" && (
+          <div className="space-y-10">
+
+            {/* Info banner */}
+            <div className="p-5 rounded-2xl bg-[#0d3d3d]/60 border border-[#a57c00]/30 flex items-start gap-4">
+              <LayoutDashboard className="w-5 h-5 text-[#a57c00] mt-0.5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold text-white mb-1">Home Page Hero Section</p>
+                <p className="text-xs text-white/60 leading-relaxed">
+                  Visible images added here are displayed full-bleed in the public Home Page Hero Section. Upload new images, update/replace existing ones, toggle visibility, or remove them — changes reflect automatically on the public Home Page.
+                </p>
+              </div>
+            </div>
+
+            {/* Upload new hero image */}
+            <div className="bg-black/50 border border-white/10 rounded-3xl p-8 space-y-6">
+              <h2 className="font-serif text-2xl font-light text-white">Add Hero Image</h2>
+
+              {/* Upload from device */}
+              <div className="bg-white/5 border border-dashed border-white/20 hover:border-[#a57c00] rounded-2xl p-8 text-center transition-all">
+                <input
+                  type="file"
+                  ref={heroFileInputRef}
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0]
+                    if (f) handleHeroFileUpload(f)
+                    e.target.value = ""
+                  }}
+                />
+                <div className="max-w-sm mx-auto space-y-4">
+                  <div className="w-14 h-14 rounded-full bg-[#0d3d3d] border border-[#a57c00]/40 flex items-center justify-center mx-auto">
+                    <CloudUpload className="w-7 h-7 text-[#a57c00]" />
+                  </div>
+                  <div>
+                    <p className="text-white font-medium text-sm">Upload from your device</p>
+                    <p className="text-white/40 text-xs mt-1">JPG, PNG, WEBP — uploaded to Vercel Blob then added to Hero Section</p>
+                  </div>
+                  <input
+                    type="text"
+                    value={heroUploadTitle}
+                    onChange={(e) => setHeroUploadTitle(e.target.value)}
+                    placeholder="Optional label / caption"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                  />
+                  <Button
+                    onClick={() => heroFileInputRef.current?.click()}
+                    disabled={isUploadingHero}
+                    className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-8 py-3 rounded-full shadow-lg transition-all"
+                  >
+                    {isUploadingHero ? (
+                      <><Loader2 className="w-4 h-4 animate-spin mr-2" />Uploading…</>
+                    ) : (
+                      "Select Image"
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              {/* OR paste URL */}
+              <div className="space-y-3">
+                <p className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold">Or add by URL</p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    type="text"
+                    value={heroManualUrl}
+                    onChange={(e) => setHeroManualUrl(e.target.value)}
+                    placeholder="Paste image URL (from Blob library or any public URL)…"
+                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                  />
+                  <input
+                    type="text"
+                    value={heroManualTitle}
+                    onChange={(e) => setHeroManualTitle(e.target.value)}
+                    placeholder="Caption (optional)"
+                    className="w-full sm:w-48 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                  />
+                  <Button
+                    onClick={handleAddHeroByUrl}
+                    disabled={!heroManualUrl.trim()}
+                    className="bg-[#0d3d3d] border border-[#a57c00]/40 text-[#e6c660] hover:bg-[#1a5a5a] font-semibold text-sm px-6 py-3 rounded-xl transition-all shrink-0"
+                  >
+                    <Plus className="w-4 h-4 mr-1.5" /> Add
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Current hero images grid */}
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="font-serif text-2xl font-light text-white">
+                  Current Hero Images ({heroImages.length})
+                </h3>
+                <Button
+                  onClick={fetchHeroImages}
+                  disabled={isLoadingHero}
+                  className="bg-white/5 border border-white/10 text-white hover:bg-white/10 font-medium text-xs px-4 py-2.5 rounded-full transition-all flex items-center gap-2"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 text-[#a57c00] ${isLoadingHero ? "animate-spin" : ""}`} />
+                  Refresh
+                </Button>
+              </div>
+
+              {isLoadingHero ? (
+                <div className="py-20 text-center text-white/50 flex items-center justify-center gap-3">
+                  <Loader2 className="w-5 h-5 animate-spin text-[#a57c00]" />
+                  Loading hero images…
+                </div>
+              ) : heroImages.length === 0 ? (
+                <div className="py-20 text-center bg-black/30 rounded-3xl border border-white/10 space-y-3">
+                  <ImageIcon className="w-12 h-12 text-[#a57c00]/50 mx-auto" />
+                  <p className="text-white/50 text-sm">No hero images yet. Add images above to populate the Hero Section.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  {heroImages.map((img, index) => (
+                    <div
+                      key={img.id}
+                      className={`relative group bg-black/50 border rounded-2xl overflow-hidden transition-all shadow-lg ${
+                        img.active ? "border-white/10 hover:border-[#a57c00]/60" : "border-white/5 opacity-50"
+                      }`}
+                    >
+                      {/* Image preview */}
+                      <div className="relative aspect-video w-full overflow-hidden bg-black/60">
+                        <Image
+                          src={img.url}
+                          alt={img.title || `Hero image ${index + 1}`}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          unoptimized
+                        />
+                        {/* Order badge */}
+                        <div className="absolute top-2 left-2 bg-black/70 text-white/80 text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-white/10">
+                          Hero #{index + 1}
+                        </div>
+                        {!img.active && (
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/60">
+                            <span className="text-xs text-white/60 font-medium">Hidden</span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Info + actions */}
+                      <div className="p-4 space-y-3">
+                        {img.title && (
+                          <p className="text-xs text-white/70 truncate">{img.title}</p>
+                        )}
+                        <div className="flex items-center gap-2">
+                          {/* Toggle visibility */}
+                          <button
+                            onClick={() => handleToggleHeroActive(img)}
+                            title={img.active ? "Hide from hero" : "Show in hero"}
+                            className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-medium transition-all border ${
+                              img.active
+                                ? "bg-[#0d3d3d] border-[#a57c00]/30 text-[#e6c660] hover:bg-[#1a5a5a]"
+                                : "bg-white/5 border-white/10 text-white/50 hover:text-white"
+                            }`}
+                          >
+                            {img.active ? (
+                              <><Eye className="w-3.5 h-3.5" /> Visible</>
+                            ) : (
+                              <><EyeOff className="w-3.5 h-3.5" /> Hidden</>
+                            )}
+                          </button>
+                          {/* Edit / Change */}
+                          <button
+                            onClick={() => handleOpenEditHero(img)}
+                            className="p-2 rounded-full bg-white/5 border border-white/10 text-white/70 hover:text-[#e6c660] hover:border-[#a57c00]/50 transition-all"
+                            title="Change or update image"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </button>
+                          {/* Delete */}
+                          <button
+                            onClick={() => handleDeleteHeroImage(img.id)}
+                            className="p-2 rounded-full bg-white/5 border border-white/10 text-white/50 hover:text-red-400 hover:border-red-500/40 transition-all"
+                            title="Remove from Hero Section"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
       </div>
+      </div>
+      )}
 
       {/* CREATE / EDIT PROJECT MODAL WITH MULTI-PHOTO BLOB UPLOAD */}
       {isModalOpen && (
@@ -1225,6 +1792,123 @@ export default function AdminSettingsPage() {
                   className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-lg transition-all"
                 >
                   {editingProject ? "Save Changes" : "Create Project"}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* EDIT / CHANGE HERO IMAGE MODAL */}
+      {editingHero && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
+            onClick={() => setEditingHero(null)}
+          />
+
+          <div className="relative w-full max-w-xl bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-3xl p-6 md:p-8 shadow-2xl z-10">
+            <div className="flex items-center justify-between pb-5 border-b border-white/10 mb-6">
+              <div>
+                <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-1">
+                  Hero Image Editor
+                </span>
+                <h2 className="font-serif text-2xl font-light text-white">
+                  Change or Update Hero Image
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingHero(null)}
+                className="w-9 h-9 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 flex items-center justify-center transition-all"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveHeroEdit} className="space-y-5">
+              {editHeroUrl && (
+                <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black border border-white/10">
+                  <Image
+                    src={editHeroUrl}
+                    alt={editHeroTitle || "Hero preview"}
+                    fill
+                    className="object-cover"
+                    unoptimized
+                  />
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                  Replace With New Upload
+                </label>
+                <input
+                  type="file"
+                  ref={heroReplaceFileInputRef}
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0]
+                    if (f) handleReplaceHeroFile(f)
+                    e.target.value = ""
+                  }}
+                />
+                <Button
+                  type="button"
+                  onClick={() => heroReplaceFileInputRef.current?.click()}
+                  disabled={isUpdatingHero}
+                  className="w-full bg-white/5 border border-dashed border-white/25 hover:border-[#a57c00] text-white text-xs py-3 rounded-xl flex items-center justify-center gap-2"
+                >
+                  {isUpdatingHero ? (
+                    <><Loader2 className="w-4 h-4 animate-spin text-[#a57c00]" /> Uploading replacement...</>
+                  ) : (
+                    <><CloudUpload className="w-4 h-4 text-[#a57c00]" /> Upload Replacement Image</>
+                  )}
+                </Button>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                  Image URL *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={editHeroUrl}
+                  onChange={(e) => setEditHeroUrl(e.target.value)}
+                  placeholder="https://..."
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                  Caption / Label
+                </label>
+                <input
+                  type="text"
+                  value={editHeroTitle}
+                  onChange={(e) => setEditHeroTitle(e.target.value)}
+                  placeholder="Optional caption"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                <Button
+                  type="button"
+                  onClick={() => setEditingHero(null)}
+                  className="bg-white/5 border border-white/15 text-white/70 hover:text-white text-sm px-5 py-2.5 rounded-full"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={isUpdatingHero || !editHeroUrl.trim()}
+                  className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-7 py-2.5 rounded-full shadow-lg"
+                >
+                  Save Changes
                 </Button>
               </div>
             </form>

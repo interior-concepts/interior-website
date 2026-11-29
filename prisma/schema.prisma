@@ -73,3 +73,16 @@ model Project {
   @@index([featured])
   @@index([createdAt])
 }
+
+model HeroImage {
+  id        BigInt   @id @default(autoincrement())
+  url       String
+  title     String?
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([active, sortOrder])
+  @@index([createdAt])
+}
