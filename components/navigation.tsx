@@ -19,7 +19,11 @@ function NavLink({ href, children, className = "" }: { href: string; children: R
   return (
     <Link
       href={href}
-      className={`${className} ${isActive ? "text-[#a57c00]" : "text-black/80"} transition-colors`}
+      className={`${className} ${
+        isActive
+          ? "text-[#e6c660] font-medium"
+          : "text-white/90 hover:text-[#e6c660]"
+      } transition-colors drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]`}
       aria-current={isActive ? "page" : undefined}
     >
       {children}
@@ -31,7 +35,7 @@ export function DesktopNavigation() {
   return (
     <div className="hidden lg:flex lg:items-center lg:gap-8">
       {navItems.map((item) => (
-        <NavLink key={item.name} href={item.href} className="text-sm">
+        <NavLink key={item.name} href={item.href} className="text-sm tracking-wide">
           {item.name}
         </NavLink>
       ))}
@@ -41,23 +45,29 @@ export function DesktopNavigation() {
 
 export function MobileNavigation({ onClose }: { onClose?: () => void }) {
   const router = useRouter()
+  const pathname = usePathname() || "/"
 
   return (
-    <div className="lg:hidden py-4 border-t border-black/20">
+    <div className="lg:hidden rounded-2xl border border-white/10 bg-black/90 px-5 py-5 backdrop-blur-lg mb-4">
       <div className="flex flex-col gap-4">
-        {navItems.map((item) => (
-          <Link
-            key={item.name}
-            href={item.href}
-            className="text-sm text-black/80 hover:text-[#a57c00] transition-colors"
-            onClick={() => onClose?.()}
-          >
-            {item.name}
-          </Link>
-        ))}
+        {navItems.map((item) => {
+          const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={`text-sm transition-colors ${
+                isActive ? "text-[#e6c660] font-medium" : "text-white/90 hover:text-[#e6c660]"
+              }`}
+              onClick={() => onClose?.()}
+            >
+              {item.name}
+            </Link>
+          )
+        })}
 
         <Button
-          className="bg-[#a57c00] text-white rounded-full w-full mt-2"
+          className="mt-2 w-full rounded-full bg-[#c89f2f] text-black font-semibold hover:bg-[#e6c660]"
           onClick={() => {
             router.push("/contact")
             onClose?.()
