@@ -35,8 +35,8 @@ export default function HomePage() {
      
       <HomeHeroSection />
       <InspiredSection />
-      <ProcessSection />
       <TrustFiguresSection />
+      <ProcessSection />
       <ServicesSection />
       <ProjectSection />
       <AppointmentSection />
