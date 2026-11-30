@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { HomeHeroSection } from "@/components/home/home-hero-section"
+import { InspiredSection } from "@/components/home/inspired-section"
 import { AboutSection } from "@/components/home/about-section"
 import { ProcessSection } from "@/components/home/process-section"
 import { TrustFiguresSection } from "@/components/home/trust-figure-section"
@@ -42,6 +43,7 @@ export default function HomePage() {
       <FaqJsonLd />
      
       <HomeHeroSection />
+      <InspiredSection />
       <ProcessSection />
       <TrustFiguresSection />
       <ServicesSection />
