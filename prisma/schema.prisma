@@ -74,6 +74,21 @@ model Project {
   @@index([createdAt])
 }
 
+model ServiceCard {
+  id          BigInt   @id @default(autoincrement())
+  title       String
+  subtitle    String?
+  description String
+  href        String
+  imageUrl    String?
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([active, sortOrder])
+}
+
 model HeroImage {
   id        BigInt   @id @default(autoincrement())
   url       String

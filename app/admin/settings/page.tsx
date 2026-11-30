@@ -42,6 +42,7 @@ import {
   LayoutDashboard,
   GripVertical,
   EyeOff,
+  Briefcase,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -67,6 +68,20 @@ interface HeroImageRecord {
   sortOrder: number
   active: boolean
   createdAt: string
+}
+
+// ─── Service Card type ───────────────────────────────────────────────────────
+interface ServiceCardRecord {
+  id: string
+  title: string
+  subtitle: string | null
+  description: string
+  href: string
+  imageUrl: string | null
+  sortOrder: number
+  active: boolean
+  createdAt?: string
+  updatedAt?: string
 }
 
 interface BlobFile {
@@ -150,8 +165,32 @@ export default function AdminSettingsPage() {
   const [isUpdatingHero, setIsUpdatingHero] = useState(false)
   const heroReplaceFileInputRef = useRef<HTMLInputElement>(null)
 
-  // Active Tab: Projects vs Blob Storage vs Hero Images
-  const [activeTab, setActiveTab] = useState<"projects" | "blob" | "hero">("projects")
+  // ── Service Cards state ───────────────────────────────────────────────────
+  const [serviceCards, setServiceCards] = useState<ServiceCardRecord[]>([])
+  const [isLoadingServices, setIsLoadingServices] = useState(false)
+  const [editingServiceCard, setEditingServiceCard] = useState<ServiceCardRecord | null>(null)
+  const [editServiceTitle, setEditServiceTitle] = useState("")
+  const [editServiceSubtitle, setEditServiceSubtitle] = useState("")
+  const [editServiceDesc, setEditServiceDesc] = useState("")
+  const [editServiceHref, setEditServiceHref] = useState("")
+  const [editServiceImageUrl, setEditServiceImageUrl] = useState("")
+  const [isUpdatingService, setIsUpdatingService] = useState(false)
+  const serviceCardReplaceFileInputRef = useRef<HTMLInputElement>(null)
+  const [uploadingCardId, setUploadingCardId] = useState<string | null>(null)
+  const serviceDirectFileInputRef = useRef<HTMLInputElement>(null)
+  const [serviceDirectTargetId, setServiceDirectTargetId] = useState<string | null>(null)
+
+  // Modal to add new service card
+  const [isNewServiceModalOpen, setIsNewServiceModalOpen] = useState(false)
+  const [newServiceTitle, setNewServiceTitle] = useState("")
+  const [newServiceSubtitle, setNewServiceSubtitle] = useState("")
+  const [newServiceDesc, setNewServiceDesc] = useState("")
+  const [newServiceHref, setNewServiceHref] = useState("/services/residential")
+  const [newServiceImageUrl, setNewServiceImageUrl] = useState("")
+  const [isCreatingService, setIsCreatingService] = useState(false)
+
+  // Active Tab: Projects vs Blob Storage vs Hero Images vs Services
+  const [activeTab, setActiveTab] = useState<"projects" | "blob" | "hero" | "services">("projects")
 
   // Form State
   const [formData, setFormData] = useState<{
@@ -185,6 +224,7 @@ export default function AdminSettingsPage() {
       fetchProjects()
       fetchBlobs()
       fetchHeroImages()
+      fetchServiceCards()
     }
   }, [isAuthenticated])
 
@@ -388,6 +428,174 @@ export default function AdminSettingsPage() {
       setErrorMsg(err.message || "Failed to update hero image.")
     } finally {
       setIsUpdatingHero(false)
+      setTimeout(() => setSuccessMsg(""), 4000)
+      setTimeout(() => setErrorMsg(""), 4000)
+    }
+  }
+
+  // ── Service Cards API helpers ──────────────────────────────────────────────
+  const fetchServiceCards = async () => {
+    setIsLoadingServices(true)
+    try {
+      const res = await fetch("/api/service-cards?all=true", { cache: "no-store" })
+      const json = await res.json()
+      if (json.success && Array.isArray(json.data)) {
+        setServiceCards(json.data)
+      }
+    } catch (err) {
+      console.error("Failed to load service cards:", err)
+    } finally {
+      setIsLoadingServices(false)
+    }
+  }
+
+  const handleDirectServiceImageUpload = async (cardId: string, file: File) => {
+    if (!file || !cardId) return
+    setUploadingCardId(cardId)
+    try {
+      const form = new FormData()
+      form.append("file", file)
+      form.append("category", "services")
+      form.append("title", `service-${cardId}-${file.name}`)
+      const uploadRes = await fetch("/api/upload", { method: "POST", body: form })
+      if (!uploadRes.ok) {
+        const e = await uploadRes.json().catch(() => ({}))
+        throw new Error(e.error || "Failed to upload image")
+      }
+      const { url } = await uploadRes.json()
+
+      // Update card imageUrl
+      const patchRes = await fetch(`/api/service-cards/${cardId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imageUrl: url }),
+      })
+      if (!patchRes.ok) throw new Error("Image uploaded but failed to link to service card")
+      const updated = await patchRes.json()
+      setServiceCards((prev) => prev.map((c) => (c.id === cardId ? updated.data : c)))
+      setSuccessMsg(`Image uploaded & updated for service card!`)
+      await fetchBlobs()
+    } catch (err: any) {
+      setErrorMsg(err.message || "Service image upload failed.")
+    } finally {
+      setUploadingCardId(null)
+      setTimeout(() => setSuccessMsg(""), 4000)
+      setTimeout(() => setErrorMsg(""), 4000)
+    }
+  }
+
+  const handleToggleServiceActive = async (card: ServiceCardRecord) => {
+    try {
+      const res = await fetch(`/api/service-cards/${card.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ active: !card.active }),
+      })
+      if (res.ok) {
+        setServiceCards((prev) =>
+          prev.map((c) => (c.id === card.id ? { ...c, active: !c.active } : c))
+        )
+      }
+    } catch {
+      setErrorMsg("Failed to toggle service card visibility.")
+      setTimeout(() => setErrorMsg(""), 4000)
+    }
+  }
+
+  const handleDeleteServiceCard = async (id: string, title: string) => {
+    if (!confirm(`Delete "${title}" service card?`)) return
+    try {
+      const res = await fetch(`/api/service-cards/${id}`, { method: "DELETE" })
+      if (res.ok) {
+        setServiceCards((prev) => prev.filter((c) => c.id !== id))
+        setSuccessMsg(`"${title}" deleted successfully.`)
+      } else {
+        setErrorMsg("Failed to delete service card.")
+      }
+    } catch {
+      setErrorMsg("Network error.")
+    } finally {
+      setTimeout(() => setSuccessMsg(""), 4000)
+      setTimeout(() => setErrorMsg(""), 4000)
+    }
+  }
+
+  const handleOpenEditServiceModal = (card: ServiceCardRecord) => {
+    setEditingServiceCard(card)
+    setEditServiceTitle(card.title)
+    setEditServiceSubtitle(card.subtitle || "")
+    setEditServiceDesc(card.description)
+    setEditServiceHref(card.href)
+    setEditServiceImageUrl(card.imageUrl || "")
+  }
+
+  const handleSaveServiceEdit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!editingServiceCard) return
+    setIsUpdatingService(true)
+    try {
+      const res = await fetch(`/api/service-cards/${editingServiceCard.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: editServiceTitle.trim(),
+          subtitle: editServiceSubtitle.trim() || null,
+          description: editServiceDesc.trim(),
+          href: editServiceHref.trim(),
+          imageUrl: editServiceImageUrl.trim() || null,
+        }),
+      })
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        throw new Error(err.error || "Failed to update service card")
+      }
+      const updated = await res.json()
+      setServiceCards((prev) =>
+        prev.map((c) => (c.id === editingServiceCard.id ? updated.data : c))
+      )
+      setEditingServiceCard(null)
+      setSuccessMsg("Service card updated! Live immediately on Home Page.")
+    } catch (err: any) {
+      setErrorMsg(err.message || "Failed to update service card.")
+    } finally {
+      setIsUpdatingService(false)
+      setTimeout(() => setSuccessMsg(""), 4000)
+      setTimeout(() => setErrorMsg(""), 4000)
+    }
+  }
+
+  const handleCreateServiceCard = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!newServiceTitle.trim() || !newServiceDesc.trim()) return
+    setIsCreatingService(true)
+    try {
+      const res = await fetch("/api/service-cards", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: newServiceTitle.trim(),
+          subtitle: newServiceSubtitle.trim() || null,
+          description: newServiceDesc.trim(),
+          href: newServiceHref.trim() || "/services/residential",
+          imageUrl: newServiceImageUrl.trim() || null,
+        }),
+      })
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        throw new Error(err.error || "Failed to create service card")
+      }
+      setNewServiceTitle("")
+      setNewServiceSubtitle("")
+      setNewServiceDesc("")
+      setNewServiceHref("/services/residential")
+      setNewServiceImageUrl("")
+      setIsNewServiceModalOpen(false)
+      setSuccessMsg("New Service Card added!")
+      await fetchServiceCards()
+    } catch (err: any) {
+      setErrorMsg(err.message || "Failed to create service card.")
+    } finally {
+      setIsCreatingService(false)
       setTimeout(() => setSuccessMsg(""), 4000)
       setTimeout(() => setErrorMsg(""), 4000)
     }
@@ -1011,6 +1219,18 @@ export default function AdminSettingsPage() {
             <LayoutDashboard className="w-4 h-4 text-[#a57c00]" />
             <span>Hero Images ({heroImages.length})</span>
           </button>
+
+          <button
+            onClick={() => { setActiveTab("services"); fetchServiceCards() }}
+            className={`px-6 py-3 rounded-full text-sm font-medium transition-all flex items-center gap-2.5 ${
+              activeTab === "services"
+                ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
+                : "bg-black/30 text-white/60 hover:text-white border border-white/5"
+            }`}
+          >
+            <Briefcase className="w-4 h-4 text-[#a57c00]" />
+            <span>What We Offer ({serviceCards.length})</span>
+          </button>
         </div>
 
         {/* TAB 1: PORTFOLIO PROJECTS */}
@@ -1494,6 +1714,208 @@ export default function AdminSettingsPage() {
           </div>
         )}
 
+        {/* TAB 4: WHAT WE OFFER / SERVICES */}
+        {activeTab === "services" && (
+          <div className="space-y-10">
+            {/* Hidden direct file input */}
+            <input
+              type="file"
+              ref={serviceDirectFileInputRef}
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0]
+                if (f && serviceDirectTargetId) {
+                  handleDirectServiceImageUpload(serviceDirectTargetId, f)
+                }
+                e.target.value = ""
+              }}
+            />
+
+            {/* Info banner */}
+            <div className="p-5 rounded-2xl bg-[#0d3d3d]/60 border border-[#a57c00]/30 flex flex-col sm:flex-row items-start justify-between gap-4">
+              <div className="flex items-start gap-4">
+                <Briefcase className="w-5 h-5 text-[#a57c00] mt-0.5 shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-white mb-1">What We Offer Section Management</p>
+                  <p className="text-xs text-white/60 leading-relaxed">
+                    Manage service cards displayed in the public editorial section. Each card supports a custom uploaded photo (or fallback luxury gradient), title, subtitle, description, and link. Changes apply instantly to the public site.
+                  </p>
+                </div>
+              </div>
+              <Button
+                onClick={() => setIsNewServiceModalOpen(true)}
+                className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-xs px-5 py-2.5 rounded-full shadow-lg shrink-0 flex items-center gap-2"
+              >
+                <Plus className="w-4 h-4" /> Add Service Card
+              </Button>
+            </div>
+
+            {/* Service Cards Grid */}
+            <div className="bg-black/50 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                <div>
+                  <h2 className="font-serif text-2xl font-light text-white">Active Service Cards</h2>
+                  <p className="text-xs text-white/50 mt-1">Order and photos directly control the accordion cards on the Home Page</p>
+                </div>
+                <Button
+                  onClick={fetchServiceCards}
+                  disabled={isLoadingServices}
+                  className="bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 text-xs px-4 py-2 rounded-xl flex items-center gap-2"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${isLoadingServices ? "animate-spin text-[#a57c00]" : ""}`} />
+                  Refresh
+                </Button>
+              </div>
+
+              {isLoadingServices && serviceCards.length === 0 ? (
+                <div className="py-20 text-center">
+                  <Loader2 className="w-8 h-8 animate-spin text-[#a57c00] mx-auto mb-3" />
+                  <p className="text-sm text-white/50">Loading services...</p>
+                </div>
+              ) : serviceCards.length === 0 ? (
+                <div className="py-16 text-center bg-white/5 rounded-2xl border border-dashed border-white/10">
+                  <Briefcase className="w-10 h-10 text-white/30 mx-auto mb-3" />
+                  <p className="text-sm text-white/60">No service cards found.</p>
+                  <Button
+                    onClick={() => setIsNewServiceModalOpen(true)}
+                    className="mt-4 bg-[#a57c00] text-white text-xs px-5 py-2 rounded-full"
+                  >
+                    Create First Service Card
+                  </Button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {serviceCards.map((card, idx) => (
+                    <div
+                      key={card.id}
+                      className={`relative rounded-2xl border overflow-hidden transition-all flex flex-col justify-between ${
+                        card.active
+                          ? "bg-black/40 border-white/15 hover:border-[#a57c00]/50"
+                          : "bg-black/20 border-white/5 opacity-60"
+                      }`}
+                    >
+                      {/* Image Preview / Placeholder */}
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/60 group">
+                        {card.imageUrl ? (
+                          <Image
+                            src={card.imageUrl}
+                            alt={card.title}
+                            fill
+                            unoptimized
+                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#0d3d3d] to-black">
+                            <ImageIcon className="w-8 h-8 text-[#a57c00]/60 mb-2" />
+                            <p className="text-xs font-semibold text-white/80">Default Luxury Gradient</p>
+                            <p className="text-[10px] text-white/40 mt-1">No custom photo uploaded</p>
+                          </div>
+                        )}
+
+                        {/* Top badges */}
+                        <div className="absolute top-3 inset-x-3 flex items-center justify-between z-10">
+                          <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-bold text-[#e6c660] border border-white/10">
+                            #{idx + 1}
+                          </span>
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-medium backdrop-blur-md border ${
+                              card.active
+                                ? "bg-[#0d3d3d]/90 text-[#e6c660] border-[#a57c00]/40"
+                                : "bg-black/70 text-white/50 border-white/10"
+                            }`}
+                          >
+                            {card.active ? "Active on Home" : "Hidden"}
+                          </span>
+                        </div>
+
+                        {/* Quick hover upload overlay */}
+                        <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 p-4 z-20">
+                          <Button
+                            type="button"
+                            onClick={() => {
+                              setServiceDirectTargetId(card.id)
+                              serviceDirectFileInputRef.current?.click()
+                            }}
+                            disabled={uploadingCardId === card.id}
+                            className="bg-[#a57c00] hover:bg-[#c99a00] text-white text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5"
+                          >
+                            {uploadingCardId === card.id ? (
+                              <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading...</>
+                            ) : (
+                              <><CloudUpload className="w-3.5 h-3.5" /> {card.imageUrl ? "Replace Photo" : "Upload Photo"}</>
+                            )}
+                          </Button>
+                        </div>
+                      </div>
+
+                      {/* Card Content */}
+                      <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                          {card.subtitle && (
+                            <span className="text-[10px] uppercase font-bold tracking-widest text-[#a57c00] block mb-1">
+                              {card.subtitle}
+                            </span>
+                          )}
+                          <h3 className="font-serif text-lg font-medium text-white">{card.title}</h3>
+                          <p className="text-xs text-white/60 line-clamp-3 mt-2 leading-relaxed">
+                            {card.description}
+                          </p>
+                          <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#e6c660]/80">
+                            <ArrowRight className="w-3 h-3" />
+                            <span className="font-mono">{card.href}</span>
+                          </div>
+                        </div>
+
+                        {/* Actions */}
+                        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                          {/* Toggle visibility */}
+                          <button
+                            type="button"
+                            onClick={() => handleToggleServiceActive(card)}
+                            className={`text-xs px-3 py-1.5 rounded-full border transition-all flex items-center gap-1.5 ${
+                              card.active
+                                ? "bg-[#0d3d3d] border-[#a57c00]/30 text-[#e6c660] hover:bg-[#1a5a5a]"
+                                : "bg-white/5 border-white/10 text-white/50 hover:text-white"
+                            }`}
+                          >
+                            {card.active ? (
+                              <><Eye className="w-3.5 h-3.5" /> Visible</>
+                            ) : (
+                              <><EyeOff className="w-3.5 h-3.5" /> Hidden</>
+                            )}
+                          </button>
+
+                          <div className="flex items-center gap-1.5">
+                            {/* Edit */}
+                            <button
+                              type="button"
+                              onClick={() => handleOpenEditServiceModal(card)}
+                              className="p-2 rounded-full bg-white/5 border border-white/10 text-white/70 hover:text-[#e6c660] hover:border-[#a57c00]/50 transition-all"
+                              title="Edit card details or photo"
+                            >
+                              <Edit3 className="w-3.5 h-3.5" />
+                            </button>
+                            {/* Delete */}
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteServiceCard(card.id, card.title)}
+                              className="p-2 rounded-full bg-white/5 border border-white/10 text-white/50 hover:text-red-400 hover:border-red-500/40 transition-all"
+                              title="Delete service card"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
       </div>
       </div>
       )}
@@ -1909,6 +2331,316 @@ export default function AdminSettingsPage() {
                   className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-7 py-2.5 rounded-full shadow-lg"
                 >
                   Save Changes
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* EDIT SERVICE CARD MODAL */}
+      {editingServiceCard && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
+            onClick={() => setEditingServiceCard(null)}
+          />
+          <div className="relative w-full max-w-lg bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-3xl p-6 md:p-8 shadow-2xl z-10 my-8">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+              <div>
+                <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-0.5">
+                  Service Card #{editingServiceCard.id}
+                </span>
+                <h3 className="font-serif text-2xl font-light text-white">Edit Service</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingServiceCard(null)}
+                className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-all"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveServiceEdit} className="space-y-4">
+              {/* Photo preview and replace */}
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                  Service Photo
+                </label>
+                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-black/60 border border-white/10 mb-3">
+                  {editServiceImageUrl ? (
+                    <Image
+                      src={editServiceImageUrl}
+                      alt="Service preview"
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#0d3d3d] to-black">
+                      <ImageIcon className="w-8 h-8 text-[#a57c00]/60 mb-2" />
+                      <p className="text-xs font-semibold text-white/80">Using Default Luxury Gradient</p>
+                    </div>
+                  )}
+                </div>
+
+                <input
+                  type="file"
+                  ref={serviceCardReplaceFileInputRef}
+                  accept="image/*"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const f = e.target.files?.[0]
+                    if (f && editingServiceCard) {
+                      setIsUpdatingService(true)
+                      try {
+                        const form = new FormData()
+                        form.append("file", f)
+                        form.append("category", "services")
+                        form.append("title", `service-${editingServiceCard.id}-${f.name}`)
+                        const res = await fetch("/api/upload", { method: "POST", body: form })
+                        if (!res.ok) throw new Error("Upload failed")
+                        const { url } = await res.json()
+                        setEditServiceImageUrl(url)
+                        setSuccessMsg(`Uploaded "${f.name}". Click Save to apply.`)
+                        await fetchBlobs()
+                      } catch (err: any) {
+                        setErrorMsg(err.message || "Upload failed.")
+                      } finally {
+                        setIsUpdatingService(false)
+                        setTimeout(() => setSuccessMsg(""), 4000)
+                        setTimeout(() => setErrorMsg(""), 4000)
+                      }
+                    }
+                    e.target.value = ""
+                  }}
+                />
+
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    onClick={() => serviceCardReplaceFileInputRef.current?.click()}
+                    disabled={isUpdatingService}
+                    className="flex-1 bg-white/5 border border-dashed border-white/25 hover:border-[#a57c00] text-white text-xs py-2.5 rounded-xl flex items-center justify-center gap-2"
+                  >
+                    {isUpdatingService ? (
+                      <><Loader2 className="w-3.5 h-3.5 animate-spin text-[#a57c00]" /> Uploading...</>
+                    ) : (
+                      <><CloudUpload className="w-3.5 h-3.5 text-[#a57c00]" /> Upload New Photo</>
+                    )}
+                  </Button>
+                  {editServiceImageUrl && (
+                    <Button
+                      type="button"
+                      onClick={() => setEditServiceImageUrl("")}
+                      className="bg-white/5 border border-white/10 text-white/60 hover:text-red-400 text-xs px-3 rounded-xl"
+                      title="Clear photo (use gradient)"
+                    >
+                      Clear
+                    </Button>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                  Image URL (or upload above)
+                </label>
+                <input
+                  type="text"
+                  value={editServiceImageUrl}
+                  onChange={(e) => setEditServiceImageUrl(e.target.value)}
+                  placeholder="https://... (or leave empty for luxury gradient)"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                    Title *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={editServiceTitle}
+                    onChange={(e) => setEditServiceTitle(e.target.value)}
+                    placeholder="e.g. Residential Interior"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#a57c00]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                    Subtitle
+                  </label>
+                  <input
+                    type="text"
+                    value={editServiceSubtitle}
+                    onChange={(e) => setEditServiceSubtitle(e.target.value)}
+                    placeholder="e.g. Homes & Villas"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#a57c00]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                  Link Target (href) *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={editServiceHref}
+                  onChange={(e) => setEditServiceHref(e.target.value)}
+                  placeholder="/services/residential or /contact"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-[#a57c00]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                  Description *
+                </label>
+                <textarea
+                  required
+                  rows={3}
+                  value={editServiceDesc}
+                  onChange={(e) => setEditServiceDesc(e.target.value)}
+                  placeholder="Describe this service..."
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#a57c00] leading-relaxed"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+                <Button
+                  type="button"
+                  onClick={() => setEditingServiceCard(null)}
+                  className="bg-white/5 border border-white/15 text-white/70 hover:text-white text-xs px-5 py-2.5 rounded-full"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={isUpdatingService || !editServiceTitle.trim() || !editServiceDesc.trim()}
+                  className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-xs px-6 py-2.5 rounded-full shadow-lg"
+                >
+                  {isUpdatingService ? "Saving..." : "Save Changes"}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* CREATE NEW SERVICE CARD MODAL */}
+      {isNewServiceModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
+            onClick={() => setIsNewServiceModalOpen(false)}
+          />
+          <div className="relative w-full max-w-lg bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-3xl p-6 md:p-8 shadow-2xl z-10 my-8">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+              <div>
+                <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-0.5">
+                  Editorial Services
+                </span>
+                <h3 className="font-serif text-2xl font-light text-white">Add New Service</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsNewServiceModalOpen(false)}
+                className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-all"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateServiceCard} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                    Title *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={newServiceTitle}
+                    onChange={(e) => setNewServiceTitle(e.target.value)}
+                    placeholder="e.g. Furniture Design"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#a57c00]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                    Subtitle
+                  </label>
+                  <input
+                    type="text"
+                    value={newServiceSubtitle}
+                    onChange={(e) => setNewServiceSubtitle(e.target.value)}
+                    placeholder="e.g. Custom Fabrication"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#a57c00]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                  Link Target (href) *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newServiceHref}
+                  onChange={(e) => setNewServiceHref(e.target.value)}
+                  placeholder="/services/residential or /contact"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-[#a57c00]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                  Image URL (optional)
+                </label>
+                <input
+                  type="text"
+                  value={newServiceImageUrl}
+                  onChange={(e) => setNewServiceImageUrl(e.target.value)}
+                  placeholder="Paste URL or upload later from the card list"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
+                  Description *
+                </label>
+                <textarea
+                  required
+                  rows={3}
+                  value={newServiceDesc}
+                  onChange={(e) => setNewServiceDesc(e.target.value)}
+                  placeholder="Describe this service..."
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#a57c00] leading-relaxed"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+                <Button
+                  type="button"
+                  onClick={() => setIsNewServiceModalOpen(false)}
+                  className="bg-white/5 border border-white/15 text-white/70 hover:text-white text-xs px-5 py-2.5 rounded-full"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={isCreatingService || !newServiceTitle.trim() || !newServiceDesc.trim()}
+                  className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-xs px-6 py-2.5 rounded-full shadow-lg"
+                >
+                  {isCreatingService ? "Creating..." : "Create Service"}
                 </Button>
               </div>
             </form>
