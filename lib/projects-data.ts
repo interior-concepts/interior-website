@@ -26,7 +26,7 @@ export async function fetchProjectsFromDatabase(category?: string): Promise<Proj
       category && category !== "all"
         ? `/api/projects?category=${encodeURIComponent(category)}`
         : `/api/projects`
-    const res = await fetch(url, { cache: "no-store" })
+    const res = await fetch(url, { cache: "force-cache", next: { revalidate: 60 } })
     if (!res.ok) throw new Error("Failed to fetch projects")
     const data: Project[] = await res.json()
     if (Array.isArray(data)) {
@@ -55,9 +55,6 @@ export async function saveProjectToDatabase(projectData: Partial<Project>): Prom
     throw new Error(err.error || "Failed to save project to Neon database")
   }
   const saved: Project = await res.json()
-  if (typeof window !== "undefined") {
-    fetchProjectsFromDatabase()
-  }
   return saved
 }
 
@@ -68,9 +65,6 @@ export async function deleteProjectFromDatabase(id: number): Promise<boolean> {
   })
   if (!res.ok) {
     throw new Error("Failed to delete project from database")
-  }
-  if (typeof window !== "undefined") {
-    fetchProjectsFromDatabase()
   }
   return true
 }

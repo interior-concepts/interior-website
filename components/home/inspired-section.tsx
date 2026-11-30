@@ -255,10 +255,11 @@ export function InspiredSection() {
 
               {/* Image container */}
               <div
-                className="relative overflow-hidden"
                 style={{
+                  position: "relative",
                   width: "100%",
-                  aspectRatio: "4 / 3",
+                  paddingBottom: "75%", /* 4:3 ratio */
+                  overflow: "hidden",
                   zIndex: 1,
                   background: "#1a1a1a",
                 }}
@@ -266,12 +267,12 @@ export function InspiredSection() {
                 {/* Current image (Ken Burns) */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  key={`img-${currentIndex}`}
                   src={IMAGES[currentIndex].src}
                   alt={IMAGES[currentIndex].alt}
                   style={{
                     position: "absolute",
-                    inset: 0,
+                    top: "-5%",
+                    left: "-5%",
                     width: "110%",
                     height: "110%",
                     objectFit: "cover",
@@ -279,8 +280,7 @@ export function InspiredSection() {
                     opacity: isFading ? 0 : 1,
                     transition: `opacity ${FADE_DURATION}ms ease`,
                     animation: `kenBurns${currentIndex % 2 === 0 ? "A" : "B"} ${KEN_BURNS_DURATION + FADE_DURATION}ms ease-in-out forwards`,
-                    left: "-5%",
-                    top: "-5%",
+                    display: "block",
                   }}
                 />
 
@@ -288,12 +288,12 @@ export function InspiredSection() {
                 {nextIndex !== null && (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
-                    key={`img-next-${nextIndex}`}
                     src={IMAGES[nextIndex].src}
                     alt={IMAGES[nextIndex].alt}
                     style={{
                       position: "absolute",
-                      inset: 0,
+                      top: "-5%",
+                      left: "-5%",
                       width: "110%",
                       height: "110%",
                       objectFit: "cover",
@@ -301,8 +301,7 @@ export function InspiredSection() {
                       opacity: isFading ? 1 : 0,
                       transition: `opacity ${FADE_DURATION}ms ease`,
                       animation: `kenBurns${nextIndex % 2 === 0 ? "A" : "B"} ${KEN_BURNS_DURATION + FADE_DURATION}ms ease-in-out forwards`,
-                      left: "-5%",
-                      top: "-5%",
+                      display: "block",
                     }}
                   />
                 )}
