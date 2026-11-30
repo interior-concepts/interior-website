@@ -158,11 +158,11 @@ export function HomeHeroSection() {
       </div>
 
       {/* ── BOTTOM BAR: ORDER A PROJECT | SCROLL INDICATOR | PHONE + WHATSAPP ── */}
-      <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between px-6 pb-6 sm:px-10 sm:pb-8">
+      <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between px-4 pb-5 sm:px-10 sm:pb-8">
         {/* Bottom-left: ORDER A PROJECT */}
         <Link
           href="/contact"
-          className="inline-flex items-center justify-center rounded-full border border-white/25 bg-black/45 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white/90 backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-black sm:px-8 sm:py-3.5 sm:text-xs"
+          className="inline-flex items-center justify-center rounded-full border border-white/25 bg-black/45 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white/90 backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-black sm:px-8 sm:py-3.5 sm:text-xs sm:tracking-[0.2em]"
         >
           Order A Project
         </Link>
@@ -179,10 +179,10 @@ export function HomeHeroSection() {
         </button>
 
         {/* Bottom-right: Phone pill + WhatsApp icon */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <a
             href="tel:+8801334935532"
-            className="hidden items-center rounded-full border border-white/25 bg-black/45 px-6 py-3 text-xs font-medium tracking-wider text-white/90 backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-black sm:inline-flex sm:py-3.5"
+            className="hidden items-center rounded-full border border-white/25 bg-black/45 px-5 py-2.5 text-xs font-medium tracking-wider text-white/90 backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-black sm:inline-flex sm:px-6 sm:py-3.5"
           >
             +880 1334 935532
           </a>
@@ -191,9 +191,9 @@ export function HomeHeroSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-black"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-black sm:h-11 sm:w-11"
           >
-            <FaWhatsappIcon className="h-5 w-5" />
+            <FaWhatsappIcon className="h-4 w-4 sm:h-5 sm:w-5" />
           </a>
         </div>
       </div>
