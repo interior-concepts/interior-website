@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
 
 const IMAGES = [
   {
@@ -265,62 +264,47 @@ export function InspiredSection() {
                 }}
               >
                 {/* Current image (Ken Burns) */}
-                <div
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   key={`img-${currentIndex}`}
+                  src={IMAGES[currentIndex].src}
+                  alt={IMAGES[currentIndex].alt}
                   style={{
                     position: "absolute",
                     inset: 0,
+                    width: "110%",
+                    height: "110%",
+                    objectFit: "cover",
+                    objectPosition: "center",
                     opacity: isFading ? 0 : 1,
                     transition: `opacity ${FADE_DURATION}ms ease`,
-                    overflow: "hidden",
+                    animation: `kenBurns${currentIndex % 2 === 0 ? "A" : "B"} ${KEN_BURNS_DURATION + FADE_DURATION}ms ease-in-out forwards`,
+                    left: "-5%",
+                    top: "-5%",
                   }}
-                >
-                  <div
-                    style={{
-                      position: "absolute",
-                      inset: "-5%",
-                      animation: `kenBurns${currentIndex % 2 === 0 ? "A" : "B"} ${KEN_BURNS_DURATION + FADE_DURATION}ms ease-in-out forwards`,
-                    }}
-                  >
-                    <Image
-                      src={IMAGES[currentIndex].src}
-                      alt={IMAGES[currentIndex].alt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 55vw"
-                      style={{ objectFit: "cover", objectPosition: "center" }}
-                      priority={currentIndex === 0}
-                    />
-                  </div>
-                </div>
+                />
 
                 {/* Next image (crossfade in) */}
                 {nextIndex !== null && (
-                  <div
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
                     key={`img-next-${nextIndex}`}
+                    src={IMAGES[nextIndex].src}
+                    alt={IMAGES[nextIndex].alt}
                     style={{
                       position: "absolute",
                       inset: 0,
+                      width: "110%",
+                      height: "110%",
+                      objectFit: "cover",
+                      objectPosition: "center",
                       opacity: isFading ? 1 : 0,
                       transition: `opacity ${FADE_DURATION}ms ease`,
-                      overflow: "hidden",
+                      animation: `kenBurns${nextIndex % 2 === 0 ? "A" : "B"} ${KEN_BURNS_DURATION + FADE_DURATION}ms ease-in-out forwards`,
+                      left: "-5%",
+                      top: "-5%",
                     }}
-                  >
-                    <div
-                      style={{
-                        position: "absolute",
-                        inset: "-5%",
-                        animation: `kenBurns${nextIndex % 2 === 0 ? "A" : "B"} ${KEN_BURNS_DURATION + FADE_DURATION}ms ease-in-out forwards`,
-                      }}
-                    >
-                      <Image
-                        src={IMAGES[nextIndex].src}
-                        alt={IMAGES[nextIndex].alt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 55vw"
-                        style={{ objectFit: "cover", objectPosition: "center" }}
-                      />
-                    </div>
-                  </div>
+                  />
                 )}
 
                 {/* Subtle dark vignette overlay */}
