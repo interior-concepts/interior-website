@@ -36,7 +36,7 @@ export function InspiredSection() {
           observer.disconnect()
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.08 }
     )
     observer.observe(el)
     return () => observer.disconnect()
@@ -68,7 +68,7 @@ export function InspiredSection() {
     <section
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-[#faf9f6]"
-      style={{ minHeight: "100vh" }}
+      style={{ minHeight: "auto" }}
     >
       {/* Subtle vertical grid lines — architectural feel */}
       <div
