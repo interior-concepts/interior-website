@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
@@ -11,25 +11,35 @@ export function Header() {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 	const [isVisible, setIsVisible] = useState(true)
 	const [isScrolled, setIsScrolled] = useState(false)
-	const [lastScrollY, setLastScrollY] = useState(0)
+	const lastScrollY = useRef(0)
 
 	useEffect(() => {
+		lastScrollY.current = window.scrollY
+		setIsScrolled(window.scrollY > 40)
+
 		const handleScroll = () => {
-			const currentScrollY = window.scrollY
+			const currentScrollY = Math.max(0, window.scrollY)
+			const delta = currentScrollY - lastScrollY.current
+
 			setIsScrolled(currentScrollY > 40)
 
-			if (currentScrollY > lastScrollY && currentScrollY > 100) {
+			if (currentScrollY <= 10) {
+				setIsVisible(true)
+			} else if (delta > 4 && currentScrollY > 20) {
+				// Scrolling down -> hide header
 				setIsVisible(false)
-			} else {
+				setMobileMenuOpen(false)
+			} else if (delta < -4) {
+				// Scrolling up -> show header
 				setIsVisible(true)
 			}
-			setLastScrollY(currentScrollY)
+
+			lastScrollY.current = currentScrollY
 		}
 
-		handleScroll()
 		window.addEventListener("scroll", handleScroll, { passive: true })
 		return () => window.removeEventListener("scroll", handleScroll)
-	}, [lastScrollY])
+	}, [])
 
 	return (
 		<header
