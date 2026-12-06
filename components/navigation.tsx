@@ -13,17 +13,33 @@ const navItems = [
   { name: "Contact", href: "/contact" },
 ]
 
-function NavLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
+function NavLink({
+  href,
+  children,
+  className = "",
+  isAboutPage = false,
+}: {
+  href: string
+  children: React.ReactNode
+  className?: string
+  isAboutPage?: boolean
+}) {
   const pathname = usePathname() || "/"
   const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href)
-  return (
-    <Link
-      href={href}
-      className={`${className} ${
+  const colorClasses = isAboutPage
+    ? isActive
+      ? "text-black font-semibold"
+      : "text-black hover:text-black/70"
+    : `${
         isActive
           ? "text-[#e6c660] font-medium"
           : "text-white/90 hover:text-[#e6c660]"
-      } transition-colors drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]`}
+      } drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]`
+
+  return (
+    <Link
+      href={href}
+      className={`${className} ${colorClasses} transition-colors`}
       aria-current={isActive ? "page" : undefined}
     >
       {children}
@@ -31,11 +47,11 @@ function NavLink({ href, children, className = "" }: { href: string; children: R
   )
 }
 
-export function DesktopNavigation() {
+export function DesktopNavigation({ isAboutPage = false }: { isAboutPage?: boolean }) {
   return (
     <div className="hidden lg:flex lg:items-center lg:gap-8">
       {navItems.map((item) => (
-        <NavLink key={item.name} href={item.href} className="text-sm tracking-wide">
+        <NavLink key={item.name} href={item.href} className="text-sm tracking-wide" isAboutPage={isAboutPage}>
           {item.name}
         </NavLink>
       ))}

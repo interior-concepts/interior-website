@@ -3,11 +3,14 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { DesktopNavigation, MobileNavigation } from "@/components/navigation"
 
 export function Header() {
+	const pathname = usePathname() || "/"
+	const isAboutPage = pathname === "/about" || pathname.startsWith("/about/")
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 	const [isVisible, setIsVisible] = useState(true)
 	const [isScrolled, setIsScrolled] = useState(false)
@@ -47,7 +50,9 @@ export function Header() {
 				isVisible ? "translate-y-0" : "-translate-y-full"
 			} ${
 				isScrolled
-					? "bg-black/75 backdrop-blur-md border-b border-white/10"
+					? isAboutPage
+						? "bg-white/85 backdrop-blur-md border-b border-black/10"
+						: "bg-black/75 backdrop-blur-md border-b border-white/10"
 					: "bg-transparent border-b border-transparent"
 			}`}
 		>
@@ -55,21 +60,33 @@ export function Header() {
 				<div className="flex h-20 items-center justify-between">
 					<Link href="/" className="flex items-center">
 						<Image
-							src="/Logo/interior-concept-logo-dark-removebg-preview.png"
+							src={
+								isAboutPage
+									? "/Logo/interior-concept-logobg-removed.png"
+									: "/Logo/interior-concept-logo-dark-removebg-preview.png"
+							}
 							alt="Interior Concepts Studio"
 							width={220}
 							height={72}
 							priority
-							className="h-12 w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+							className={`h-12 w-auto ${
+								isAboutPage ? "" : "drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+							}`}
 						/>
 					</Link>
 
 					{/* Desktop Navigation */}
-					<DesktopNavigation />
+					<DesktopNavigation isAboutPage={isAboutPage} />
 
 					<div className="hidden lg:block">
 						<Link href="/contact">
-							<Button className="rounded-full border border-white/25 bg-black/35 px-6 text-white backdrop-blur-md transition-all hover:border-[#e6c660] hover:bg-[#e6c660] hover:text-black">
+							<Button
+								className={
+									isAboutPage
+										? "rounded-full border border-black/25 bg-black/5 px-6 text-black backdrop-blur-md transition-all hover:border-[#e6c660] hover:bg-[#e6c660] hover:text-black"
+										: "rounded-full border border-white/25 bg-black/35 px-6 text-white backdrop-blur-md transition-all hover:border-[#e6c660] hover:bg-[#e6c660] hover:text-black"
+								}
+							>
 								Contact Us
 							</Button>
 						</Link>
@@ -79,13 +96,17 @@ export function Header() {
 					<button
 						type="button"
 						aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-						className="lg:hidden rounded-full p-2 text-white transition-colors hover:bg-white/10"
+						className={`lg:hidden rounded-full p-2 transition-colors ${
+							isAboutPage
+								? "text-black hover:bg-black/10"
+								: "text-white hover:bg-white/10"
+						}`}
 						onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
 					>
 						{mobileMenuOpen ? (
-							<X className="h-6 w-6 text-white" />
+							<X className={`h-6 w-6 ${isAboutPage ? "text-black" : "text-white"}`} />
 						) : (
-							<Menu className="h-6 w-6 text-white" />
+							<Menu className={`h-6 w-6 ${isAboutPage ? "text-black" : "text-white"}`} />
 						)}
 					</button>
 				</div>
