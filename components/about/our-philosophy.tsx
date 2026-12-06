@@ -100,41 +100,59 @@ export function OurPhilosophy() {
           className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
           preserveAspectRatio="none"
         >
+          <defs>
+            <linearGradient id="phil-arc-1" x1="160" y1="250" x2="295" y2="130" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#171717" stopOpacity="0.5" />
+              <stop offset="65%" stopColor="#171717" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#171717" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="phil-arc-2" x1="1030" y1="190" x2="1085" y2="285" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#171717" stopOpacity="0.5" />
+              <stop offset="65%" stopColor="#171717" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#171717" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="phil-arc-3" x1="660" y1="535" x2="845" y2="545" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#171717" stopOpacity="0.5" />
+              <stop offset="65%" stopColor="#171717" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#171717" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="phil-arc-4" x1="595" y1="555" x2="595" y2="615" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#171717" stopOpacity="0.45" />
+              <stop offset="70%" stopColor="#171717" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#171717" stopOpacity="0" />
+            </linearGradient>
+          </defs>
           <motion.path
-            d="M 145 255 Q 230 225 295 145"
-            stroke="#171717"
-            strokeWidth="1.2"
-            strokeOpacity="0.45"
+            d="M 160 250 Q 250 220 295 130"
+            stroke="url(#phil-arc-1)"
+            strokeWidth="1.25"
             strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
             transition={{ duration: 0.9, delay: 0.35 }}
           />
           <motion.path
-            d="M 1030 165 Q 1035 245 1095 305"
-            stroke="#171717"
-            strokeWidth="1.2"
-            strokeOpacity="0.45"
+            d="M 1030 190 Q 1055 245 1085 285"
+            stroke="url(#phil-arc-2)"
+            strokeWidth="1.25"
             strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
             transition={{ duration: 0.9, delay: 0.45 }}
           />
           <motion.path
-            d="M 650 535 Q 760 515 860 540"
-            stroke="#171717"
-            strokeWidth="1.2"
-            strokeOpacity="0.45"
+            d="M 660 535 Q 755 520 845 545"
+            stroke="url(#phil-arc-3)"
+            strokeWidth="1.25"
             strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
             transition={{ duration: 0.9, delay: 0.55 }}
           />
           <motion.path
-            d="M 595 570 L 595 615"
-            stroke="#171717"
-            strokeWidth="1.2"
-            strokeOpacity="0.4"
+            d="M 595 555 L 595 615"
+            stroke="url(#phil-arc-4)"
+            strokeWidth="1.25"
             strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
@@ -179,7 +197,7 @@ export function OurPhilosophy() {
             initial={{ opacity: 0, y: 10 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.45 }}
-            className="mb-3 block text-xs font-semibold uppercase tracking-[0.3em] text-[#c89f2f]"
+            className="mb-2 block text-xs font-semibold uppercase tracking-[0.3em] text-[#c89f2f] sm:text-sm"
           >
             Our Philosophy
           </motion.span>
@@ -188,22 +206,21 @@ export function OurPhilosophy() {
             initial={{ opacity: 0, y: 16 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="font-serif text-3xl font-medium leading-[1.15] tracking-tight text-neutral-900 sm:text-5xl lg:text-[52px]"
+            className="font-serif text-3xl font-light leading-tight text-neutral-900 sm:text-4xl lg:text-5xl"
           >
-            Principles that shape
-            <br />
-            every space we craft.
+            Principles That Shape{" "}
+            <span className="italic text-[#c89f2f]">Every Space</span>
           </motion.h2>
 
           {/* 3-Column Statements */}
-          <div className="mt-10 grid grid-cols-1 gap-6 text-left sm:grid-cols-3 sm:gap-8 sm:text-center">
+          <div className="mt-8 grid grid-cols-1 gap-6 text-left sm:grid-cols-3 sm:gap-8 sm:text-center">
             {philosophyStatements.map((item, idx) => (
               <motion.p
                 key={item.id}
                 initial={{ opacity: 0, y: 14 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.2 + idx * 0.1 }}
-                className="font-mono text-xs leading-relaxed text-neutral-700 sm:text-[13px]"
+                className="text-sm leading-relaxed text-neutral-600 sm:text-base"
               >
                 {item.text}
               </motion.p>
