@@ -1,118 +1,236 @@
 "use client"
 
 import { useRef } from "react"
+import Image from "next/image"
 import { motion, useInView } from "framer-motion"
-import { Compass, ShieldCheck, Leaf, HeartHandshake } from "lucide-react"
 
-const philosophyCards = [
+const philosophyStatements = [
   {
-    number: "01",
-    icon: Compass,
-    title: "Purposeful Elegance",
-    description: "Harmonizing timeless aesthetic beauty with intuitive functionality.",
+    id: "01",
+    text: "Purposeful elegance crafted with timeless beauty and intuitive function.",
   },
   {
-    number: "02",
-    icon: ShieldCheck,
-    title: "Artisanal Quality",
-    description: "Master craftsmanship and precision engineering in every detail.",
+    id: "02",
+    text: "Artisanal quality backed by precision engineering and trusted global brands.",
   },
   {
-    number: "03",
-    icon: Leaf,
-    title: "Sustainable Living",
-    description: "Eco-conscious, non-toxic materials for lasting wellness.",
+    id: "03",
+    text: "Sustainable materials and complete budgetary clarity from day one.",
+  },
+]
+
+const floatingBrands = [
+  {
+    name: "Blum",
+    src: "/Blum-logo-brand.webp",
+    positionClass: "lg:top-[6%] lg:left-[24%]",
+    rotateClass: "-rotate-6",
+    delay: 0.05,
+    badge: "Hardware",
+    badgeColor: "bg-[#c89f2f] text-black",
   },
   {
-    number: "04",
-    icon: HeartHandshake,
-    title: "Transparent Trust",
-    description: "Open communication and complete budgetary clarity from day one.",
+    name: "Hafele",
+    src: "/hafele-logo-brand.png",
+    positionClass: "lg:top-[8%] lg:right-[34%]",
+    rotateClass: "rotate-6",
+    delay: 0.12,
+    badge: "Fittings",
+    badgeColor: "bg-neutral-900 text-white",
+  },
+  {
+    name: "Hettich",
+    src: "/hettich-logo-brand.png",
+    positionClass: "lg:top-[16%] lg:right-[12%]",
+    rotateClass: "rotate-12",
+    delay: 0.18,
+  },
+  {
+    name: "Greenlam",
+    src: "/Greenlam-Logo-brand.png",
+    positionClass: "lg:top-[38%] lg:left-[5%]",
+    rotateClass: "-rotate-12",
+    delay: 0.24,
+  },
+  {
+    name: "Bosch",
+    src: "/bosch-logo-brand.png",
+    positionClass: "lg:top-[48%] lg:right-[5%]",
+    rotateClass: "-rotate-6",
+    delay: 0.3,
+    badge: "Precision",
+    badgeColor: "bg-[#c89f2f] text-black",
+  },
+  {
+    name: "Siemens",
+    src: "/siemens.png",
+    positionClass: "lg:bottom-[10%] lg:left-[22%]",
+    rotateClass: "rotate-6",
+    delay: 0.36,
+  },
+  {
+    name: "Bosch Home",
+    src: "/bosch-brand-logo-simple.jpg",
+    positionClass: "lg:bottom-[8%] lg:right-[24%]",
+    rotateClass: "-rotate-6",
+    delay: 0.42,
+    badge: "Trusted",
+    badgeColor: "bg-neutral-900 text-white",
   },
 ]
 
 export function OurPhilosophy() {
-  const headerRef = useRef<HTMLDivElement>(null)
-  const isHeaderInView = useInView(headerRef, { once: true })
-  const cardsRef = useRef<HTMLDivElement>(null)
-  const isCardsInView = useInView(cardsRef, { once: true, margin: "-60px" })
+  const sectionRef = useRef<HTMLElement>(null)
+  const isInView = useInView(sectionRef, { once: true, margin: "-80px" })
 
   return (
-    <section className="relative overflow-hidden bg-[#faf9f6] py-20 lg:py-28">
-      {/* Subtle top gold divider */}
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-white py-24 lg:py-36"
+    >
+      {/* Subtle top divider */}
       <div className="pointer-events-none absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#c89f2f]/30 to-transparent" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 xl:px-16">
-        
-        {/* Header */}
-        <div ref={headerRef} className="mx-auto mb-16 max-w-2xl text-center">
+      <div className="relative mx-auto max-w-6xl px-6 lg:min-h-[620px] lg:px-10 flex flex-col justify-center">
+        {/* Curved SVG connector arcs (desktop) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 620"
+          fill="none"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+          preserveAspectRatio="none"
+        >
+          <motion.path
+            d="M 145 255 Q 230 225 295 145"
+            stroke="#171717"
+            strokeWidth="1.2"
+            strokeOpacity="0.45"
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
+            transition={{ duration: 0.9, delay: 0.35 }}
+          />
+          <motion.path
+            d="M 1030 165 Q 1035 245 1095 305"
+            stroke="#171717"
+            strokeWidth="1.2"
+            strokeOpacity="0.45"
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
+            transition={{ duration: 0.9, delay: 0.45 }}
+          />
+          <motion.path
+            d="M 650 535 Q 760 515 860 540"
+            stroke="#171717"
+            strokeWidth="1.2"
+            strokeOpacity="0.45"
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
+            transition={{ duration: 0.9, delay: 0.55 }}
+          />
+          <motion.path
+            d="M 595 570 L 595 615"
+            stroke="#171717"
+            strokeWidth="1.2"
+            strokeOpacity="0.4"
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
+            transition={{ duration: 0.7, delay: 0.65 }}
+          />
+        </svg>
+
+        {/* Floating Brand Tiles (Desktop absolute positioning) */}
+        <div className="hidden lg:block">
+          {floatingBrands.map((brand) => (
+            <motion.div
+              key={brand.name}
+              initial={{ opacity: 0, scale: 0.85, y: 14 }}
+              animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
+              transition={{ duration: 0.55, delay: brand.delay, ease: "easeOut" }}
+              whileHover={{ scale: 1.08, rotate: 0 }}
+              className={`absolute z-10 ${brand.positionClass} ${brand.rotateClass} transition-transform duration-300`}
+            >
+              <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-neutral-100 bg-white p-3 shadow-[0_14px_34px_rgba(0,0,0,0.09)]">
+                <Image
+                  src={brand.src}
+                  alt={brand.name}
+                  width={64}
+                  height={64}
+                  className="h-full w-full object-contain"
+                />
+                {brand.badge && (
+                  <span
+                    className={`absolute -top-2.5 -right-3 rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide shadow-sm ${brand.badgeColor}`}
+                  >
+                    {brand.badge}
+                  </span>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Center Editorial Content */}
+        <div className="relative z-20 mx-auto max-w-3xl text-center">
           <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="mb-2 block text-xs font-semibold uppercase tracking-[0.3em] text-[#c89f2f] sm:text-sm"
+            initial={{ opacity: 0, y: 10 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.45 }}
+            className="mb-3 block text-xs font-semibold uppercase tracking-[0.3em] text-[#c89f2f]"
           >
             Our Philosophy
           </motion.span>
+
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
-            animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-serif text-3xl font-light leading-tight text-neutral-900 sm:text-4xl lg:text-5xl"
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="font-serif text-3xl font-medium leading-[1.15] tracking-tight text-neutral-900 sm:text-5xl lg:text-[52px]"
           >
-            Principles That Shape <span className="italic text-[#c89f2f]">Every Space</span>
+            Principles that shape
+            <br />
+            every space we craft.
           </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base"
-          >
-            Curating environments that reflect identity, purpose, and enduring quality.
-          </motion.p>
-        </div>
 
-        {/* 4 Cards Grid */}
-        <div ref={cardsRef} className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {philosophyCards.map((card, index) => {
-            const Icon = card.icon
-            return (
-              <motion.div
-                key={card.number}
-                initial={{ opacity: 0, y: 24 }}
-                animate={isCardsInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
-                className="group relative flex flex-col justify-between rounded-2xl border border-neutral-200/80 bg-white p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#c89f2f] hover:shadow-xl lg:p-8"
+          {/* 3-Column Statements */}
+          <div className="mt-10 grid grid-cols-1 gap-6 text-left sm:grid-cols-3 sm:gap-8 sm:text-center">
+            {philosophyStatements.map((item, idx) => (
+              <motion.p
+                key={item.id}
+                initial={{ opacity: 0, y: 14 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5, delay: 0.2 + idx * 0.1 }}
+                className="font-mono text-xs leading-relaxed text-neutral-700 sm:text-[13px]"
               >
-                <div>
-                  {/* Top Row: Icon + Number */}
-                  <div className="mb-6 flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#c89f2f]/30 bg-neutral-50 text-[#c89f2f] shadow-sm transition-colors duration-400 group-hover:border-[#c89f2f] group-hover:bg-[#c89f2f] group-hover:text-black">
-                      <Icon className="h-5 w-5" strokeWidth={1.75} />
-                    </div>
-                    <span className="font-serif text-3xl font-light text-neutral-300 transition-colors duration-300 group-hover:text-[#c89f2f]">
-                      {card.number}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="mb-3 font-serif text-xl font-medium text-neutral-900 lg:text-2xl">
-                    {card.title}
-                  </h3>
-
-                  {/* Concise Description */}
-                  <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
-                    {card.description}
-                  </p>
-                </div>
-
-                {/* Bottom hover accent line */}
-                <div className="mt-8 h-0.5 w-8 bg-neutral-200 transition-all duration-500 group-hover:w-full group-hover:bg-[#c89f2f]" />
-              </motion.div>
-            )
-          })}
+                {item.text}
+              </motion.p>
+            ))}
+          </div>
         </div>
 
+        {/* Mobile / Tablet Brand Grid */}
+        <div className="mt-12 grid grid-cols-3 gap-4 sm:grid-cols-4 lg:hidden">
+          {floatingBrands.map((brand, idx) => (
+            <motion.div
+              key={brand.name}
+              initial={{ opacity: 0, y: 12 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.4, delay: 0.2 + idx * 0.05 }}
+              className="flex items-center justify-center rounded-2xl border border-neutral-100 bg-white p-3 shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
+            >
+              <Image
+                src={brand.src}
+                alt={brand.name}
+                width={64}
+                height={64}
+                className="h-12 w-full object-contain"
+              />
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   )
