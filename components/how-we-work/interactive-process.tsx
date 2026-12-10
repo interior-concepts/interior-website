@@ -3,6 +3,7 @@
 import { useRef, useState } from "react"
 import {
   motion,
+  AnimatePresence,
   useScroll,
   useSpring,
   useTransform,
@@ -100,6 +101,9 @@ interface PizzaSliceProps {
   total: number
   smoothProgress: MotionValue<number>
   isActive: boolean
+  isHovered: boolean
+  onHoverStart: () => void
+  onHoverEnd: () => void
 }
 
 function PizzaSlice({
@@ -108,6 +112,9 @@ function PizzaSlice({
   total,
   smoothProgress,
   isActive,
+  isHovered,
+  onHoverStart,
+  onHoverEnd,
 }: PizzaSliceProps) {
   const sliceSpan = 360 / total
   const centerAngle = index * sliceSpan
@@ -151,82 +158,91 @@ function PizzaSlice({
     <>
       <motion.g
         style={{ opacity, x, y, scale, transformOrigin: `${CX}px ${CY}px` }}
+        onMouseEnter={onHoverStart}
+        onMouseLeave={onHoverEnd}
+        className="cursor-pointer"
       >
-        {/* Pizza slice wedge */}
-        <path
-          d={createSlicePath(startAngle, endAngle, INNER_R, OUTER_R)}
-          fill={isActive ? "#ffffff" : "#fbfaf7"}
-          stroke={isActive ? "#a57c00" : "#e5e0d5"}
-          strokeWidth={isActive ? 2.5 : 1.5}
-          strokeLinejoin="round"
-          filter="url(#sliceShadow)"
-          className="transition-colors duration-300"
-        />
-
-        {/* Inner ring accent arc */}
-        <path
-          d={createSlicePath(startAngle + 1, endAngle - 1, INNER_R - 10, INNER_R + 15)}
-          fill={isGold ? "#a57c00" : "#0d3d3d"}
-        />
-
-        {/* Upright content inside slice with self-animating icon */}
-        <foreignObject
-          x={contentPos.x - 74}
-          y={contentPos.y - 62}
-          width={148}
-          height={124}
-          className="pointer-events-none overflow-visible"
+        <motion.g
+          animate={{ scale: isHovered ? 1.09 : 1 }}
+          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+          style={{ transformOrigin: `${CX}px ${CY}px` }}
         >
-          <div className="flex h-full w-full flex-col items-center justify-center text-center px-1.5">
-            <motion.div
-              animate={{
-                y: [-3, 3, -3],
-                rotate: [-4, 4, -4],
-                scale: [1, 1.06, 1],
-              }}
-              transition={{
-                duration: 3.4,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: index * 0.45,
-              }}
-              className={`mb-2 flex h-10 w-10 items-center justify-center rounded-xl shadow-sm ${
-                isGold
-                  ? "bg-[#a57c00]/15 text-[#a57c00]"
-                  : "bg-[#0d3d3d]/10 text-[#0d3d3d]"
-              }`}
-            >
-              <IconComp className="h-5 w-5" />
-            </motion.div>
-            <p className="text-sm font-serif font-medium leading-snug text-[#0d3d3d]">
-              {stage.subtitle}
-            </p>
-            <p className="mt-0.5 text-[11px] font-sans leading-snug text-[#4a4a4a] line-clamp-2">
-              {stage.title}
-            </p>
-          </div>
-        </foreignObject>
+          {/* Pizza slice wedge */}
+          <path
+            d={createSlicePath(startAngle, endAngle, INNER_R, OUTER_R)}
+            fill={isHovered || isActive ? "#ffffff" : "#fbfaf7"}
+            stroke={isHovered || isActive ? "#a57c00" : "#e5e0d5"}
+            strokeWidth={isHovered ? 3 : isActive ? 2.5 : 1.5}
+            strokeLinejoin="round"
+            filter={isHovered ? "url(#sliceHoverShadow)" : "url(#sliceShadow)"}
+            className="transition-colors duration-300"
+          />
 
-        {/* Outer numbered badge */}
-        <g filter="url(#badgeShadow)">
-          <circle cx={badgePos.x} cy={badgePos.y} r={25} fill="#ffffff" />
-          <circle
-            cx={badgePos.x}
-            cy={badgePos.y}
-            r={21}
+          {/* Inner ring accent arc */}
+          <path
+            d={createSlicePath(startAngle + 1, endAngle - 1, INNER_R - 10, INNER_R + 15)}
             fill={isGold ? "#a57c00" : "#0d3d3d"}
           />
-          <text
-            x={badgePos.x}
-            y={badgePos.y + 1}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fill="#ffffff"
-            className="text-xs font-sans font-bold tracking-wider"
+
+          {/* Upright content inside slice with self-animating icon */}
+          <foreignObject
+            x={contentPos.x - 74}
+            y={contentPos.y - 62}
+            width={148}
+            height={124}
+            className="pointer-events-none overflow-visible"
           >
-            {stage.stageNumber}
-          </text>
-        </g>
+            <div className="flex h-full w-full flex-col items-center justify-center text-center px-1.5">
+              <motion.div
+                animate={{
+                  y: [-3, 3, -3],
+                  rotate: [-4, 4, -4],
+                  scale: [1, 1.06, 1],
+                }}
+                transition={{
+                  duration: 3.4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: index * 0.45,
+                }}
+                className={`mb-2 flex h-10 w-10 items-center justify-center rounded-xl shadow-sm ${
+                  isGold
+                    ? "bg-[#a57c00]/15 text-[#a57c00]"
+                    : "bg-[#0d3d3d]/10 text-[#0d3d3d]"
+                }`}
+              >
+                <IconComp className="h-5 w-5" />
+              </motion.div>
+              <p className="text-sm font-serif font-medium leading-snug text-[#0d3d3d]">
+                {stage.subtitle}
+              </p>
+              <p className="mt-0.5 text-[11px] font-sans leading-snug text-[#4a4a4a] line-clamp-2">
+                {stage.title}
+              </p>
+            </div>
+          </foreignObject>
+
+          {/* Outer numbered badge */}
+          <g filter="url(#badgeShadow)">
+            <circle cx={badgePos.x} cy={badgePos.y} r={25} fill="#ffffff" />
+            <circle
+              cx={badgePos.x}
+              cy={badgePos.y}
+              r={21}
+              fill={isGold ? "#a57c00" : "#0d3d3d"}
+            />
+            <text
+              x={badgePos.x}
+              y={badgePos.y + 1}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="#ffffff"
+              className="text-xs font-sans font-bold tracking-wider"
+            >
+              {stage.stageNumber}
+            </text>
+          </g>
+        </motion.g>
       </motion.g>
 
       {/* Smoothly drawn curved directional arrow around perimeter */}
@@ -247,9 +263,19 @@ function PizzaSlice({
   )
 }
 
+const bgPositions = [
+  "top-[14%] left-[6%]",
+  "top-[22%] right-[7%]",
+  "bottom-[18%] left-[8%]",
+  "bottom-[14%] right-[8%]",
+  "top-[52%] left-[3%]",
+  "top-[56%] right-[4%]",
+]
+
 export function InteractiveProcess({ stages }: InteractiveProcessProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [activeStage, setActiveStage] = useState(0)
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [isComplete, setIsComplete] = useState(false)
 
   const { scrollYProgress } = useScroll({
@@ -286,6 +312,15 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
     }
   })
 
+  const activeBgIcons = (stages[activeStage]?.steps || []).map(
+    (s) => iconMap[s.icon] || Sparkles
+  )
+
+  // Sort slices so any hovered slice renders last (on top of all others in SVG)
+  const orderedIndices = stages
+    .map((_, i) => i)
+    .sort((a, b) => (a === hoveredIndex ? 1 : b === hoveredIndex ? -1 : a - b))
+
   return (
     <section className="relative bg-[#faf9f6] text-[#0d3d3d]">
       {/* Subtle Background Glows */}
@@ -294,8 +329,45 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
 
       {/* Desktop: Full-Width Centered Scroll-Driven Pizza-Slice Diagram */}
       <div ref={containerRef} className="hidden lg:block relative h-[320vh]">
-        <div className="sticky top-0 flex min-h-screen flex-col justify-center py-10">
-          <div className="container mx-auto px-6 lg:px-12">
+        <div className="sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden py-10">
+          {/* Stage-reactive moving background icons */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={isComplete ? "complete" : activeStage}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+              aria-hidden="true"
+            >
+              {bgPositions.map((posClass, idx) => {
+                const BgIcon = isComplete
+                  ? Check
+                  : activeBgIcons[idx % Math.max(1, activeBgIcons.length)] || Sparkles
+                return (
+                  <motion.div
+                    key={idx}
+                    animate={{
+                      y: [0, idx % 2 === 0 ? -24 : 24, 0],
+                      x: [0, idx % 2 === 0 ? 14 : -14, 0],
+                      rotate: [0, idx % 2 === 0 ? 12 : -12, 0],
+                    }}
+                    transition={{
+                      duration: 6 + idx * 0.9,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className={`absolute ${posClass} text-[#0d3d3d]/[0.06]`}
+                  >
+                    <BgIcon className="h-20 w-20 xl:h-24 xl:w-24" />
+                  </motion.div>
+                )
+              })}
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="container relative z-10 mx-auto px-6 lg:px-12">
             {/* Section Header (exact existing font & sizes) */}
             <div className="mb-4 flex items-end justify-between">
               <div>
@@ -338,6 +410,9 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                     <filter id="sliceShadow" x="-20%" y="-20%" width="140%" height="140%">
                       <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0d3d3d" floodOpacity="0.08" />
                     </filter>
+                    <filter id="sliceHoverShadow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#0d3d3d" floodOpacity="0.2" />
+                    </filter>
                     <filter id="badgeShadow" x="-30%" y="-30%" width="160%" height="160%">
                       <feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="#000000" floodOpacity="0.16" />
                     </filter>
@@ -353,17 +428,23 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                     </marker>
                   </defs>
 
-                  {/* 5 Pizza-Slice Stages */}
-                  {stages.map((stage, idx) => (
-                    <PizzaSlice
-                      key={stage.stageNumber}
-                      stage={stage}
-                      index={idx}
-                      total={stages.length}
-                      smoothProgress={smoothProgress}
-                      isActive={activeStage === idx && !isComplete}
-                    />
-                  ))}
+                  {/* 5 Pizza-Slice Stages (hovered slice rendered last so it pops above others) */}
+                  {orderedIndices.map((idx) => {
+                    const stage = stages[idx]
+                    return (
+                      <PizzaSlice
+                        key={stage.stageNumber}
+                        stage={stage}
+                        index={idx}
+                        total={stages.length}
+                        smoothProgress={smoothProgress}
+                        isActive={activeStage === idx && !isComplete}
+                        isHovered={hoveredIndex === idx}
+                        onHoverStart={() => setHoveredIndex(idx)}
+                        onHoverEnd={() => setHoveredIndex((prev) => (prev === idx ? null : prev))}
+                      />
+                    )
+                  })}
 
                   {/* Rotating Center Ring */}
                   <motion.g
