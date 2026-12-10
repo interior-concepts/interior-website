@@ -4,6 +4,7 @@ import { useRef, useState } from "react"
 import {
   motion,
   useScroll,
+  useSpring,
   useTransform,
   useMotionValueEvent,
   MotionValue,
@@ -56,13 +57,13 @@ interface InteractiveProcessProps {
   stages: Stage[]
 }
 
-const CX = 380
-const CY = 380
-const INNER_R = 114
-const OUTER_R = 278
-const BADGE_R = 286
-const CONTENT_R = 202
-const ARROW_R = 328
+const CX = 400
+const CY = 400
+const INNER_R = 122
+const OUTER_R = 296
+const BADGE_R = 304
+const CONTENT_R = 214
+const ARROW_R = 348
 
 function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
   const rad = ((angleDeg - 90) * Math.PI) / 180
@@ -97,42 +98,45 @@ interface PizzaSliceProps {
   stage: Stage
   index: number
   total: number
-  scrollYProgress: MotionValue<number>
+  smoothProgress: MotionValue<number>
   isActive: boolean
-  onSelect: () => void
 }
 
 function PizzaSlice({
   stage,
   index,
   total,
-  scrollYProgress,
+  smoothProgress,
   isActive,
-  onSelect,
 }: PizzaSliceProps) {
   const sliceSpan = 360 / total
   const centerAngle = index * sliceSpan
-  const halfWedge = sliceSpan / 2 - 5 // clean gap between wedges
+  const halfWedge = sliceSpan / 2 - 4.5
   const startAngle = centerAngle - halfWedge
   const endAngle = centerAngle + halfWedge
 
-  // Scroll window for each slice to fly in and connect
-  const stepStart = 0.04 + index * 0.15
-  const stepEnd = stepStart + 0.14
+  // Overlapping scroll windows for fluent sequential entry
+  const stepStart = 0.04 + index * 0.135
+  const stepEnd = stepStart + 0.17
 
-  const opacity = useTransform(scrollYProgress, [stepStart, stepEnd], [0, 1])
-  const radOffset = useTransform(scrollYProgress, [stepStart, stepEnd], [46, 0])
+  const opacity = useTransform(smoothProgress, [stepStart, stepStart + 0.08, stepEnd], [0, 0.85, 1])
+  const radOffset = useTransform(smoothProgress, [stepStart, stepEnd], [68, 0])
   const radAngle = ((centerAngle - 90) * Math.PI) / 180
   const x = useTransform(radOffset, (d) => Math.cos(radAngle) * d)
   const y = useTransform(radOffset, (d) => Math.sin(radAngle) * d)
-  const scale = useTransform(scrollYProgress, [stepStart, stepEnd], [0.86, 1])
+  const scale = useTransform(smoothProgress, [stepStart, stepEnd], [0.84, 1])
 
-  // Arrow between this slice and the next
-  const arrowStart = centerAngle + halfWedge + 2
-  const arrowEnd = centerAngle + sliceSpan - halfWedge - 2
+  // Curved perimeter arrow draws smoothly after slice lands
+  const arrowStart = centerAngle + halfWedge + 2.5
+  const arrowEnd = centerAngle + sliceSpan - halfWedge - 2.5
+  const arrowPathLength = useTransform(
+    smoothProgress,
+    [stepEnd - 0.04, stepEnd + 0.08],
+    [0, 1]
+  )
   const arrowOpacity = useTransform(
-    scrollYProgress,
-    [stepEnd - 0.02, stepEnd + 0.08],
+    smoothProgress,
+    [stepEnd - 0.04, stepEnd + 0.03],
     [0, 1]
   )
 
@@ -147,8 +151,6 @@ function PizzaSlice({
     <>
       <motion.g
         style={{ opacity, x, y, scale, transformOrigin: `${CX}px ${CY}px` }}
-        onClick={onSelect}
-        className="cursor-pointer group"
       >
         {/* Pizza slice wedge */}
         <path
@@ -163,32 +165,43 @@ function PizzaSlice({
 
         {/* Inner ring accent arc */}
         <path
-          d={createSlicePath(startAngle + 1, endAngle - 1, INNER_R - 10, INNER_R + 14)}
+          d={createSlicePath(startAngle + 1, endAngle - 1, INNER_R - 10, INNER_R + 15)}
           fill={isGold ? "#a57c00" : "#0d3d3d"}
         />
 
-        {/* Upright content inside slice */}
+        {/* Upright content inside slice with self-animating icon */}
         <foreignObject
-          x={contentPos.x - 64}
-          y={contentPos.y - 52}
-          width={128}
-          height={104}
-          className="pointer-events-none"
+          x={contentPos.x - 74}
+          y={contentPos.y - 62}
+          width={148}
+          height={124}
+          className="pointer-events-none overflow-visible"
         >
-          <div className="flex h-full w-full flex-col items-center justify-center text-center px-1">
-            <div
-              className={`mb-1.5 flex h-8 w-8 items-center justify-center rounded-lg ${
+          <div className="flex h-full w-full flex-col items-center justify-center text-center px-1.5">
+            <motion.div
+              animate={{
+                y: [-3, 3, -3],
+                rotate: [-4, 4, -4],
+                scale: [1, 1.06, 1],
+              }}
+              transition={{
+                duration: 3.4,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: index * 0.45,
+              }}
+              className={`mb-2 flex h-10 w-10 items-center justify-center rounded-xl shadow-sm ${
                 isGold
-                  ? "bg-[#a57c00]/12 text-[#a57c00]"
+                  ? "bg-[#a57c00]/15 text-[#a57c00]"
                   : "bg-[#0d3d3d]/10 text-[#0d3d3d]"
               }`}
             >
-              <IconComp className="h-4 w-4" />
-            </div>
-            <p className="text-xs font-serif font-medium leading-tight text-[#0d3d3d]">
+              <IconComp className="h-5 w-5" />
+            </motion.div>
+            <p className="text-sm font-serif font-medium leading-snug text-[#0d3d3d]">
               {stage.subtitle}
             </p>
-            <p className="mt-0.5 text-[10px] font-sans leading-tight text-[#4a4a4a] line-clamp-2">
+            <p className="mt-0.5 text-[11px] font-sans leading-snug text-[#4a4a4a] line-clamp-2">
               {stage.title}
             </p>
           </div>
@@ -196,16 +209,11 @@ function PizzaSlice({
 
         {/* Outer numbered badge */}
         <g filter="url(#badgeShadow)">
+          <circle cx={badgePos.x} cy={badgePos.y} r={25} fill="#ffffff" />
           <circle
             cx={badgePos.x}
             cy={badgePos.y}
-            r={23}
-            fill="#ffffff"
-          />
-          <circle
-            cx={badgePos.x}
-            cy={badgePos.y}
-            r={19}
+            r={21}
             fill={isGold ? "#a57c00" : "#0d3d3d"}
           />
           <text
@@ -221,16 +229,19 @@ function PizzaSlice({
         </g>
       </motion.g>
 
-      {/* Curved directional arrow around perimeter */}
+      {/* Smoothly drawn curved directional arrow around perimeter */}
       <motion.path
         d={createArcPath(arrowStart, arrowEnd, ARROW_R)}
         fill="none"
         stroke="#0d3d3d"
-        strokeOpacity="0.35"
-        strokeWidth="1.5"
+        strokeOpacity="0.38"
+        strokeWidth="1.6"
         strokeLinecap="round"
         markerEnd="url(#arrowHead)"
-        style={{ opacity: arrowOpacity }}
+        style={{
+          pathLength: arrowPathLength,
+          opacity: arrowOpacity,
+        }}
       />
     </>
   )
@@ -246,15 +257,22 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
     offset: ["start start", "end end"],
   })
 
+  // Spring-smoothed scroll progress for fluent, buttery animation
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 85,
+    damping: 24,
+    restDelta: 0.001,
+  })
+
   // Center ring rotation during scroll
-  const ringRotate = useTransform(scrollYProgress, [0, 0.82], [0, 360])
+  const ringRotate = useTransform(smoothProgress, [0, 0.85], [0, 360])
 
   // Center completion expansion when all slices connect
-  const centerScale = useTransform(scrollYProgress, [0.78, 0.94], [1, 1.24])
-  const processLabelOpacity = useTransform(scrollYProgress, [0.76, 0.84], [1, 0])
-  const completeLabelOpacity = useTransform(scrollYProgress, [0.82, 0.92], [0, 1])
+  const centerScale = useTransform(smoothProgress, [0.78, 0.94], [1, 1.26])
+  const processLabelOpacity = useTransform(smoothProgress, [0.76, 0.84], [1, 0])
+  const completeLabelOpacity = useTransform(smoothProgress, [0.82, 0.92], [0, 1])
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
     if (latest >= 0.8) {
       setIsComplete(true)
       setActiveStage(stages.length - 1)
@@ -268,20 +286,18 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
     }
   })
 
-  const currentStage = stages[activeStage] || stages[0]
-
   return (
     <section className="relative bg-[#faf9f6] text-[#0d3d3d]">
       {/* Subtle Background Glows */}
       <div className="pointer-events-none absolute top-20 right-1/4 h-96 w-96 rounded-full bg-[#a57c00]/5 blur-3xl" />
       <div className="pointer-events-none absolute bottom-20 left-1/4 h-96 w-96 rounded-full bg-[#0d3d3d]/5 blur-3xl" />
 
-      {/* Desktop: Scroll-driven Sticky Pizza-Slice Diagram */}
+      {/* Desktop: Full-Width Centered Scroll-Driven Pizza-Slice Diagram */}
       <div ref={containerRef} className="hidden lg:block relative h-[320vh]">
-        <div className="sticky top-0 flex min-h-screen flex-col justify-center py-12">
+        <div className="sticky top-0 flex min-h-screen flex-col justify-center py-10">
           <div className="container mx-auto px-6 lg:px-12">
-            {/* Section Header (same font & size) */}
-            <div className="mb-6 flex items-end justify-between">
+            {/* Section Header (exact existing font & sizes) */}
+            <div className="mb-4 flex items-end justify-between">
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#a57c00]/20 bg-[#a57c00]/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-[#a57c00]">
                   <Sparkles className="h-3.5 w-3.5" />
@@ -310,193 +326,147 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
               </div>
             </div>
 
-            {/* Radial Diagram + Active Stage Detail */}
-            <div className="grid grid-cols-12 items-center gap-8">
-              {/* Left/Center: Circular Pizza Diagram */}
-              <div className="col-span-7 flex items-center justify-center">
-                <div className="relative w-full max-w-[560px] xl:max-w-[600px] aspect-square">
-                  <svg
-                    viewBox="0 0 760 760"
-                    className="h-full w-full overflow-visible"
-                    aria-label="5-stage design process diagram"
+            {/* Full-Width Centered Radial Diagram */}
+            <div className="flex items-center justify-center">
+              <div className="relative w-full max-w-[660px] xl:max-w-[700px] aspect-square">
+                <svg
+                  viewBox="0 0 800 800"
+                  className="h-full w-full overflow-visible"
+                  aria-label="5-stage design process diagram"
+                >
+                  <defs>
+                    <filter id="sliceShadow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0d3d3d" floodOpacity="0.08" />
+                    </filter>
+                    <filter id="badgeShadow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="#000000" floodOpacity="0.16" />
+                    </filter>
+                    <marker
+                      id="arrowHead"
+                      markerWidth="8"
+                      markerHeight="8"
+                      refX="6"
+                      refY="4"
+                      orient="auto"
+                    >
+                      <path d="M 0 1 L 7 4 L 0 7 z" fill="#0d3d3d" fillOpacity="0.45" />
+                    </marker>
+                  </defs>
+
+                  {/* 5 Pizza-Slice Stages */}
+                  {stages.map((stage, idx) => (
+                    <PizzaSlice
+                      key={stage.stageNumber}
+                      stage={stage}
+                      index={idx}
+                      total={stages.length}
+                      smoothProgress={smoothProgress}
+                      isActive={activeStage === idx && !isComplete}
+                    />
+                  ))}
+
+                  {/* Rotating Center Ring */}
+                  <motion.g
+                    style={{
+                      rotate: ringRotate,
+                      transformOrigin: `${CX}px ${CY}px`,
+                    }}
                   >
-                    <defs>
-                      <filter id="sliceShadow" x="-20%" y="-20%" width="140%" height="140%">
-                        <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#0d3d3d" floodOpacity="0.08" />
-                      </filter>
-                      <filter id="badgeShadow" x="-30%" y="-30%" width="160%" height="160%">
-                        <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#000000" floodOpacity="0.16" />
-                      </filter>
-                      <marker
-                        id="arrowHead"
-                        markerWidth="8"
-                        markerHeight="8"
-                        refX="6"
-                        refY="4"
-                        orient="auto"
+                    <circle
+                      cx={CX}
+                      cy={CY}
+                      r={INNER_R - 4}
+                      fill="none"
+                      stroke="#a57c00"
+                      strokeWidth="6.5"
+                      strokeDasharray="52 24"
+                      strokeLinecap="round"
+                    />
+                    <circle
+                      cx={CX}
+                      cy={CY}
+                      r={INNER_R - 15}
+                      fill="none"
+                      stroke="#0d3d3d"
+                      strokeWidth="3"
+                      strokeDasharray="30 34"
+                      strokeLinecap="round"
+                      strokeOpacity="0.35"
+                    />
+                  </motion.g>
+
+                  {/* Center Circle (expands & shows "Project Complete" when all slices connect) */}
+                  <motion.g
+                    style={{
+                      scale: centerScale,
+                      transformOrigin: `${CX}px ${CY}px`,
+                    }}
+                  >
+                    <circle
+                      cx={CX}
+                      cy={CY}
+                      r={INNER_R - 19}
+                      fill={isComplete ? "#0d3d3d" : "#ffffff"}
+                      stroke={isComplete ? "#a57c00" : "#e5e0d5"}
+                      strokeWidth={isComplete ? 4 : 2}
+                      filter="url(#sliceShadow)"
+                      className="transition-colors duration-500"
+                    />
+
+                    {/* Default center text */}
+                    <motion.g style={{ opacity: processLabelOpacity }}>
+                      <text
+                        x={CX}
+                        y={CY - 8}
+                        textAnchor="middle"
+                        fill="#0d3d3d"
+                        className="text-xl font-serif font-medium"
                       >
-                        <path d="M 0 1 L 7 4 L 0 7 z" fill="#0d3d3d" fillOpacity="0.45" />
-                      </marker>
-                    </defs>
-
-                    {/* 5 Pizza-Slice Stages */}
-                    {stages.map((stage, idx) => (
-                      <PizzaSlice
-                        key={stage.stageNumber}
-                        stage={stage}
-                        index={idx}
-                        total={stages.length}
-                        scrollYProgress={scrollYProgress}
-                        isActive={activeStage === idx && !isComplete}
-                        onSelect={() => setActiveStage(idx)}
-                      />
-                    ))}
-
-                    {/* Rotating Center Ring */}
-                    <motion.g
-                      style={{
-                        rotate: ringRotate,
-                        transformOrigin: `${CX}px ${CY}px`,
-                      }}
-                    >
-                      <circle
-                        cx={CX}
-                        cy={CY}
-                        r={INNER_R - 4}
-                        fill="none"
-                        stroke="#a57c00"
-                        strokeWidth="6"
-                        strokeDasharray="48 24"
-                        strokeLinecap="round"
-                      />
-                      <circle
-                        cx={CX}
-                        cy={CY}
-                        r={INNER_R - 14}
-                        fill="none"
-                        stroke="#0d3d3d"
-                        strokeWidth="3"
-                        strokeDasharray="28 32"
-                        strokeLinecap="round"
-                        strokeOpacity="0.35"
-                      />
+                        Design & Build
+                      </text>
+                      <text
+                        x={CX}
+                        y={CY + 18}
+                        textAnchor="middle"
+                        fill="#a57c00"
+                        className="text-sm font-sans font-semibold uppercase tracking-widest"
+                      >
+                        Process
+                      </text>
                     </motion.g>
 
-                    {/* Center Circle (expands & shows "Project Complete" when all slices connect) */}
-                    <motion.g
-                      style={{
-                        scale: centerScale,
-                        transformOrigin: `${CX}px ${CY}px`,
-                      }}
-                    >
-                      <circle
-                        cx={CX}
-                        cy={CY}
-                        r={INNER_R - 18}
-                        fill={isComplete ? "#0d3d3d" : "#ffffff"}
-                        stroke={isComplete ? "#a57c00" : "#e5e0d5"}
-                        strokeWidth={isComplete ? 4 : 2}
-                        filter="url(#sliceShadow)"
-                        className="transition-colors duration-500"
+                    {/* Completed center text */}
+                    <motion.g style={{ opacity: completeLabelOpacity }}>
+                      <circle cx={CX} cy={CY - 34} r={15} fill="#a57c00" />
+                      <path
+                        d={`M ${CX - 6} ${CY - 34} l 4 4 l 8 -8`}
+                        fill="none"
+                        stroke="#ffffff"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       />
-
-                      {/* Default center text */}
-                      <motion.g style={{ opacity: processLabelOpacity }}>
-                        <text
-                          x={CX}
-                          y={CY - 8}
-                          textAnchor="middle"
-                          fill="#0d3d3d"
-                          className="text-lg font-serif font-medium"
-                        >
-                          Design & Build
-                        </text>
-                        <text
-                          x={CX}
-                          y={CY + 16}
-                          textAnchor="middle"
-                          fill="#a57c00"
-                          className="text-sm font-sans font-semibold uppercase tracking-widest"
-                        >
-                          Process
-                        </text>
-                      </motion.g>
-
-                      {/* Completed center text */}
-                      <motion.g style={{ opacity: completeLabelOpacity }}>
-                        <circle cx={CX} cy={CY - 30} r={14} fill="#a57c00" />
-                        <path
-                          d={`M ${CX - 6} ${CY - 30} l 4 4 l 8 -8`}
-                          fill="none"
-                          stroke="#ffffff"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <text
-                          x={CX}
-                          y={CY + 2}
-                          textAnchor="middle"
-                          fill="#ffffff"
-                          className="text-lg font-serif font-medium"
-                        >
-                          Project
-                        </text>
-                        <text
-                          x={CX}
-                          y={CY + 24}
-                          textAnchor="middle"
-                          fill="#e6c660"
-                          className="text-base font-serif italic"
-                        >
-                          Complete
-                        </text>
-                      </motion.g>
+                      <text
+                        x={CX}
+                        y={CY + 2}
+                        textAnchor="middle"
+                        fill="#ffffff"
+                        className="text-xl font-serif font-medium"
+                      >
+                        Project
+                      </text>
+                      <text
+                        x={CX}
+                        y={CY + 26}
+                        textAnchor="middle"
+                        fill="#e6c660"
+                        className="text-lg font-serif italic"
+                      >
+                        Complete
+                      </text>
                     </motion.g>
-                  </svg>
-                </div>
-              </div>
-
-              {/* Right: Active Stage Details (preserves original data & typography) */}
-              <div className="col-span-5">
-                <div className="rounded-3xl border border-[#0d3d3d]/10 bg-white p-8 shadow-sm">
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0d3d3d] text-sm font-bold text-[#e6c660]">
-                      {currentStage.stageNumber}
-                    </span>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[#a57c00]">
-                      {currentStage.subtitle}
-                    </span>
-                  </div>
-
-                  <h3 className="text-2xl font-serif font-medium text-[#0d3d3d] mb-3">
-                    {currentStage.title}
-                  </h3>
-                  <p className="text-sm text-[#4a4a4a] leading-relaxed mb-6">
-                    {currentStage.description}
-                  </p>
-
-                  <div className="space-y-3 border-t border-gray-100 pt-5">
-                    {currentStage.steps.map((step, sIdx) => {
-                      const StepIcon = iconMap[step.icon] || CheckCircle
-                      return (
-                        <div key={sIdx} className="flex items-start gap-3">
-                          <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#a57c00]/10 text-[#a57c00]">
-                            <StepIcon className="h-3.5 w-3.5" />
-                          </div>
-                          <div>
-                            <h4 className="text-xs font-bold uppercase tracking-wide text-[#0d3d3d]">
-                              {step.title}
-                            </h4>
-                            <p className="mt-0.5 text-xs text-gray-500 leading-relaxed line-clamp-2">
-                              {step.description}
-                            </p>
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
+                  </motion.g>
+                </svg>
               </div>
             </div>
           </div>
@@ -537,10 +507,14 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                     >
                       {stage.stageNumber}
                     </span>
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#a57c00]">
+                    <motion.div
+                      animate={{ y: [-2, 2, -2] }}
+                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: idx * 0.3 }}
+                      className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#a57c00]"
+                    >
                       <IconComp className="h-4 w-4" />
                       <span>{stage.subtitle}</span>
-                    </div>
+                    </motion.div>
                   </div>
                   <h3 className="text-xl font-serif font-medium text-[#0d3d3d] mb-2">
                     {stage.title}
