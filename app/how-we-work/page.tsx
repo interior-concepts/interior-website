@@ -136,7 +136,7 @@ const stages = [
 
 export default function HowWeWorkPage() {
   return (
-    <main className="min-h-screen bg-[#faf9f6] overflow-x-hidden">
+    <main className="min-h-screen bg-[#faf9f6] overflow-x-clip">
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "How We Work", path: "/how-we-work" }]} />
       <HowWeWorkHero />
       <InteractiveProcess stages={stages} />
