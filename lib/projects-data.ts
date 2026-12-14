@@ -26,13 +26,12 @@ export async function fetchProjectsFromDatabase(category?: string): Promise<Proj
       category && category !== "all"
         ? `/api/projects?category=${encodeURIComponent(category)}`
         : `/api/projects`
-    const res = await fetch(url, { cache: "force-cache", next: { revalidate: 60 } })
+    const res = await fetch(url, { cache: "no-store" })
     if (!res.ok) throw new Error("Failed to fetch projects")
     const data: Project[] = await res.json()
     if (Array.isArray(data)) {
       if (typeof window !== "undefined") {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
-        window.dispatchEvent(new Event("projects-updated"))
       }
       return data
     }
@@ -55,6 +54,9 @@ export async function saveProjectToDatabase(projectData: Partial<Project>): Prom
     throw new Error(err.error || "Failed to save project to Neon database")
   }
   const saved: Project = await res.json()
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("projects-updated"))
+  }
   return saved
 }
 
@@ -65,6 +67,11 @@ export async function deleteProjectFromDatabase(id: number): Promise<boolean> {
   })
   if (!res.ok) {
     throw new Error("Failed to delete project from database")
+  }
+  if (typeof window !== "undefined") {
+    const remaining = getStoredProjects().filter((p) => p.id !== id)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(remaining))
+    window.dispatchEvent(new Event("projects-updated"))
   }
   return true
 }

@@ -40,7 +40,7 @@ export function ProjectGallery() {
     // 2. Fetch live single source of truth from Neon PostgreSQL
     try {
       const live = await fetchProjectsFromDatabase()
-      if (live && live.length > 0) {
+      if (Array.isArray(live)) {
         setProjectsList(live)
       }
     } catch (e) {

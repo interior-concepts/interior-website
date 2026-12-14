@@ -38,7 +38,13 @@ export async function GET(request: Request) {
       take: limit,
     })
 
-    return NextResponse.json(projects.map(serializeProject))
+    return NextResponse.json(projects.map(serializeProject), {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        Pragma: "no-cache",
+        Expires: "0",
+      },
+    })
   } catch (error: any) {
     console.error("GET /api/projects error:", error)
     return NextResponse.json(

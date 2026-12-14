@@ -36,7 +36,7 @@ export function ProjectSection() {
 
     try {
       const live = await fetchProjectsFromDatabase()
-      if (live && live.length > 0) {
+      if (Array.isArray(live)) {
         setProjectsList(live)
       }
     } catch (e) {
