@@ -933,7 +933,7 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#071919] text-white font-sans selection:bg-[#a57c00] selection:text-white">
+    <main className="min-h-screen overflow-x-hidden bg-[#071919] text-white font-sans selection:bg-[#a57c00] selection:text-white">
       {/* ── LOGIN WALL ─────────────────────────────────────────────── */}
       {!isAuthenticated && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060f0f]">
@@ -945,7 +945,7 @@ export default function AdminSettingsPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="relative w-full max-w-md mx-4 bg-[#091e1e] border border-[#a57c00]/30 rounded-3xl p-10 shadow-2xl"
+            className="relative w-full max-w-md mx-4 bg-[#091e1e] border border-[#a57c00]/30 rounded-3xl p-6 sm:p-10 shadow-2xl"
           >
             {/* Logo */}
             <div className="flex justify-center mb-8">
@@ -1036,12 +1036,12 @@ export default function AdminSettingsPage() {
 
       {/* ── AUTHENTICATED DASHBOARD ────────────────────────────────── */}
       {isAuthenticated && (
-      <div className="pt-24 pb-28 relative">
+      <div className="pt-20 sm:pt-24 pb-16 sm:pb-24 relative">
       {/* Subtle Background Glow Elements */}
       <div className="fixed top-0 left-1/4 w-[600px] h-[600px] bg-[#a57c00]/10 rounded-full blur-[140px] pointer-events-none -z-10" />
       <div className="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-[#0d3d3d]/40 rounded-full blur-[140px] pointer-events-none -z-10" />
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Admin Header Section */}
         <div className="relative border-b border-white/10 pb-10 mb-12">
@@ -1067,9 +1067,9 @@ export default function AdminSettingsPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <Link href="/projects#project-gallery" target="_blank">
-                <Button className="bg-white/5 border border-white/15 text-white hover:bg-white/10 font-medium text-sm px-5 py-6 rounded-full transition-all flex items-center gap-2">
+                <Button className="bg-white/5 border border-white/15 text-white hover:bg-white/10 font-medium text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 h-auto rounded-full transition-all flex items-center gap-2">
                   <Eye className="w-4 h-4 text-[#a57c00]" />
                   View Live Site
                 </Button>
@@ -1077,7 +1077,7 @@ export default function AdminSettingsPage() {
 
               <Button
                 onClick={handleSyncBlobsToProjects}
-                className="bg-[#0d3d3d] border border-[#a57c00]/40 text-[#e6c660] hover:bg-[#1a5a5a] font-medium text-sm px-5 py-6 rounded-full transition-all flex items-center gap-2"
+                className="bg-[#0d3d3d] border border-[#a57c00]/40 text-[#e6c660] hover:bg-[#1a5a5a] font-medium text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 h-auto rounded-full transition-all flex items-center gap-2"
               >
                 <RefreshCw className="w-4 h-4 text-[#a57c00]" />
                 Sync Blobs to Projects
@@ -1085,7 +1085,7 @@ export default function AdminSettingsPage() {
 
               <Button
                 onClick={handleClearAllProjects}
-                className="bg-red-950/40 border border-red-500/30 text-red-300 hover:bg-red-900/60 hover:text-white font-medium text-sm px-5 py-6 rounded-full transition-all flex items-center gap-2"
+                className="bg-red-950/40 border border-red-500/30 text-red-300 hover:bg-red-900/60 hover:text-white font-medium text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 h-auto rounded-full transition-all flex items-center gap-2"
               >
                 <Trash2 className="w-4 h-4 text-red-400" />
                 Clear All Projects
@@ -1093,9 +1093,9 @@ export default function AdminSettingsPage() {
 
               <Button
                 onClick={handleOpenCreateModal}
-                className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-7 py-6 rounded-full shadow-lg hover:shadow-[#a57c00]/25 transition-all flex items-center gap-2"
+                className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 h-auto rounded-full shadow-lg hover:shadow-[#a57c00]/25 transition-all flex items-center gap-2"
               >
-                <Plus className="w-5 h-5 stroke-[2.5]" />
+                <Plus className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
                 New Project
               </Button>
             </div>
@@ -1183,10 +1183,10 @@ export default function AdminSettingsPage() {
         </div>
 
         {/* Tab Selector: Projects vs Blob Storage */}
-        <div className="flex items-center gap-3 border-b border-white/10 mb-10 pb-4">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 border-b border-white/10 mb-8 sm:mb-10 pb-4">
           <button
             onClick={() => setActiveTab("projects")}
-            className={`px-6 py-3 rounded-full text-sm font-medium transition-all flex items-center gap-2.5 ${
+            className={`px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
               activeTab === "projects"
                 ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
                 : "bg-black/30 text-white/60 hover:text-white border border-white/5"
@@ -1198,7 +1198,7 @@ export default function AdminSettingsPage() {
 
           <button
             onClick={() => setActiveTab("blob")}
-            className={`px-6 py-3 rounded-full text-sm font-medium transition-all flex items-center gap-2.5 ${
+            className={`px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
               activeTab === "blob"
                 ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
                 : "bg-black/30 text-white/60 hover:text-white border border-white/5"
@@ -1210,7 +1210,7 @@ export default function AdminSettingsPage() {
 
           <button
             onClick={() => { setActiveTab("hero"); fetchHeroImages() }}
-            className={`px-6 py-3 rounded-full text-sm font-medium transition-all flex items-center gap-2.5 ${
+            className={`px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
               activeTab === "hero"
                 ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
                 : "bg-black/30 text-white/60 hover:text-white border border-white/5"
@@ -1222,7 +1222,7 @@ export default function AdminSettingsPage() {
 
           <button
             onClick={() => { setActiveTab("services"); fetchServiceCards() }}
-            className={`px-6 py-3 rounded-full text-sm font-medium transition-all flex items-center gap-2.5 ${
+            className={`px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
               activeTab === "services"
                 ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
                 : "bg-black/30 text-white/60 hover:text-white border border-white/5"
@@ -1922,31 +1922,32 @@ export default function AdminSettingsPage() {
 
       {/* CREATE / EDIT PROJECT MODAL WITH MULTI-PHOTO BLOB UPLOAD */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6">
           <div
             className="fixed inset-0 bg-black/85 backdrop-blur-md"
             onClick={() => setIsModalOpen(false)}
           />
 
-          <div className="relative w-full max-w-4xl bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-3xl p-6 md:p-10 shadow-2xl z-10 my-8">
-            <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-8">
+          <div className="relative w-full max-w-3xl lg:max-w-4xl max-h-[90vh] flex flex-col bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8 sm:py-5 border-b border-white/10 shrink-0">
               <div>
-                <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-1">
+                <span className="text-[11px] sm:text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-1">
                   Interior Concepts Portfolio Editor
                 </span>
-                <h2 className="font-serif text-3xl md:text-4xl font-light text-white">
+                <h2 className="font-serif text-2xl sm:text-3xl font-light text-white">
                   {editingProject ? `Edit Project #${editingProject.id}` : "Create New Project"}
                 </h2>
               </div>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-10 h-10 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 flex items-center justify-center font-bold transition-all"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 flex items-center justify-center font-bold transition-all shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-6">
+            <form onSubmit={handleSave} className="flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-6 space-y-5">
               <div>
                 <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
                   Project Title *
@@ -2046,7 +2047,7 @@ export default function AdminSettingsPage() {
                 )}
 
                 {/* Manual URL input */}
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
                   <input
                     type="text"
                     value={manualPhotoUrl}
@@ -2201,7 +2202,7 @@ export default function AdminSettingsPage() {
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-4 pt-8 border-t border-white/10">
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-6 border-t border-white/10">
                 <Button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
@@ -2223,32 +2224,32 @@ export default function AdminSettingsPage() {
 
       {/* EDIT / CHANGE HERO IMAGE MODAL */}
       {editingHero && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
           <div
             className="fixed inset-0 bg-black/85 backdrop-blur-md"
             onClick={() => setEditingHero(null)}
           />
 
-          <div className="relative w-full max-w-xl bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-3xl p-6 md:p-8 shadow-2xl z-10">
-            <div className="flex items-center justify-between pb-5 border-b border-white/10 mb-6">
+          <div className="relative w-full max-w-xl max-h-[90vh] flex flex-col bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 border-b border-white/10 shrink-0">
               <div>
                 <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-1">
                   Hero Image Editor
                 </span>
-                <h2 className="font-serif text-2xl font-light text-white">
+                <h2 className="font-serif text-xl sm:text-2xl font-light text-white">
                   Change or Update Hero Image
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingHero(null)}
-                className="w-9 h-9 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 flex items-center justify-center transition-all"
+                className="w-9 h-9 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 flex items-center justify-center transition-all shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveHeroEdit} className="space-y-5">
+            <form onSubmit={handleSaveHeroEdit} className="flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6 space-y-5">
               {editHeroUrl && (
                 <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black border border-white/10">
                   <Image
@@ -2340,29 +2341,29 @@ export default function AdminSettingsPage() {
 
       {/* EDIT SERVICE CARD MODAL */}
       {editingServiceCard && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
           <div
             className="fixed inset-0 bg-black/85 backdrop-blur-md"
             onClick={() => setEditingServiceCard(null)}
           />
-          <div className="relative w-full max-w-lg bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-3xl p-6 md:p-8 shadow-2xl z-10 my-8">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 border-b border-white/10 shrink-0">
               <div>
                 <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-0.5">
                   Service Card #{editingServiceCard.id}
                 </span>
-                <h3 className="font-serif text-2xl font-light text-white">Edit Service</h3>
+                <h3 className="font-serif text-xl sm:text-2xl font-light text-white">Edit Service</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingServiceCard(null)}
-                className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-all"
+                className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-all shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveServiceEdit} className="space-y-4">
+            <form onSubmit={handleSaveServiceEdit} className="flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6 space-y-4">
               {/* Photo preview and replace */}
               <div>
                 <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
@@ -2535,29 +2536,29 @@ export default function AdminSettingsPage() {
 
       {/* CREATE NEW SERVICE CARD MODAL */}
       {isNewServiceModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
           <div
             className="fixed inset-0 bg-black/85 backdrop-blur-md"
             onClick={() => setIsNewServiceModalOpen(false)}
           />
-          <div className="relative w-full max-w-lg bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-3xl p-6 md:p-8 shadow-2xl z-10 my-8">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 border-b border-white/10 shrink-0">
               <div>
                 <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-0.5">
                   Editorial Services
                 </span>
-                <h3 className="font-serif text-2xl font-light text-white">Add New Service</h3>
+                <h3 className="font-serif text-xl sm:text-2xl font-light text-white">Add New Service</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewServiceModalOpen(false)}
-                className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-all"
+                className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-all shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateServiceCard} className="space-y-4">
+            <form onSubmit={handleCreateServiceCard} className="flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1">
