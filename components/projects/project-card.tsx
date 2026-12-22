@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 import { motion } from "framer-motion"
 import { MapPin, ArrowUpRight, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -16,6 +17,15 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index, spanClass = "", onClick }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false)
+  const router = useRouter()
+
+  const handleClick = () => {
+    if (onClick) {
+      onClick(project)
+    } else {
+      router.push(`/projects/${project.id}`)
+    }
+  }
 
   return (
     <motion.div
@@ -24,7 +34,7 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.4, delay: (index % 10) * 0.05 }}
-      onClick={() => onClick && onClick(project)}
+      onClick={handleClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(

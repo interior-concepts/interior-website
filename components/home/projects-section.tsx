@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ProjectFilter } from "../projects/project-filter"
 import { ProjectCard } from "../projects/project-card"
-import { ProjectDetailModal } from "../projects/project-detail-modal"
 import { Sparkles, ArrowRight, FolderOpen } from "lucide-react"
 import { Project, fetchProjectsFromDatabase, getStoredProjects } from "@/lib/projects-data"
 
@@ -28,7 +27,6 @@ const ROW_SPAN_PATTERNS = [
 export function ProjectSection() {
   const [projectsList, setProjectsList] = useState<Project[]>([])
   const [activeFilter, setActiveFilter] = useState("all")
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
   const loadProjects = async () => {
     const cached = getStoredProjects()
@@ -121,7 +119,6 @@ export function ProjectSection() {
                   project={project}
                   index={index}
                   spanClass={spanClass}
-                  onClick={(proj) => setSelectedProject(proj)}
                 />
               )
             })}
@@ -150,12 +147,6 @@ export function ProjectSection() {
         </div>
 
       </div>
-
-      {/* One-Click Project Detail Modal */}
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </section>
   )
 }

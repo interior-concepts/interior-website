@@ -43,6 +43,10 @@ import {
   GripVertical,
   EyeOff,
   Briefcase,
+  User,
+  Maximize2,
+  Calendar,
+  Users,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -144,12 +148,14 @@ export default function AdminSettingsPage() {
   const [uploadProgress, setUploadProgress] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const modalMultipleFileInputRef = useRef<HTMLInputElement>(null)
+  const bannerFileInputRef = useRef<HTMLInputElement>(null)
   const heroFileInputRef = useRef<HTMLInputElement>(null)
 
   // Modal State for Create / Edit
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingProject, setEditingProject] = useState<Project | null>(null)
   const [isModalUploading, setIsModalUploading] = useState(false)
+  const [isBannerUploading, setIsBannerUploading] = useState(false)
   const [manualPhotoUrl, setManualPhotoUrl] = useState("")
 
   // ── Hero Image state ──────────────────────────────────────────────────────
@@ -194,26 +200,42 @@ export default function AdminSettingsPage() {
 
   // Form State
   const [formData, setFormData] = useState<{
+    bannerImage: string
     title: string
+    clientName: string
     category: string
     location: string
+    sqft: string
     image: string
     galleryImages: string[]
+    timelineAgreement: string
+    timelineStart: string
+    timelineSixtyPercent: string
+    timelineEnd: string
+    timelineHandover: string
+    teamMembersStr: string
     description: string
     fullDescription: string
-    clientName: string
     completionYear: string
     scopeOfWorkStr: string
     featured: boolean
   }>({
+    bannerImage: "",
     title: "",
+    clientName: "",
     category: "residential",
     location: "Dhaka, Bangladesh",
+    sqft: "",
     image: "",
     galleryImages: [],
+    timelineAgreement: "",
+    timelineStart: "",
+    timelineSixtyPercent: "",
+    timelineEnd: "",
+    timelineHandover: "",
+    teamMembersStr: "",
     description: "",
     fullDescription: "",
-    clientName: "",
     completionYear: "2025",
     scopeOfWorkStr: "Space Planning, Custom Interior, Lighting",
     featured: false,
@@ -650,6 +672,40 @@ export default function AdminSettingsPage() {
     }
   }
 
+  const handleBannerFileUpload = async (file: File) => {
+    if (!file) return
+    setIsBannerUploading(true)
+    try {
+      const data = new FormData()
+      data.append("file", file)
+      data.append("folder", "projects")
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: data,
+      })
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}))
+        throw new Error(errBody.error || "Failed to upload banner image")
+      }
+      const result = (await res.json()) as { url: string }
+      if (result.url) {
+        setFormData((prev) => ({
+          ...prev,
+          bannerImage: result.url,
+          image: prev.image || result.url,
+        }))
+        setSuccessMsg("Banner image uploaded to Vercel Blob!")
+        fetchBlobs()
+      }
+    } catch (err: any) {
+      setErrorMsg(err.message || "Failed uploading banner image.")
+      setTimeout(() => setErrorMsg(""), 5000)
+    } finally {
+      setIsBannerUploading(false)
+      setTimeout(() => setSuccessMsg(""), 4000)
+    }
+  }
+
   const handleBlobSingleFileUpload = async (file: File) => {
     if (!file) return
 
@@ -718,14 +774,22 @@ export default function AdminSettingsPage() {
   const handleOpenCreateModal = () => {
     setEditingProject(null)
     setFormData({
+      bannerImage: "",
       title: "",
+      clientName: "",
       category: "residential",
       location: "Dhaka, Bangladesh",
+      sqft: "",
       image: "",
       galleryImages: [],
+      timelineAgreement: "",
+      timelineStart: "",
+      timelineSixtyPercent: "",
+      timelineEnd: "",
+      timelineHandover: "",
+      teamMembersStr: "",
       description: "",
       fullDescription: "",
-      clientName: "",
       completionYear: "2025",
       scopeOfWorkStr: "Space Planning, Custom Interior, Lighting Architecture",
       featured: false,
@@ -741,14 +805,22 @@ export default function AdminSettingsPage() {
       : (proj.image ? [proj.image] : [])
 
     setFormData({
+      bannerImage: proj.bannerImage || "",
       title: proj.title,
+      clientName: proj.clientName || "",
       category: proj.category,
       location: proj.location,
+      sqft: proj.sqft || "",
       image: proj.image,
       galleryImages: gallery,
+      timelineAgreement: proj.timelineAgreement || "",
+      timelineStart: proj.timelineStart || "",
+      timelineSixtyPercent: proj.timelineSixtyPercent || "",
+      timelineEnd: proj.timelineEnd || "",
+      timelineHandover: proj.timelineHandover || "",
+      teamMembersStr: proj.teamMembers ? proj.teamMembers.join(", ") : "",
       description: proj.description,
       fullDescription: proj.fullDescription || "",
-      clientName: proj.clientName || "",
       completionYear: proj.completionYear || "2025",
       scopeOfWorkStr: proj.scopeOfWork ? proj.scopeOfWork.join(", ") : "",
       featured: !!proj.featured,
@@ -795,8 +867,14 @@ export default function AdminSettingsPage() {
       .map((s) => s.trim())
       .filter((s) => s.length > 0)
 
+    const teamArray = formData.teamMembersStr
+      .split(",")
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0)
+
     const mainCover =
       formData.image ||
+      formData.bannerImage ||
       (formData.galleryImages.length > 0 ? formData.galleryImages[0] : "/placeholder.svg")
     const fullGallery =
       formData.galleryImages.length > 0 ? formData.galleryImages : [mainCover]
@@ -804,14 +882,22 @@ export default function AdminSettingsPage() {
     try {
       const payload: Partial<Project> = {
         id: editingProject ? editingProject.id : undefined,
+        bannerImage: formData.bannerImage || mainCover,
         title: formData.title,
+        clientName: formData.clientName,
         category: formData.category,
         location: formData.location,
+        sqft: formData.sqft,
         image: mainCover,
         galleryImages: fullGallery,
+        timelineAgreement: formData.timelineAgreement,
+        timelineStart: formData.timelineStart,
+        timelineSixtyPercent: formData.timelineSixtyPercent,
+        timelineEnd: formData.timelineEnd,
+        timelineHandover: formData.timelineHandover,
+        teamMembers: teamArray,
         description: formData.description,
         fullDescription: formData.fullDescription,
-        clientName: formData.clientName,
         completionYear: formData.completionYear,
         scopeOfWork: scopeArray,
         featured: formData.featured,
@@ -1267,12 +1353,24 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            {/* Project Grid */}
+            {/* Project Grid (Output Display Sections arranged in project page order) */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredProjects.map((project) => {
-                const photoCount = (project.galleryImages && project.galleryImages.length > 0)
-                  ? project.galleryImages.length
-                  : (project.image ? 1 : 0)
+                const gallery =
+                  project.galleryImages && project.galleryImages.length > 0
+                    ? project.galleryImages
+                    : project.image
+                    ? [project.image]
+                    : []
+                const photoCount = gallery.length
+                const bannerUrl = project.bannerImage || project.image || "/placeholder.svg"
+                const timelineFilled = [
+                  { label: "Agreement", val: project.timelineAgreement },
+                  { label: "Start", val: project.timelineStart },
+                  { label: "60%", val: project.timelineSixtyPercent },
+                  { label: "End", val: project.timelineEnd },
+                  { label: "Handover", val: project.timelineHandover },
+                ]
 
                 return (
                   <div
@@ -1280,46 +1378,135 @@ export default function AdminSettingsPage() {
                     className="bg-black/50 border border-white/10 hover:border-brand-slate-medium/60 rounded-3xl overflow-hidden flex flex-col justify-between group transition-all duration-300 shadow-xl"
                   >
                     <div>
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/80 border-b border-white/10">
+                      {/* 1. Banner of the project */}
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-black/80 border-b border-white/10">
                         <Image
-                          src={project.image || "/placeholder.svg"}
-                          alt={project.title}
+                          src={bannerUrl}
+                          alt={`${project.title} banner`}
                           fill
                           className="object-cover group-hover:scale-105 transition-transform duration-700"
                           unoptimized
                         />
-                        <div className="absolute top-4 left-4 bg-brand-slate/90 backdrop-blur-md border border-white/15 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <div className="absolute top-3 left-3 bg-brand-slate/90 backdrop-blur-md border border-white/15 text-white px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider">
                           {project.category}
                         </div>
 
-                        <div className="absolute bottom-4 left-4 bg-black/80 backdrop-blur-md border border-white/20 text-white/90 px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1.5">
-                          <Images className="w-3.5 h-3.5 text-brand-slate-light" />
-                          <span>{photoCount} Photos</span>
-                        </div>
-
                         {project.featured && (
-                          <div className="absolute top-4 right-4 bg-brand-slate text-white font-semibold px-3 py-1 rounded-full text-xs uppercase tracking-wider shadow-md">
+                          <div className="absolute top-3 right-3 bg-brand-slate text-white font-semibold px-3 py-1 rounded-full text-[11px] uppercase tracking-wider shadow-md">
                             Featured
                           </div>
                         )}
                       </div>
 
-                      <div className="p-6 space-y-3">
-                        <h3 className="font-serif text-2xl font-light text-white leading-snug line-clamp-1">
-                          {project.title}
-                        </h3>
-                        <div className="flex items-center gap-2 text-xs font-medium text-brand-slate-light">
-                          <MapPin className="w-3.5 h-3.5 text-brand-slate-light shrink-0" />
-                          <span>{project.location}</span>
+                      <div className="p-6 space-y-4">
+                        {/* 2. Project Name, Client Name */}
+                        <div className="space-y-1">
+                          <h3 className="font-serif text-xl font-light text-white leading-snug line-clamp-1">
+                            {project.title}
+                          </h3>
+                          <p className="text-xs text-brand-slate-light flex items-center gap-1.5">
+                            <User className="w-3.5 h-3.5 shrink-0" />
+                            <span>Client: {project.clientName || "Private Client"}</span>
+                          </p>
                         </div>
-                        <p className="text-sm text-white/70 line-clamp-2 leading-relaxed font-light pt-1">
+
+                        {/* 3. Project Location & 4. Project SQFT */}
+                        <div className="grid grid-cols-2 gap-2 text-xs text-white/80 bg-white/5 border border-white/10 rounded-xl p-3">
+                          <div className="flex items-center gap-1.5 truncate">
+                            <MapPin className="w-3.5 h-3.5 text-brand-slate-light shrink-0" />
+                            <span className="truncate">{project.location}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 truncate">
+                            <Maximize2 className="w-3.5 h-3.5 text-brand-slate-light shrink-0" />
+                            <span className="truncate">{project.sqft || "N/A SQFT"}</span>
+                          </div>
+                        </div>
+
+                        {/* 5. Project Images (Show 6 preview + remaining count) */}
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-[11px] text-brand-slate-light font-semibold uppercase tracking-wider">
+                            <span className="flex items-center gap-1.5">
+                              <Images className="w-3.5 h-3.5" />
+                              Project Images
+                            </span>
+                            <span>{photoCount} Total</span>
+                          </div>
+                          {gallery.length > 0 && (
+                            <div className="grid grid-cols-6 gap-1.5">
+                              {gallery.slice(0, 6).map((img, i) => (
+                                <div
+                                  key={i}
+                                  className="relative aspect-square rounded-lg overflow-hidden border border-white/15 bg-black"
+                                >
+                                  <Image
+                                    src={img}
+                                    alt={`Thumb ${i + 1}`}
+                                    fill
+                                    className="object-cover"
+                                    unoptimized
+                                  />
+                                  {i === 5 && photoCount > 6 && (
+                                    <div className="absolute inset-0 bg-black/75 flex items-center justify-center text-[10px] font-bold text-white">
+                                      +{photoCount - 6}
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* 6. Project Timeline */}
+                        <div className="space-y-1.5">
+                          <span className="text-[11px] text-brand-slate-light font-semibold uppercase tracking-wider flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5" />
+                            Timeline
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {timelineFilled.map((t) => (
+                              <span
+                                key={t.label}
+                                className={`text-[10px] px-2 py-0.5 rounded-full border ${
+                                  t.val
+                                    ? "bg-white/10 border-brand-slate-medium/40 text-white"
+                                    : "bg-white/5 border-white/10 text-white/40"
+                                }`}
+                              >
+                                {t.label}
+                                {t.val ? `: ${t.val}` : ""}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* 7. Team Worked on This Project */}
+                        <div className="text-xs text-white/80 flex items-start gap-1.5">
+                          <Users className="w-3.5 h-3.5 text-brand-slate-light shrink-0 mt-0.5" />
+                          <span className="line-clamp-1">
+                            {project.teamMembers && project.teamMembers.length > 0
+                              ? project.teamMembers.join(", ")
+                              : "Studio Design & Execution Team"}
+                          </span>
+                        </div>
+
+                        {/* 8. Project Description */}
+                        <p className="text-xs text-white/70 line-clamp-2 leading-relaxed font-light border-t border-white/10 pt-2.5">
                           {project.description}
                         </p>
                       </div>
                     </div>
 
                     {/* Action Bar */}
-                    <div className="p-5 bg-black/80 border-t border-white/10 flex items-center justify-between gap-3">
+                    <div className="p-4 bg-black/80 border-t border-white/10 flex items-center justify-between gap-2">
+                      <Link
+                        href={`/projects/${project.id}`}
+                        target="_blank"
+                        className="bg-white/5 border border-white/15 text-white hover:bg-white/15 font-medium text-xs py-2.5 px-3.5 rounded-full transition-all flex items-center gap-1.5"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 text-brand-slate-light" />
+                        Page
+                      </Link>
+
                       <Button
                         onClick={() => handleOpenEditModal(project)}
                         className="flex-1 bg-brand-slate border border-white/15 text-white hover:bg-brand-slate font-medium text-xs py-2.5 h-auto rounded-full transition-all flex items-center justify-center gap-2"
@@ -1330,7 +1517,7 @@ export default function AdminSettingsPage() {
 
                       <Button
                         onClick={() => handleDelete(project.id, project.title)}
-                        className="bg-white/5 border border-white/10 text-white/60 hover:text-red-400 hover:border-red-500/40 font-medium text-xs py-2.5 px-4 h-auto rounded-full transition-all"
+                        className="bg-white/5 border border-white/10 text-white/60 hover:text-red-400 hover:border-red-500/40 font-medium text-xs py-2.5 px-3.5 h-auto rounded-full transition-all"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
@@ -1947,22 +2134,129 @@ export default function AdminSettingsPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-6 space-y-5">
-              <div>
-                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
-                  Project Title *
-                </label>
+            <form onSubmit={handleSave} className="flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-6 space-y-6">
+              {/* 1. BANNER OF THE PROJECT */}
+              <div className="space-y-3 p-5 bg-black/40 border border-white/10 rounded-2xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <label className="block text-sm font-semibold text-white uppercase tracking-wider">
+                      1. Banner of the Project
+                    </label>
+                    <p className="text-xs text-white/60 font-light mt-0.5">
+                      Hero banner displayed at the top of the project page (falls back to cover photo if empty).
+                    </p>
+                  </div>
+                  <input
+                    type="file"
+                    ref={bannerFileInputRef}
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.[0]) {
+                        handleBannerFileUpload(e.target.files[0])
+                      }
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    onClick={() => bannerFileInputRef.current?.click()}
+                    disabled={isBannerUploading}
+                    className="bg-brand-slate border border-white/15 hover:bg-brand-slate/80 text-white font-medium text-xs px-4 py-2.5 rounded-full shrink-0 flex items-center gap-2"
+                  >
+                    {isBannerUploading ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        Uploading Banner...
+                      </>
+                    ) : (
+                      <>
+                        <CloudUpload className="w-3.5 h-3.5" />
+                        Upload Banner
+                      </>
+                    )}
+                  </Button>
+                </div>
+
                 <input
                   type="text"
-                  required
-                  value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="e.g. Luxury Minimalist Penthouse"
-                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
+                  value={formData.bannerImage}
+                  onChange={(e) => setFormData({ ...formData, bannerImage: e.target.value })}
+                  placeholder="Or paste Banner Image URL..."
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30"
                 />
+
+                {(formData.bannerImage || formData.image) && (
+                  <div className="relative aspect-[21/9] w-full rounded-xl overflow-hidden border border-white/15 bg-black">
+                    <Image
+                      src={formData.bannerImage || formData.image}
+                      alt="Banner preview"
+                      fill
+                      className="object-cover"
+                      unoptimized
+                    />
+                  </div>
+                )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {/* 2. PROJECT NAME & CLIENT NAME */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                    2. Project Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.title}
+                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    placeholder="e.g. Luxury Minimalist Penthouse"
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                    Client Name
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.clientName}
+                    onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
+                    placeholder="e.g. Mr. Tariq Rahman"
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
+                  />
+                </div>
+              </div>
+
+              {/* 3. PROJECT LOCATION & 4. PROJECT SQFT (+ Category & Year) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                    3. Project Location *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.location}
+                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    placeholder="e.g. Gulshan-1, Dhaka, Bangladesh"
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                    4. Project SQFT
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.sqft}
+                    onChange={(e) => setFormData({ ...formData, sqft: e.target.value })}
+                    placeholder="e.g. 2,850 SQFT"
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
+                  />
+                </div>
+
                 <div>
                   <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
                     Category *
@@ -1981,28 +2275,27 @@ export default function AdminSettingsPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
-                    Location *
+                    Completion Year
                   </label>
                   <input
                     type="text"
-                    required
-                    value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    placeholder="e.g. Gulshan-1, Dhaka, Bangladesh"
+                    value={formData.completionYear}
+                    onChange={(e) => setFormData({ ...formData, completionYear: e.target.value })}
+                    placeholder="e.g. 2025"
                     className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
                   />
                 </div>
               </div>
 
-              {/* MULTIPLE PHOTOS & VERCEL BLOB UPLOADER */}
+              {/* 5. PROJECT IMAGES (MULTIPLE PHOTOS & VERCEL BLOB UPLOADER) */}
               <div className="space-y-4 p-6 bg-black/40 border border-white/10 rounded-2xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <label className="block text-sm font-semibold text-white uppercase tracking-wider">
-                      Project Photos (Vercel Blob Storage)
+                      5. Project Images (Vercel Blob Storage)
                     </label>
                     <p className="text-xs text-white/60 font-light mt-0.5">
-                      Select multiple photos to upload at once directly to Vercel Blob.
+                      First 6 images show immediately on the project page; remaining images appear under &quot;Show More&quot;.
                     </p>
                   </div>
 
@@ -2072,7 +2365,7 @@ export default function AdminSettingsPage() {
 
                   {formData.galleryImages.length === 0 ? (
                     <div className="p-6 text-center border border-dashed border-white/15 rounded-xl text-white/40 text-xs font-light">
-                      No photos attached. Click "Upload Multiple Photos" above to select images.
+                      No photos attached. Click &quot;Upload Multiple Photos&quot; above to select images.
                     </div>
                   ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
@@ -2121,72 +2414,136 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
-                  Short Card Summary *
-                </label>
-                <textarea
-                  required
-                  rows={2}
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Brief summary displayed on portfolio grid card..."
-                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
-                  Full Project Detail Story
-                </label>
-                <textarea
-                  rows={3}
-                  value={formData.fullDescription}
-                  onChange={(e) => setFormData({ ...formData, fullDescription: e.target.value })}
-                  placeholder="Detailed project narrative shown inside the detail modal..."
-                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {/* 6. PROJECT TIMELINE */}
+              <div className="space-y-4 p-6 bg-black/40 border border-white/10 rounded-2xl">
                 <div>
-                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
-                    Client Name
+                  <label className="block text-sm font-semibold text-white uppercase tracking-wider">
+                    6. Project Timeline
                   </label>
-                  <input
-                    type="text"
-                    value={formData.clientName}
-                    onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
-                    placeholder="e.g. Private Villa Owner"
-                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
-                  />
+                  <p className="text-xs text-white/60 font-light mt-0.5">
+                    Agreement — Start — 60 Percent Work — End — Handover Ceremony
+                  </p>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
-                    Completion Year
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.completionYear}
-                    onChange={(e) => setFormData({ ...formData, completionYear: e.target.value })}
-                    placeholder="e.g. 2025"
-                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-[11px] font-semibold text-white/70 uppercase tracking-wider mb-1.5">
+                      Agreement
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.timelineAgreement}
+                      onChange={(e) => setFormData({ ...formData, timelineAgreement: e.target.value })}
+                      placeholder="e.g. Jan 10, 2025"
+                      className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-white/70 uppercase tracking-wider mb-1.5">
+                      Start
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.timelineStart}
+                      onChange={(e) => setFormData({ ...formData, timelineStart: e.target.value })}
+                      placeholder="e.g. Jan 20, 2025"
+                      className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-white/70 uppercase tracking-wider mb-1.5">
+                      60 Percent Work
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.timelineSixtyPercent}
+                      onChange={(e) => setFormData({ ...formData, timelineSixtyPercent: e.target.value })}
+                      placeholder="e.g. Mar 15, 2025"
+                      className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-white/70 uppercase tracking-wider mb-1.5">
+                      End
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.timelineEnd}
+                      onChange={(e) => setFormData({ ...formData, timelineEnd: e.target.value })}
+                      placeholder="e.g. May 05, 2025"
+                      className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30"
+                    />
+                  </div>
+                  <div className="sm:col-span-2 lg:col-span-2">
+                    <label className="block text-[11px] font-semibold text-white/70 uppercase tracking-wider mb-1.5">
+                      Handover Ceremony
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.timelineHandover}
+                      onChange={(e) => setFormData({ ...formData, timelineHandover: e.target.value })}
+                      placeholder="e.g. May 12, 2025"
+                      className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30"
+                    />
+                  </div>
                 </div>
               </div>
 
+              {/* 7. TEAM WORKED ON THIS PROJECT */}
               <div>
                 <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
-                  Scope of Work (Comma separated)
+                  7. Team Worked on This Project (Comma separated)
                 </label>
                 <input
                   type="text"
-                  value={formData.scopeOfWorkStr}
-                  onChange={(e) => setFormData({ ...formData, scopeOfWorkStr: e.target.value })}
-                  placeholder="e.g. Space Planning, Marble Wall Crafting, Lighting Architecture"
+                  value={formData.teamMembersStr}
+                  onChange={(e) => setFormData({ ...formData, teamMembersStr: e.target.value })}
+                  placeholder="e.g. Ar. Rafiq (Lead Architect), Nadia (Interior Designer), Karim (Site Engineer)"
                   className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
                 />
+              </div>
+
+              {/* 8. PROJECT DESCRIPTION */}
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                    8. Project Description — Short Summary *
+                  </label>
+                  <textarea
+                    required
+                    rows={2}
+                    value={formData.description}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    placeholder="Brief summary displayed on portfolio grid card..."
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                    Full Project Description
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={formData.fullDescription}
+                    onChange={(e) => setFormData({ ...formData, fullDescription: e.target.value })}
+                    placeholder="Detailed project narrative shown on the dedicated project page..."
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                    Scope of Work (Comma separated)
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.scopeOfWorkStr}
+                    onChange={(e) => setFormData({ ...formData, scopeOfWorkStr: e.target.value })}
+                    placeholder="e.g. Space Planning, Marble Wall Crafting, Lighting Architecture"
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
+                  />
+                </div>
               </div>
 
               <div className="flex items-center gap-3 pt-2">

@@ -54,20 +54,28 @@ model Media {
 }
 
 model Project {
-  id              BigInt   @id @default(autoincrement())
-  title           String
-  category        String
-  location        String   @default("Dhaka, Bangladesh")
-  image           String
-  galleryImages   String[] @default([])
-  description     String
-  fullDescription String?
-  clientName      String?
-  completionYear  String?  @default("2025")
-  scopeOfWork     String[] @default([])
-  featured        Boolean  @default(false)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id                   BigInt   @id @default(autoincrement())
+  title                String
+  category             String
+  location             String   @default("Dhaka, Bangladesh")
+  image                String
+  bannerImage          String?
+  galleryImages        String[] @default([])
+  description          String
+  fullDescription      String?
+  clientName           String?
+  sqft                 String?
+  completionYear       String?  @default("2025")
+  scopeOfWork          String[] @default([])
+  teamMembers          String[] @default([])
+  timelineAgreement    String?
+  timelineStart        String?
+  timelineSixtyPercent String?
+  timelineEnd          String?
+  timelineHandover     String?
+  featured             Boolean  @default(false)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 
   @@index([category])
   @@index([featured])

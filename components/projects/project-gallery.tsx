@@ -4,7 +4,6 @@ import { useState, useEffect, useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ProjectFilter } from "./project-filter"
 import { ProjectCard } from "./project-card"
-import { ProjectDetailModal } from "./project-detail-modal"
 import { Button } from "@/components/ui/button"
 import { ChevronDown, ChevronUp, Search, FolderOpen, Sparkles } from "lucide-react"
 import { Project, fetchProjectsFromDatabase, getStoredProjects } from "@/lib/projects-data"
@@ -30,7 +29,6 @@ export function ProjectGallery() {
   const [activeFilter, setActiveFilter] = useState("all")
   const [searchQuery, setSearchQuery] = useState("")
   const [showAll, setShowAll] = useState(false)
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
   const loadProjects = async () => {
     // 1. Initial cached display for instant rendering
@@ -154,7 +152,6 @@ export function ProjectGallery() {
                   project={project}
                   index={index}
                   spanClass={spanClass}
-                  onClick={(proj) => setSelectedProject(proj)}
                 />
               )
             })}
@@ -201,12 +198,6 @@ export function ProjectGallery() {
         </div>
 
       </div>
-
-      {/* One-Click Project Detail Modal */}
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </section>
   )
 }

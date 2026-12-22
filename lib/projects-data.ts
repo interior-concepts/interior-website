@@ -4,12 +4,20 @@ export interface Project {
   category: string
   location: string
   image: string
+  bannerImage?: string | null
   galleryImages?: string[]
   description: string
-  fullDescription?: string
-  clientName?: string
-  completionYear?: string
+  fullDescription?: string | null
+  clientName?: string | null
+  sqft?: string | null
+  completionYear?: string | null
   scopeOfWork?: string[]
+  teamMembers?: string[]
+  timelineAgreement?: string | null
+  timelineStart?: string | null
+  timelineSixtyPercent?: string | null
+  timelineEnd?: string | null
+  timelineHandover?: string | null
   featured?: boolean
   createdAt?: string
   updatedAt?: string
