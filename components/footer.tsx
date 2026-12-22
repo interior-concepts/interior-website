@@ -95,7 +95,7 @@ export function Footer() {
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <Image
-                  src="/LogoAndIcon/Interior Concepts dark Logo veritcal.png"
+                  src="/LogoAndIcon/Interior_Concepts_Logo_vertical_transparent.png"
                   alt="Interior Concepts Studio"
                   width={160}
                   height={70}

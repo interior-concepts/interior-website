@@ -60,7 +60,7 @@ export function Header() {
 				<div className="flex h-20 items-center justify-between">
 					<Link href="/" className="flex items-center">
 						<Image
-							src="/LogoAndIcon/Interior Concepts Studio Logo.png"
+							src="/LogoAndIcon/Interior_Concepts_Logo_horizontal_transparent.png"
 							alt="Interior Concepts Studio"
 							width={220}
 							height={72}
