@@ -1,6 +1,5 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Montserrat, Lato, Cormorant_Garamond, Noto_Sans_Bengali } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { Header } from "@/components/header"
@@ -8,35 +7,6 @@ import { Footer } from "@/components/footer"
 import WhatsAppButton from "@/components/whatsAppButton"
 import { LocalBusinessJsonLd, ServiceJsonLd } from "@/components/seo/json-ld"
 import { siteUrl } from "@/lib/site"
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-montserrat",
-  display: "swap",
-})
-
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["300", "400", "700", "900"],
-  variable: "--font-lato",
-  display: "swap",
-})
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["italic", "normal"],
-  variable: "--font-cormorant",
-  display: "swap",
-})
-
-const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ["bengali"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-bengali",
-  display: "swap",
-})
 
 const siteName = "Interior Concepts Studio"
 const defaultTitle = "Interior Concepts Studio | Home Interior Design in Bangladesh"
@@ -112,7 +82,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${lato.variable} ${cormorant.variable} ${notoSansBengali.variable}`}>
+    <html lang="en">
       <body className="font-sans antialiased" suppressHydrationWarning={true}>
         <Header />
         <LocalBusinessJsonLd />

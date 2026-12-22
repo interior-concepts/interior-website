@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lato:wght@300;400;700;900&family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -85,10 +86,10 @@
   --color-brand-slate-light: var(--brand-slate-light);
   --color-brand-slate-medium: var(--brand-slate-medium);
   --color-brand-white: var(--brand-white);
-  --font-sans: var(--font-lato), var(--font-noto-bengali), "Lato", "Noto Sans Bengali", sans-serif;
-  --font-serif: var(--font-montserrat), var(--font-noto-bengali), "Montserrat", "Noto Sans Bengali", sans-serif;
-  --font-heading: var(--font-montserrat), var(--font-noto-bengali), "Montserrat", "Noto Sans Bengali", sans-serif;
-  --font-italic: var(--font-cormorant), var(--font-noto-bengali), "Cormorant Garamond", "Noto Sans Bengali", serif;
+  --font-sans: "Lato", "Noto Sans Bengali", sans-serif;
+  --font-serif: "Montserrat", "Noto Sans Bengali", sans-serif;
+  --font-heading: "Montserrat", "Noto Sans Bengali", sans-serif;
+  --font-italic: "Cormorant Garamond", "Noto Sans Bengali", serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -134,16 +135,16 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-family: var(--font-lato), var(--font-noto-bengali), "Lato", "Noto Sans Bengali", sans-serif;
+    font-family: "Lato", "Noto Sans Bengali", sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-montserrat), var(--font-noto-bengali), "Montserrat", "Noto Sans Bengali", sans-serif;
+    font-family: "Montserrat", "Noto Sans Bengali", sans-serif;
   }
   p {
-    font-family: var(--font-lato), var(--font-noto-bengali), "Lato", "Noto Sans Bengali", sans-serif;
+    font-family: "Lato", "Noto Sans Bengali", sans-serif;
   }
   em, i, .italic {
-    font-family: var(--font-cormorant), var(--font-noto-bengali), "Cormorant Garamond", "Noto Sans Bengali", serif;
+    font-family: "Cormorant Garamond", "Noto Sans Bengali", serif;
     font-style: italic;
   }
 }

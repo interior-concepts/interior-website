@@ -107,7 +107,7 @@ export function ProcessSection() {
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ duration: 0.5, delay: 0.15 }}
               className="mt-2.5 text-base font-medium text-brand-slate"
-              style={{ fontFamily: 'var(--font-noto-bengali), "Noto Sans Bengali", sans-serif' }}
+              style={{ fontFamily: '"Noto Sans Bengali", sans-serif' }}
             >
               নকশা থেকে বাস্তবায়ন, প্রতিটি ধাপে যত্ন
             </motion.p>
@@ -222,7 +222,7 @@ export function ProcessSection() {
             </h2>
             <p
               className="mt-3 text-base font-medium text-brand-slate sm:text-lg"
-              style={{ fontFamily: 'var(--font-noto-bengali), "Noto Sans Bengali", sans-serif' }}
+              style={{ fontFamily: '"Noto Sans Bengali", sans-serif' }}
             >
               নকশা থেকে বাস্তবায়ন, প্রতিটি ধাপে যত্ন
             </p>
