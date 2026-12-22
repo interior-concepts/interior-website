@@ -933,24 +933,24 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#071919] text-white font-sans selection:bg-[#a57c00] selection:text-white">
+    <main className="min-h-screen overflow-x-hidden bg-brand-slate text-white font-sans selection:bg-brand-slate selection:text-white">
       {/* ── LOGIN WALL ─────────────────────────────────────────────── */}
       {!isAuthenticated && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060f0f]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-slate">
           {/* glow blobs */}
-          <div className="pointer-events-none absolute left-1/4 top-0 h-[500px] w-[500px] rounded-full bg-[#a57c00]/10 blur-[120px]" />
-          <div className="pointer-events-none absolute bottom-0 right-1/4 h-[500px] w-[500px] rounded-full bg-[#0d3d3d]/40 blur-[120px]" />
+          <div className="pointer-events-none absolute left-1/4 top-0 h-[500px] w-[500px] rounded-full bg-brand-slate-medium/10 blur-[120px]" />
+          <div className="pointer-events-none absolute bottom-0 right-1/4 h-[500px] w-[500px] rounded-full bg-brand-slate/40 blur-[120px]" />
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="relative w-full max-w-md mx-4 bg-[#091e1e] border border-[#a57c00]/30 rounded-3xl p-6 sm:p-10 shadow-2xl"
+            className="relative w-full max-w-md mx-4 bg-brand-slate border border-brand-slate-medium/30 rounded-3xl p-6 sm:p-10 shadow-2xl"
           >
             {/* Logo */}
             <div className="flex justify-center mb-8">
               <Image
-                src="/Logo/interior-concept-logobg-removed.png"
+                src="/LogoAndIcon/Interior Concepts dark Logo veritcal.png"
                 alt="Interior Concepts Studio"
                 width={180}
                 height={60}
@@ -959,7 +959,7 @@ export default function AdminSettingsPage() {
             </div>
 
             <div className="mb-8 text-center">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#a57c00]/15 border border-[#a57c00]/30 text-[#e6c660] text-xs font-semibold uppercase tracking-widest mb-3">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-slate-medium/15 border border-brand-slate-medium/30 text-brand-slate-light text-xs font-semibold uppercase tracking-widest mb-3">
                 <Lock className="w-3.5 h-3.5" />
                 Admin Access
               </div>
@@ -979,7 +979,7 @@ export default function AdminSettingsPage() {
                   value={loginUsername}
                   onChange={(e) => setLoginUsername(e.target.value)}
                   placeholder="Enter username"
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00] transition-colors"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium transition-colors"
                 />
               </div>
 
@@ -995,7 +995,7 @@ export default function AdminSettingsPage() {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="Enter password"
-                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 pr-11 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00] transition-colors"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 pr-11 text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium transition-colors"
                   />
                   <button
                     type="button"
@@ -1021,7 +1021,7 @@ export default function AdminSettingsPage() {
               <Button
                 type="submit"
                 disabled={isLoggingIn}
-                className="w-full bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold py-3.5 rounded-xl shadow-lg transition-all mt-2 flex items-center justify-center gap-2"
+                className="w-full bg-brand-slate hover:bg-brand-slate text-white font-semibold py-3.5 rounded-xl shadow-lg transition-all mt-2 flex items-center justify-center gap-2"
               >
                 {isLoggingIn ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Verifying...</>
@@ -1038,8 +1038,8 @@ export default function AdminSettingsPage() {
       {isAuthenticated && (
       <div className="pt-20 sm:pt-24 pb-16 sm:pb-24 relative">
       {/* Subtle Background Glow Elements */}
-      <div className="fixed top-0 left-1/4 w-[600px] h-[600px] bg-[#a57c00]/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-[#0d3d3d]/40 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="fixed top-0 left-1/4 w-[600px] h-[600px] bg-brand-slate-medium/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-brand-slate/40 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
@@ -1048,8 +1048,8 @@ export default function AdminSettingsPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#a57c00]/15 border border-[#a57c00]/30 text-[#e6c660] text-xs font-semibold uppercase tracking-widest">
-                  <Sparkles className="w-3.5 h-3.5 text-[#a57c00]" />
+                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand-slate-medium/15 border border-brand-slate-medium/30 text-brand-slate-light text-xs font-semibold uppercase tracking-widest">
+                  <Sparkles className="w-3.5 h-3.5 text-brand-slate-light" />
                   <span>Interior Concepts Control Desk</span>
                 </div>
                 <button
@@ -1070,16 +1070,16 @@ export default function AdminSettingsPage() {
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <Link href="/projects#project-gallery" target="_blank">
                 <Button className="bg-white/5 border border-white/15 text-white hover:bg-white/10 font-medium text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 h-auto rounded-full transition-all flex items-center gap-2">
-                  <Eye className="w-4 h-4 text-[#a57c00]" />
+                  <Eye className="w-4 h-4 text-brand-slate-light" />
                   View Live Site
                 </Button>
               </Link>
 
               <Button
                 onClick={handleSyncBlobsToProjects}
-                className="bg-[#0d3d3d] border border-[#a57c00]/40 text-[#e6c660] hover:bg-[#1a5a5a] font-medium text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 h-auto rounded-full transition-all flex items-center gap-2"
+                className="bg-brand-slate border border-brand-slate-medium/40 text-brand-slate-light hover:bg-brand-slate font-medium text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 h-auto rounded-full transition-all flex items-center gap-2"
               >
-                <RefreshCw className="w-4 h-4 text-[#a57c00]" />
+                <RefreshCw className="w-4 h-4 text-brand-slate-light" />
                 Sync Blobs to Projects
               </Button>
 
@@ -1093,7 +1093,7 @@ export default function AdminSettingsPage() {
 
               <Button
                 onClick={handleOpenCreateModal}
-                className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 h-auto rounded-full shadow-lg hover:shadow-[#a57c00]/25 transition-all flex items-center gap-2"
+                className="bg-brand-slate hover:bg-brand-slate text-white font-semibold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 h-auto rounded-full shadow-lg hover:shadow-brand-slate-medium/25 transition-all flex items-center gap-2"
               >
                 <Plus className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
                 New Project
@@ -1109,10 +1109,10 @@ export default function AdminSettingsPage() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="mb-8 p-5 rounded-2xl bg-[#0d3d3d] border border-[#a57c00]/40 text-white font-medium text-sm flex items-center justify-between shadow-xl"
+              className="mb-8 p-5 rounded-2xl bg-brand-slate border border-brand-slate-medium/40 text-white font-medium text-sm flex items-center justify-between shadow-xl"
             >
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#a57c00] shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-brand-slate-light shrink-0" />
                 <span>{successMsg}</span>
               </div>
               <button onClick={() => setSuccessMsg("")} className="text-white/60 hover:text-white">
@@ -1142,7 +1142,7 @@ export default function AdminSettingsPage() {
         {/* Dashboard Analytics & Status Overview */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-12">
           <div className="p-6 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md space-y-2">
-            <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block">
+            <span className="text-xs uppercase tracking-widest text-brand-slate-light font-semibold block">
               Total Projects
             </span>
             <div className="text-3xl sm:text-4xl font-serif text-white font-light">
@@ -1152,7 +1152,7 @@ export default function AdminSettingsPage() {
           </div>
 
           <div className="p-6 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md space-y-2">
-            <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block">
+            <span className="text-xs uppercase tracking-widest text-brand-slate-light font-semibold block">
               Residential
             </span>
             <div className="text-3xl sm:text-4xl font-serif text-white font-light">
@@ -1162,7 +1162,7 @@ export default function AdminSettingsPage() {
           </div>
 
           <div className="p-6 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md space-y-2">
-            <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block">
+            <span className="text-xs uppercase tracking-widest text-brand-slate-light font-semibold block">
               Commercial
             </span>
             <div className="text-3xl sm:text-4xl font-serif text-white font-light">
@@ -1171,14 +1171,14 @@ export default function AdminSettingsPage() {
             <p className="text-xs text-white/50">Offices & Lounges</p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-[#0d3d3d] to-black border border-[#a57c00]/30 backdrop-blur-md space-y-2">
-            <span className="text-xs uppercase tracking-widest text-[#e6c660] font-semibold block flex items-center gap-1.5">
-              <CloudUpload className="w-3.5 h-3.5 text-[#a57c00]" /> Vercel Blob
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-brand-slate to-black border border-brand-slate-medium/30 backdrop-blur-md space-y-2">
+            <span className="text-xs uppercase tracking-widest text-brand-slate-light font-semibold block flex items-center gap-1.5">
+              <CloudUpload className="w-3.5 h-3.5 text-brand-slate-light" /> Vercel Blob
             </span>
             <div className="text-3xl sm:text-4xl font-serif text-white font-light">
               {blobs.length} <span className="text-xs font-sans text-white/50">files</span>
             </div>
-            <p className="text-xs text-[#a57c00]/90">Cloud asset bucket</p>
+            <p className="text-xs text-brand-slate-light/90">Cloud asset bucket</p>
           </div>
         </div>
 
@@ -1188,11 +1188,11 @@ export default function AdminSettingsPage() {
             onClick={() => setActiveTab("projects")}
             className={`px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
               activeTab === "projects"
-                ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
+                ? "bg-brand-slate text-white border border-brand-slate-medium/50 shadow-md"
                 : "bg-black/30 text-white/60 hover:text-white border border-white/5"
             }`}
           >
-            <Database className="w-4 h-4 text-[#a57c00]" />
+            <Database className="w-4 h-4 text-brand-slate-light" />
             <span>Portfolio Projects ({projects.length})</span>
           </button>
 
@@ -1200,11 +1200,11 @@ export default function AdminSettingsPage() {
             onClick={() => setActiveTab("blob")}
             className={`px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
               activeTab === "blob"
-                ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
+                ? "bg-brand-slate text-white border border-brand-slate-medium/50 shadow-md"
                 : "bg-black/30 text-white/60 hover:text-white border border-white/5"
             }`}
           >
-            <CloudUpload className="w-4 h-4 text-[#a57c00]" />
+            <CloudUpload className="w-4 h-4 text-brand-slate-light" />
             <span>Media Library ({blobs.length})</span>
           </button>
 
@@ -1212,11 +1212,11 @@ export default function AdminSettingsPage() {
             onClick={() => { setActiveTab("hero"); fetchHeroImages() }}
             className={`px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
               activeTab === "hero"
-                ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
+                ? "bg-brand-slate text-white border border-brand-slate-medium/50 shadow-md"
                 : "bg-black/30 text-white/60 hover:text-white border border-white/5"
             }`}
           >
-            <LayoutDashboard className="w-4 h-4 text-[#a57c00]" />
+            <LayoutDashboard className="w-4 h-4 text-brand-slate-light" />
             <span>Hero Images ({heroImages.length})</span>
           </button>
 
@@ -1224,11 +1224,11 @@ export default function AdminSettingsPage() {
             onClick={() => { setActiveTab("services"); fetchServiceCards() }}
             className={`px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
               activeTab === "services"
-                ? "bg-[#0d3d3d] text-white border border-[#a57c00]/50 shadow-md"
+                ? "bg-brand-slate text-white border border-brand-slate-medium/50 shadow-md"
                 : "bg-black/30 text-white/60 hover:text-white border border-white/5"
             }`}
           >
-            <Briefcase className="w-4 h-4 text-[#a57c00]" />
+            <Briefcase className="w-4 h-4 text-brand-slate-light" />
             <span>What We Offer ({serviceCards.length})</span>
           </button>
         </div>
@@ -1245,7 +1245,7 @@ export default function AdminSettingsPage() {
                   placeholder="Search project title or location..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-full pl-11 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#a57c00] transition-colors"
+                  className="w-full bg-white/5 border border-white/10 rounded-full pl-11 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-brand-slate-medium transition-colors"
                 />
               </div>
 
@@ -1257,7 +1257,7 @@ export default function AdminSettingsPage() {
                     onClick={() => setCategoryFilter(cat)}
                     className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider capitalize transition-all shrink-0 ${
                       categoryFilter === cat
-                        ? "bg-[#a57c00] text-white"
+                        ? "bg-brand-slate text-white"
                         : "bg-white/5 text-white/70 hover:text-white border border-white/10"
                     }`}
                   >
@@ -1277,7 +1277,7 @@ export default function AdminSettingsPage() {
                 return (
                   <div
                     key={project.id}
-                    className="bg-black/50 border border-white/10 hover:border-[#a57c00]/60 rounded-3xl overflow-hidden flex flex-col justify-between group transition-all duration-300 shadow-xl"
+                    className="bg-black/50 border border-white/10 hover:border-brand-slate-medium/60 rounded-3xl overflow-hidden flex flex-col justify-between group transition-all duration-300 shadow-xl"
                   >
                     <div>
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/80 border-b border-white/10">
@@ -1288,17 +1288,17 @@ export default function AdminSettingsPage() {
                           className="object-cover group-hover:scale-105 transition-transform duration-700"
                           unoptimized
                         />
-                        <div className="absolute top-4 left-4 bg-[#0d3d3d]/90 backdrop-blur-md border border-white/15 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <div className="absolute top-4 left-4 bg-brand-slate/90 backdrop-blur-md border border-white/15 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
                           {project.category}
                         </div>
 
                         <div className="absolute bottom-4 left-4 bg-black/80 backdrop-blur-md border border-white/20 text-white/90 px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1.5">
-                          <Images className="w-3.5 h-3.5 text-[#a57c00]" />
+                          <Images className="w-3.5 h-3.5 text-brand-slate-light" />
                           <span>{photoCount} Photos</span>
                         </div>
 
                         {project.featured && (
-                          <div className="absolute top-4 right-4 bg-[#a57c00] text-white font-semibold px-3 py-1 rounded-full text-xs uppercase tracking-wider shadow-md">
+                          <div className="absolute top-4 right-4 bg-brand-slate text-white font-semibold px-3 py-1 rounded-full text-xs uppercase tracking-wider shadow-md">
                             Featured
                           </div>
                         )}
@@ -1308,8 +1308,8 @@ export default function AdminSettingsPage() {
                         <h3 className="font-serif text-2xl font-light text-white leading-snug line-clamp-1">
                           {project.title}
                         </h3>
-                        <div className="flex items-center gap-2 text-xs font-medium text-[#a57c00]">
-                          <MapPin className="w-3.5 h-3.5 text-[#a57c00] shrink-0" />
+                        <div className="flex items-center gap-2 text-xs font-medium text-brand-slate-light">
+                          <MapPin className="w-3.5 h-3.5 text-brand-slate-light shrink-0" />
                           <span>{project.location}</span>
                         </div>
                         <p className="text-sm text-white/70 line-clamp-2 leading-relaxed font-light pt-1">
@@ -1322,9 +1322,9 @@ export default function AdminSettingsPage() {
                     <div className="p-5 bg-black/80 border-t border-white/10 flex items-center justify-between gap-3">
                       <Button
                         onClick={() => handleOpenEditModal(project)}
-                        className="flex-1 bg-[#0d3d3d] border border-white/15 text-white hover:bg-[#1a5a5a] font-medium text-xs py-2.5 h-auto rounded-full transition-all flex items-center justify-center gap-2"
+                        className="flex-1 bg-brand-slate border border-white/15 text-white hover:bg-brand-slate font-medium text-xs py-2.5 h-auto rounded-full transition-all flex items-center justify-center gap-2"
                       >
-                        <Edit3 className="w-3.5 h-3.5 text-[#a57c00]" />
+                        <Edit3 className="w-3.5 h-3.5 text-brand-slate-light" />
                         Edit & Photos
                       </Button>
 
@@ -1342,14 +1342,14 @@ export default function AdminSettingsPage() {
 
             {filteredProjects.length === 0 && (
               <div className="text-center py-24 bg-black/30 rounded-3xl border border-white/10 space-y-4 max-w-xl mx-auto">
-                <FolderPlus className="w-12 h-12 text-[#a57c00] mx-auto opacity-70" />
+                <FolderPlus className="w-12 h-12 text-brand-slate-light mx-auto opacity-70" />
                 <h3 className="font-serif text-2xl font-light text-white">No Projects Found</h3>
                 <p className="text-sm font-light text-white/60 max-w-md mx-auto">
                   Your portfolio is currently empty. Click below to add a new interior project with photos on Vercel Blob!
                 </p>
                 <Button
                   onClick={handleOpenCreateModal}
-                  className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-8 py-3 rounded-full transition-all shadow-lg mt-2"
+                  className="bg-brand-slate hover:bg-brand-slate text-white font-semibold text-sm px-8 py-3 rounded-full transition-all shadow-lg mt-2"
                 >
                   <Plus className="w-4 h-4 mr-2" />
                   Create New Project
@@ -1366,7 +1366,7 @@ export default function AdminSettingsPage() {
             <div className="bg-black/50 border border-white/10 rounded-3xl p-8 space-y-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/10">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#a57c00]/15 text-[#e6c660] text-xs font-semibold uppercase tracking-wider mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-slate-medium/15 text-brand-slate-light text-xs font-semibold uppercase tracking-wider mb-2">
                     Global Blob CDN + Neon Postgres Sync
                   </div>
                   <h2 className="font-serif text-3xl font-light text-white">Cloud Media Library</h2>
@@ -1380,13 +1380,13 @@ export default function AdminSettingsPage() {
                   disabled={isLoadingBlobs}
                   className="bg-white/5 border border-white/15 text-white hover:bg-white/10 font-medium text-xs px-5 py-3 rounded-full transition-all"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 mr-2 text-[#a57c00] ${isLoadingBlobs ? "animate-spin" : ""}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 mr-2 text-brand-slate-light ${isLoadingBlobs ? "animate-spin" : ""}`} />
                   Refresh Assets
                 </Button>
               </div>
 
               {/* Drag and Drop Zone */}
-              <div className="bg-white/5 border border-dashed border-white/20 hover:border-[#a57c00] rounded-2xl p-10 text-center transition-all">
+              <div className="bg-white/5 border border-dashed border-white/20 hover:border-brand-slate-medium rounded-2xl p-10 text-center transition-all">
                 <input
                   type="file"
                   ref={fileInputRef}
@@ -1398,7 +1398,7 @@ export default function AdminSettingsPage() {
                 />
 
                 <div className="max-w-md mx-auto space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-[#0d3d3d] border border-[#a57c00]/40 text-[#a57c00] flex items-center justify-center mx-auto shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-brand-slate border border-brand-slate-medium/40 text-brand-slate-light flex items-center justify-center mx-auto shadow-lg">
                     <CloudUpload className="w-7 h-7" />
                   </div>
                   <div>
@@ -1410,7 +1410,7 @@ export default function AdminSettingsPage() {
 
                   {uploadProgress && (
                     <div className="flex items-center justify-center gap-2 text-white font-medium text-xs py-2">
-                      <Loader2 className="w-4 h-4 animate-spin text-[#a57c00]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-brand-slate-light" />
                       <span>{uploadProgress}</span>
                     </div>
                   )}
@@ -1418,7 +1418,7 @@ export default function AdminSettingsPage() {
                   <Button
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploadingBlob}
-                    className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-lg transition-all"
+                    className="bg-brand-slate hover:bg-brand-slate text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-lg transition-all"
                   >
                     {isUploadingBlob ? "Uploading..." : "Select File"}
                   </Button>
@@ -1434,7 +1434,7 @@ export default function AdminSettingsPage() {
 
               {isLoadingBlobs ? (
                 <div className="py-20 text-center text-white/50 font-light flex items-center justify-center gap-3">
-                  <Loader2 className="w-5 h-5 animate-spin text-[#a57c00]" />
+                  <Loader2 className="w-5 h-5 animate-spin text-brand-slate-light" />
                   <span>Loading cloud assets...</span>
                 </div>
               ) : blobs.length === 0 ? (
@@ -1448,7 +1448,7 @@ export default function AdminSettingsPage() {
                     return (
                       <div
                         key={blob.url}
-                        className="bg-black/50 border border-white/10 hover:border-[#a57c00]/60 rounded-2xl p-5 flex flex-col justify-between space-y-4 transition-all shadow-lg"
+                        className="bg-black/50 border border-white/10 hover:border-brand-slate-medium/60 rounded-2xl p-5 flex flex-col justify-between space-y-4 transition-all shadow-lg"
                       >
                         <div className="space-y-3">
                           {isImage ? (
@@ -1485,12 +1485,12 @@ export default function AdminSettingsPage() {
                           >
                             {copiedUrl === blob.url ? (
                               <>
-                                <Check className="w-3.5 h-3.5 text-[#a57c00]" />
+                                <Check className="w-3.5 h-3.5 text-brand-slate-light" />
                                 Copied!
                               </>
                             ) : (
                               <>
-                                <Copy className="w-3.5 h-3.5 text-[#a57c00]" />
+                                <Copy className="w-3.5 h-3.5 text-brand-slate-light" />
                                 Copy URL
                               </>
                             )}
@@ -1526,8 +1526,8 @@ export default function AdminSettingsPage() {
           <div className="space-y-10">
 
             {/* Info banner */}
-            <div className="p-5 rounded-2xl bg-[#0d3d3d]/60 border border-[#a57c00]/30 flex items-start gap-4">
-              <LayoutDashboard className="w-5 h-5 text-[#a57c00] mt-0.5 shrink-0" />
+            <div className="p-5 rounded-2xl bg-brand-slate/60 border border-brand-slate-medium/30 flex items-start gap-4">
+              <LayoutDashboard className="w-5 h-5 text-brand-slate-light mt-0.5 shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-white mb-1">Home Page Hero Section</p>
                 <p className="text-xs text-white/60 leading-relaxed">
@@ -1541,7 +1541,7 @@ export default function AdminSettingsPage() {
               <h2 className="font-serif text-2xl font-light text-white">Add Hero Image</h2>
 
               {/* Upload from device */}
-              <div className="bg-white/5 border border-dashed border-white/20 hover:border-[#a57c00] rounded-2xl p-8 text-center transition-all">
+              <div className="bg-white/5 border border-dashed border-white/20 hover:border-brand-slate-medium rounded-2xl p-8 text-center transition-all">
                 <input
                   type="file"
                   ref={heroFileInputRef}
@@ -1554,8 +1554,8 @@ export default function AdminSettingsPage() {
                   }}
                 />
                 <div className="max-w-sm mx-auto space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-[#0d3d3d] border border-[#a57c00]/40 flex items-center justify-center mx-auto">
-                    <CloudUpload className="w-7 h-7 text-[#a57c00]" />
+                  <div className="w-14 h-14 rounded-full bg-brand-slate border border-brand-slate-medium/40 flex items-center justify-center mx-auto">
+                    <CloudUpload className="w-7 h-7 text-brand-slate-light" />
                   </div>
                   <div>
                     <p className="text-white font-medium text-sm">Upload from your device</p>
@@ -1566,12 +1566,12 @@ export default function AdminSettingsPage() {
                     value={heroUploadTitle}
                     onChange={(e) => setHeroUploadTitle(e.target.value)}
                     placeholder="Optional label / caption"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium"
                   />
                   <Button
                     onClick={() => heroFileInputRef.current?.click()}
                     disabled={isUploadingHero}
-                    className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-8 py-3 rounded-full shadow-lg transition-all"
+                    className="bg-brand-slate hover:bg-brand-slate text-white font-semibold text-sm px-8 py-3 rounded-full shadow-lg transition-all"
                   >
                     {isUploadingHero ? (
                       <><Loader2 className="w-4 h-4 animate-spin mr-2" />Uploading…</>
@@ -1584,26 +1584,26 @@ export default function AdminSettingsPage() {
 
               {/* OR paste URL */}
               <div className="space-y-3">
-                <p className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold">Or add by URL</p>
+                <p className="text-xs uppercase tracking-widest text-brand-slate-light font-semibold">Or add by URL</p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <input
                     type="text"
                     value={heroManualUrl}
                     onChange={(e) => setHeroManualUrl(e.target.value)}
                     placeholder="Paste image URL (from Blob library or any public URL)…"
-                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium"
                   />
                   <input
                     type="text"
                     value={heroManualTitle}
                     onChange={(e) => setHeroManualTitle(e.target.value)}
                     placeholder="Caption (optional)"
-                    className="w-full sm:w-48 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                    className="w-full sm:w-48 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium"
                   />
                   <Button
                     onClick={handleAddHeroByUrl}
                     disabled={!heroManualUrl.trim()}
-                    className="bg-[#0d3d3d] border border-[#a57c00]/40 text-[#e6c660] hover:bg-[#1a5a5a] font-semibold text-sm px-6 py-3 rounded-xl transition-all shrink-0"
+                    className="bg-brand-slate border border-brand-slate-medium/40 text-brand-slate-light hover:bg-brand-slate font-semibold text-sm px-6 py-3 rounded-xl transition-all shrink-0"
                   >
                     <Plus className="w-4 h-4 mr-1.5" /> Add
                   </Button>
@@ -1622,19 +1622,19 @@ export default function AdminSettingsPage() {
                   disabled={isLoadingHero}
                   className="bg-white/5 border border-white/10 text-white hover:bg-white/10 font-medium text-xs px-4 py-2.5 rounded-full transition-all flex items-center gap-2"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 text-[#a57c00] ${isLoadingHero ? "animate-spin" : ""}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 text-brand-slate-light ${isLoadingHero ? "animate-spin" : ""}`} />
                   Refresh
                 </Button>
               </div>
 
               {isLoadingHero ? (
                 <div className="py-20 text-center text-white/50 flex items-center justify-center gap-3">
-                  <Loader2 className="w-5 h-5 animate-spin text-[#a57c00]" />
+                  <Loader2 className="w-5 h-5 animate-spin text-brand-slate-light" />
                   Loading hero images…
                 </div>
               ) : heroImages.length === 0 ? (
                 <div className="py-20 text-center bg-black/30 rounded-3xl border border-white/10 space-y-3">
-                  <ImageIcon className="w-12 h-12 text-[#a57c00]/50 mx-auto" />
+                  <ImageIcon className="w-12 h-12 text-brand-slate-light/50 mx-auto" />
                   <p className="text-white/50 text-sm">No hero images yet. Add images above to populate the Hero Section.</p>
                 </div>
               ) : (
@@ -1643,7 +1643,7 @@ export default function AdminSettingsPage() {
                     <div
                       key={img.id}
                       className={`relative group bg-black/50 border rounded-2xl overflow-hidden transition-all shadow-lg ${
-                        img.active ? "border-white/10 hover:border-[#a57c00]/60" : "border-white/5 opacity-50"
+                        img.active ? "border-white/10 hover:border-brand-slate-medium/60" : "border-white/5 opacity-50"
                       }`}
                     >
                       {/* Image preview */}
@@ -1678,7 +1678,7 @@ export default function AdminSettingsPage() {
                             title={img.active ? "Hide from hero" : "Show in hero"}
                             className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-medium transition-all border ${
                               img.active
-                                ? "bg-[#0d3d3d] border-[#a57c00]/30 text-[#e6c660] hover:bg-[#1a5a5a]"
+                                ? "bg-brand-slate border-brand-slate-medium/30 text-brand-slate-light hover:bg-brand-slate"
                                 : "bg-white/5 border-white/10 text-white/50 hover:text-white"
                             }`}
                           >
@@ -1691,7 +1691,7 @@ export default function AdminSettingsPage() {
                           {/* Edit / Change */}
                           <button
                             onClick={() => handleOpenEditHero(img)}
-                            className="p-2 rounded-full bg-white/5 border border-white/10 text-white/70 hover:text-[#e6c660] hover:border-[#a57c00]/50 transition-all"
+                            className="p-2 rounded-full bg-white/5 border border-white/10 text-white/70 hover:text-brand-slate-light hover:border-brand-slate-medium/50 transition-all"
                             title="Change or update image"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -1733,9 +1733,9 @@ export default function AdminSettingsPage() {
             />
 
             {/* Info banner */}
-            <div className="p-5 rounded-2xl bg-[#0d3d3d]/60 border border-[#a57c00]/30 flex flex-col sm:flex-row items-start justify-between gap-4">
+            <div className="p-5 rounded-2xl bg-brand-slate/60 border border-brand-slate-medium/30 flex flex-col sm:flex-row items-start justify-between gap-4">
               <div className="flex items-start gap-4">
-                <Briefcase className="w-5 h-5 text-[#a57c00] mt-0.5 shrink-0" />
+                <Briefcase className="w-5 h-5 text-brand-slate-light mt-0.5 shrink-0" />
                 <div>
                   <p className="text-sm font-semibold text-white mb-1">What We Offer Section Management</p>
                   <p className="text-xs text-white/60 leading-relaxed">
@@ -1745,7 +1745,7 @@ export default function AdminSettingsPage() {
               </div>
               <Button
                 onClick={() => setIsNewServiceModalOpen(true)}
-                className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-xs px-5 py-2.5 rounded-full shadow-lg shrink-0 flex items-center gap-2"
+                className="bg-brand-slate hover:bg-brand-slate text-white font-semibold text-xs px-5 py-2.5 rounded-full shadow-lg shrink-0 flex items-center gap-2"
               >
                 <Plus className="w-4 h-4" /> Add Service Card
               </Button>
@@ -1763,14 +1763,14 @@ export default function AdminSettingsPage() {
                   disabled={isLoadingServices}
                   className="bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 text-xs px-4 py-2 rounded-xl flex items-center gap-2"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 ${isLoadingServices ? "animate-spin text-[#a57c00]" : ""}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 ${isLoadingServices ? "animate-spin text-brand-slate-light" : ""}`} />
                   Refresh
                 </Button>
               </div>
 
               {isLoadingServices && serviceCards.length === 0 ? (
                 <div className="py-20 text-center">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#a57c00] mx-auto mb-3" />
+                  <Loader2 className="w-8 h-8 animate-spin text-brand-slate-light mx-auto mb-3" />
                   <p className="text-sm text-white/50">Loading services...</p>
                 </div>
               ) : serviceCards.length === 0 ? (
@@ -1779,7 +1779,7 @@ export default function AdminSettingsPage() {
                   <p className="text-sm text-white/60">No service cards found.</p>
                   <Button
                     onClick={() => setIsNewServiceModalOpen(true)}
-                    className="mt-4 bg-[#a57c00] text-white text-xs px-5 py-2 rounded-full"
+                    className="mt-4 bg-brand-slate text-white text-xs px-5 py-2 rounded-full"
                   >
                     Create First Service Card
                   </Button>
@@ -1791,7 +1791,7 @@ export default function AdminSettingsPage() {
                       key={card.id}
                       className={`relative rounded-2xl border overflow-hidden transition-all flex flex-col justify-between ${
                         card.active
-                          ? "bg-black/40 border-white/15 hover:border-[#a57c00]/50"
+                          ? "bg-black/40 border-white/15 hover:border-brand-slate-medium/50"
                           : "bg-black/20 border-white/5 opacity-60"
                       }`}
                     >
@@ -1806,8 +1806,8 @@ export default function AdminSettingsPage() {
                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         ) : (
-                          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#0d3d3d] to-black">
-                            <ImageIcon className="w-8 h-8 text-[#a57c00]/60 mb-2" />
+                          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-brand-slate to-black">
+                            <ImageIcon className="w-8 h-8 text-brand-slate-light/60 mb-2" />
                             <p className="text-xs font-semibold text-white/80">Default Luxury Gradient</p>
                             <p className="text-[10px] text-white/40 mt-1">No custom photo uploaded</p>
                           </div>
@@ -1815,13 +1815,13 @@ export default function AdminSettingsPage() {
 
                         {/* Top badges */}
                         <div className="absolute top-3 inset-x-3 flex items-center justify-between z-10">
-                          <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-bold text-[#e6c660] border border-white/10">
+                          <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-bold text-brand-slate-light border border-white/10">
                             #{idx + 1}
                           </span>
                           <span
                             className={`px-2.5 py-1 rounded-full text-[10px] font-medium backdrop-blur-md border ${
                               card.active
-                                ? "bg-[#0d3d3d]/90 text-[#e6c660] border-[#a57c00]/40"
+                                ? "bg-brand-slate/90 text-brand-slate-light border-brand-slate-medium/40"
                                 : "bg-black/70 text-white/50 border-white/10"
                             }`}
                           >
@@ -1838,7 +1838,7 @@ export default function AdminSettingsPage() {
                               serviceDirectFileInputRef.current?.click()
                             }}
                             disabled={uploadingCardId === card.id}
-                            className="bg-[#a57c00] hover:bg-[#c99a00] text-white text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5"
+                            className="bg-brand-slate hover:bg-brand-slate text-white text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5"
                           >
                             {uploadingCardId === card.id ? (
                               <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading...</>
@@ -1853,7 +1853,7 @@ export default function AdminSettingsPage() {
                       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <div>
                           {card.subtitle && (
-                            <span className="text-[10px] uppercase font-bold tracking-widest text-[#a57c00] block mb-1">
+                            <span className="text-[10px] uppercase font-bold tracking-widest text-brand-slate-light block mb-1">
                               {card.subtitle}
                             </span>
                           )}
@@ -1861,7 +1861,7 @@ export default function AdminSettingsPage() {
                           <p className="text-xs text-white/60 line-clamp-3 mt-2 leading-relaxed">
                             {card.description}
                           </p>
-                          <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#e6c660]/80">
+                          <div className="mt-3 flex items-center gap-1.5 text-[11px] text-brand-slate-light/80">
                             <ArrowRight className="w-3 h-3" />
                             <span className="font-mono">{card.href}</span>
                           </div>
@@ -1875,7 +1875,7 @@ export default function AdminSettingsPage() {
                             onClick={() => handleToggleServiceActive(card)}
                             className={`text-xs px-3 py-1.5 rounded-full border transition-all flex items-center gap-1.5 ${
                               card.active
-                                ? "bg-[#0d3d3d] border-[#a57c00]/30 text-[#e6c660] hover:bg-[#1a5a5a]"
+                                ? "bg-brand-slate border-brand-slate-medium/30 text-brand-slate-light hover:bg-brand-slate"
                                 : "bg-white/5 border-white/10 text-white/50 hover:text-white"
                             }`}
                           >
@@ -1891,7 +1891,7 @@ export default function AdminSettingsPage() {
                             <button
                               type="button"
                               onClick={() => handleOpenEditServiceModal(card)}
-                              className="p-2 rounded-full bg-white/5 border border-white/10 text-white/70 hover:text-[#e6c660] hover:border-[#a57c00]/50 transition-all"
+                              className="p-2 rounded-full bg-white/5 border border-white/10 text-white/70 hover:text-brand-slate-light hover:border-brand-slate-medium/50 transition-all"
                               title="Edit card details or photo"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
@@ -1928,10 +1928,10 @@ export default function AdminSettingsPage() {
             onClick={() => setIsModalOpen(false)}
           />
 
-          <div className="relative w-full max-w-3xl lg:max-w-4xl max-h-[90vh] flex flex-col bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
+          <div className="relative w-full max-w-3xl lg:max-w-4xl max-h-[90vh] flex flex-col bg-brand-slate border border-brand-slate-medium/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
             <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8 sm:py-5 border-b border-white/10 shrink-0">
               <div>
-                <span className="text-[11px] sm:text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-1">
+                <span className="text-[11px] sm:text-xs uppercase tracking-widest text-brand-slate-light font-semibold block mb-1">
                   Interior Concepts Portfolio Editor
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-light text-white">
@@ -1958,7 +1958,7 @@ export default function AdminSettingsPage() {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Luxury Minimalist Penthouse"
-                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-[#a57c00] placeholder-white/30 transition-colors"
+                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
                 />
               </div>
 
@@ -1970,7 +1970,7 @@ export default function AdminSettingsPage() {
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full bg-[#0d3d3d] border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-[#a57c00] transition-colors"
+                    className="w-full bg-brand-slate border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium transition-colors"
                   >
                     <option value="residential">Residential</option>
                     <option value="commercial">Commercial</option>
@@ -1989,7 +1989,7 @@ export default function AdminSettingsPage() {
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     placeholder="e.g. Gulshan-1, Dhaka, Bangladesh"
-                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-[#a57c00] placeholder-white/30 transition-colors"
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
                   />
                 </div>
               </div>
@@ -2023,7 +2023,7 @@ export default function AdminSettingsPage() {
                     type="button"
                     onClick={() => modalMultipleFileInputRef.current?.click()}
                     disabled={isModalUploading}
-                    className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-medium text-xs px-5 py-3 rounded-full shrink-0 transition-all shadow-md flex items-center gap-2"
+                    className="bg-brand-slate hover:bg-brand-slate text-white font-medium text-xs px-5 py-3 rounded-full shrink-0 transition-all shadow-md flex items-center gap-2"
                   >
                     {isModalUploading ? (
                       <>
@@ -2040,8 +2040,8 @@ export default function AdminSettingsPage() {
                 </div>
 
                 {uploadProgress && (
-                  <div className="p-3 bg-[#0d3d3d] rounded-xl border border-white/10 text-xs text-white/80 flex items-center gap-2">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#a57c00]" />
+                  <div className="p-3 bg-brand-slate rounded-xl border border-white/10 text-xs text-white/80 flex items-center gap-2">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-slate-light" />
                     <span>{uploadProgress}</span>
                   </div>
                 )}
@@ -2053,7 +2053,7 @@ export default function AdminSettingsPage() {
                     value={manualPhotoUrl}
                     onChange={(e) => setManualPhotoUrl(e.target.value)}
                     placeholder="Or paste photo URL manually..."
-                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium"
                   />
                   <Button
                     type="button"
@@ -2066,7 +2066,7 @@ export default function AdminSettingsPage() {
 
                 {/* Attached Gallery Photos */}
                 <div className="pt-2">
-                  <span className="text-xs uppercase tracking-wider text-[#a57c00] font-semibold block mb-3">
+                  <span className="text-xs uppercase tracking-wider text-brand-slate-light font-semibold block mb-3">
                     Attached Project Photos ({formData.galleryImages.length})
                   </span>
 
@@ -2082,13 +2082,13 @@ export default function AdminSettingsPage() {
                           <div
                             key={index}
                             className={`relative aspect-square rounded-xl overflow-hidden border bg-black group transition-all ${
-                              isMain ? "border-[#a57c00] ring-2 ring-[#a57c00]/50" : "border-white/10 hover:border-white/30"
+                              isMain ? "border-brand-slate-medium ring-2 ring-brand-slate-medium/50" : "border-white/10 hover:border-white/30"
                             }`}
                           >
                             <Image src={imgUrl} alt={`Photo ${index + 1}`} fill className="object-cover" unoptimized />
                             
                             {isMain && (
-                              <div className="absolute top-1.5 left-1.5 bg-[#a57c00] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow">
+                              <div className="absolute top-1.5 left-1.5 bg-brand-slate text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow">
                                 Cover
                               </div>
                             )}
@@ -2098,7 +2098,7 @@ export default function AdminSettingsPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleSetCoverPhoto(imgUrl)}
-                                  className="w-full bg-[#a57c00] text-white font-medium text-[10px] py-1 rounded-full hover:bg-[#c99a00] transition-all flex items-center justify-center gap-1"
+                                  className="w-full bg-brand-slate text-white font-medium text-[10px] py-1 rounded-full hover:bg-brand-slate transition-all flex items-center justify-center gap-1"
                                 >
                                   <Star className="w-3 h-3 fill-white" />
                                   Make Cover
@@ -2131,7 +2131,7 @@ export default function AdminSettingsPage() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Brief summary displayed on portfolio grid card..."
-                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-[#a57c00] placeholder-white/30 transition-colors"
+                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
                 />
               </div>
 
@@ -2144,7 +2144,7 @@ export default function AdminSettingsPage() {
                   value={formData.fullDescription}
                   onChange={(e) => setFormData({ ...formData, fullDescription: e.target.value })}
                   placeholder="Detailed project narrative shown inside the detail modal..."
-                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-[#a57c00] placeholder-white/30 transition-colors"
+                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
                 />
               </div>
 
@@ -2158,7 +2158,7 @@ export default function AdminSettingsPage() {
                     value={formData.clientName}
                     onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
                     placeholder="e.g. Private Villa Owner"
-                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-[#a57c00] placeholder-white/30 transition-colors"
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
                   />
                 </div>
 
@@ -2171,7 +2171,7 @@ export default function AdminSettingsPage() {
                     value={formData.completionYear}
                     onChange={(e) => setFormData({ ...formData, completionYear: e.target.value })}
                     placeholder="e.g. 2025"
-                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-[#a57c00] placeholder-white/30 transition-colors"
+                    className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
                   />
                 </div>
               </div>
@@ -2185,7 +2185,7 @@ export default function AdminSettingsPage() {
                   value={formData.scopeOfWorkStr}
                   onChange={(e) => setFormData({ ...formData, scopeOfWorkStr: e.target.value })}
                   placeholder="e.g. Space Planning, Marble Wall Crafting, Lighting Architecture"
-                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-[#a57c00] placeholder-white/30 transition-colors"
+                  className="w-full bg-white/5 border border-white/15 rounded-2xl px-5 py-3.5 text-sm font-medium text-white focus:outline-none focus:border-brand-slate-medium placeholder-white/30 transition-colors"
                 />
               </div>
 
@@ -2195,7 +2195,7 @@ export default function AdminSettingsPage() {
                   id="featured"
                   checked={formData.featured}
                   onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
-                  className="w-4 h-4 accent-[#a57c00] rounded cursor-pointer"
+                  className="w-4 h-4 accent-[var(--brand-slate-medium)] rounded cursor-pointer"
                 />
                 <label htmlFor="featured" className="text-sm font-medium text-white cursor-pointer">
                   Mark as Featured Project
@@ -2212,7 +2212,7 @@ export default function AdminSettingsPage() {
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-lg transition-all"
+                  className="bg-brand-slate hover:bg-brand-slate text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-lg transition-all"
                 >
                   {editingProject ? "Save Changes" : "Create Project"}
                 </Button>
@@ -2230,10 +2230,10 @@ export default function AdminSettingsPage() {
             onClick={() => setEditingHero(null)}
           />
 
-          <div className="relative w-full max-w-xl max-h-[90vh] flex flex-col bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
+          <div className="relative w-full max-w-xl max-h-[90vh] flex flex-col bg-brand-slate border border-brand-slate-medium/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
             <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 border-b border-white/10 shrink-0">
               <div>
-                <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-1">
+                <span className="text-xs uppercase tracking-widest text-brand-slate-light font-semibold block mb-1">
                   Hero Image Editor
                 </span>
                 <h2 className="font-serif text-xl sm:text-2xl font-light text-white">
@@ -2281,12 +2281,12 @@ export default function AdminSettingsPage() {
                   type="button"
                   onClick={() => heroReplaceFileInputRef.current?.click()}
                   disabled={isUpdatingHero}
-                  className="w-full bg-white/5 border border-dashed border-white/25 hover:border-[#a57c00] text-white text-xs py-3 rounded-xl flex items-center justify-center gap-2"
+                  className="w-full bg-white/5 border border-dashed border-white/25 hover:border-brand-slate-medium text-white text-xs py-3 rounded-xl flex items-center justify-center gap-2"
                 >
                   {isUpdatingHero ? (
-                    <><Loader2 className="w-4 h-4 animate-spin text-[#a57c00]" /> Uploading replacement...</>
+                    <><Loader2 className="w-4 h-4 animate-spin text-brand-slate-light" /> Uploading replacement...</>
                   ) : (
-                    <><CloudUpload className="w-4 h-4 text-[#a57c00]" /> Upload Replacement Image</>
+                    <><CloudUpload className="w-4 h-4 text-brand-slate-light" /> Upload Replacement Image</>
                   )}
                 </Button>
               </div>
@@ -2301,7 +2301,7 @@ export default function AdminSettingsPage() {
                   value={editHeroUrl}
                   onChange={(e) => setEditHeroUrl(e.target.value)}
                   placeholder="https://..."
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium"
                 />
               </div>
 
@@ -2314,7 +2314,7 @@ export default function AdminSettingsPage() {
                   value={editHeroTitle}
                   onChange={(e) => setEditHeroTitle(e.target.value)}
                   placeholder="Optional caption"
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium"
                 />
               </div>
 
@@ -2329,7 +2329,7 @@ export default function AdminSettingsPage() {
                 <Button
                   type="submit"
                   disabled={isUpdatingHero || !editHeroUrl.trim()}
-                  className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-sm px-7 py-2.5 rounded-full shadow-lg"
+                  className="bg-brand-slate hover:bg-brand-slate text-white font-semibold text-sm px-7 py-2.5 rounded-full shadow-lg"
                 >
                   Save Changes
                 </Button>
@@ -2346,10 +2346,10 @@ export default function AdminSettingsPage() {
             className="fixed inset-0 bg-black/85 backdrop-blur-md"
             onClick={() => setEditingServiceCard(null)}
           />
-          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
+          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col bg-brand-slate border border-brand-slate-medium/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
             <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 border-b border-white/10 shrink-0">
               <div>
-                <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-0.5">
+                <span className="text-xs uppercase tracking-widest text-brand-slate-light font-semibold block mb-0.5">
                   Service Card #{editingServiceCard.id}
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-light text-white">Edit Service</h3>
@@ -2379,8 +2379,8 @@ export default function AdminSettingsPage() {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#0d3d3d] to-black">
-                      <ImageIcon className="w-8 h-8 text-[#a57c00]/60 mb-2" />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-brand-slate to-black">
+                      <ImageIcon className="w-8 h-8 text-brand-slate-light/60 mb-2" />
                       <p className="text-xs font-semibold text-white/80">Using Default Luxury Gradient</p>
                     </div>
                   )}
@@ -2423,12 +2423,12 @@ export default function AdminSettingsPage() {
                     type="button"
                     onClick={() => serviceCardReplaceFileInputRef.current?.click()}
                     disabled={isUpdatingService}
-                    className="flex-1 bg-white/5 border border-dashed border-white/25 hover:border-[#a57c00] text-white text-xs py-2.5 rounded-xl flex items-center justify-center gap-2"
+                    className="flex-1 bg-white/5 border border-dashed border-white/25 hover:border-brand-slate-medium text-white text-xs py-2.5 rounded-xl flex items-center justify-center gap-2"
                   >
                     {isUpdatingService ? (
-                      <><Loader2 className="w-3.5 h-3.5 animate-spin text-[#a57c00]" /> Uploading...</>
+                      <><Loader2 className="w-3.5 h-3.5 animate-spin text-brand-slate-light" /> Uploading...</>
                     ) : (
-                      <><CloudUpload className="w-3.5 h-3.5 text-[#a57c00]" /> Upload New Photo</>
+                      <><CloudUpload className="w-3.5 h-3.5 text-brand-slate-light" /> Upload New Photo</>
                     )}
                   </Button>
                   {editServiceImageUrl && (
@@ -2453,7 +2453,7 @@ export default function AdminSettingsPage() {
                   value={editServiceImageUrl}
                   onChange={(e) => setEditServiceImageUrl(e.target.value)}
                   placeholder="https://... (or leave empty for luxury gradient)"
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium"
                 />
               </div>
 
@@ -2468,7 +2468,7 @@ export default function AdminSettingsPage() {
                     value={editServiceTitle}
                     onChange={(e) => setEditServiceTitle(e.target.value)}
                     placeholder="e.g. Residential Interior"
-                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#a57c00]"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-slate-medium"
                   />
                 </div>
                 <div>
@@ -2480,7 +2480,7 @@ export default function AdminSettingsPage() {
                     value={editServiceSubtitle}
                     onChange={(e) => setEditServiceSubtitle(e.target.value)}
                     placeholder="e.g. Homes & Villas"
-                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#a57c00]"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-slate-medium"
                   />
                 </div>
               </div>
@@ -2495,7 +2495,7 @@ export default function AdminSettingsPage() {
                   value={editServiceHref}
                   onChange={(e) => setEditServiceHref(e.target.value)}
                   placeholder="/services/residential or /contact"
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-[#a57c00]"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-brand-slate-medium"
                 />
               </div>
 
@@ -2509,7 +2509,7 @@ export default function AdminSettingsPage() {
                   value={editServiceDesc}
                   onChange={(e) => setEditServiceDesc(e.target.value)}
                   placeholder="Describe this service..."
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#a57c00] leading-relaxed"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-slate-medium leading-relaxed"
                 />
               </div>
 
@@ -2524,7 +2524,7 @@ export default function AdminSettingsPage() {
                 <Button
                   type="submit"
                   disabled={isUpdatingService || !editServiceTitle.trim() || !editServiceDesc.trim()}
-                  className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-xs px-6 py-2.5 rounded-full shadow-lg"
+                  className="bg-brand-slate hover:bg-brand-slate text-white font-semibold text-xs px-6 py-2.5 rounded-full shadow-lg"
                 >
                   {isUpdatingService ? "Saving..." : "Save Changes"}
                 </Button>
@@ -2541,10 +2541,10 @@ export default function AdminSettingsPage() {
             className="fixed inset-0 bg-black/85 backdrop-blur-md"
             onClick={() => setIsNewServiceModalOpen(false)}
           />
-          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col bg-[#091e1e] border border-[#a57c00]/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
+          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col bg-brand-slate border border-brand-slate-medium/40 text-white rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden">
             <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 border-b border-white/10 shrink-0">
               <div>
-                <span className="text-xs uppercase tracking-widest text-[#a57c00] font-semibold block mb-0.5">
+                <span className="text-xs uppercase tracking-widest text-brand-slate-light font-semibold block mb-0.5">
                   Editorial Services
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-light text-white">Add New Service</h3>
@@ -2570,7 +2570,7 @@ export default function AdminSettingsPage() {
                     value={newServiceTitle}
                     onChange={(e) => setNewServiceTitle(e.target.value)}
                     placeholder="e.g. Furniture Design"
-                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#a57c00]"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-slate-medium"
                   />
                 </div>
                 <div>
@@ -2582,7 +2582,7 @@ export default function AdminSettingsPage() {
                     value={newServiceSubtitle}
                     onChange={(e) => setNewServiceSubtitle(e.target.value)}
                     placeholder="e.g. Custom Fabrication"
-                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#a57c00]"
+                    className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-slate-medium"
                   />
                 </div>
               </div>
@@ -2597,7 +2597,7 @@ export default function AdminSettingsPage() {
                   value={newServiceHref}
                   onChange={(e) => setNewServiceHref(e.target.value)}
                   placeholder="/services/residential or /contact"
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-[#a57c00]"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-brand-slate-medium"
                 />
               </div>
 
@@ -2610,7 +2610,7 @@ export default function AdminSettingsPage() {
                   value={newServiceImageUrl}
                   onChange={(e) => setNewServiceImageUrl(e.target.value)}
                   placeholder="Paste URL or upload later from the card list"
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#a57c00]"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium"
                 />
               </div>
 
@@ -2624,7 +2624,7 @@ export default function AdminSettingsPage() {
                   value={newServiceDesc}
                   onChange={(e) => setNewServiceDesc(e.target.value)}
                   placeholder="Describe this service..."
-                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#a57c00] leading-relaxed"
+                  className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-slate-medium leading-relaxed"
                 />
               </div>
 
@@ -2639,7 +2639,7 @@ export default function AdminSettingsPage() {
                 <Button
                   type="submit"
                   disabled={isCreatingService || !newServiceTitle.trim() || !newServiceDesc.trim()}
-                  className="bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold text-xs px-6 py-2.5 rounded-full shadow-lg"
+                  className="bg-brand-slate hover:bg-brand-slate text-white font-semibold text-xs px-6 py-2.5 rounded-full shadow-lg"
                 >
                   {isCreatingService ? "Creating..." : "Create Service"}
                 </Button>

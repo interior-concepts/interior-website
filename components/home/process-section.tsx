@@ -71,13 +71,13 @@ export function ProcessSection() {
   return (
     <section ref={sectionRef} className="relative overflow-hidden bg-white py-20 lg:py-28">
       {/* Top golden gradient accent */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#c89f2f]/40 to-transparent" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-brand-slate-medium/40 to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 xl:px-16">
         {/* ── Desktop Wavy Ascending Timeline (lg and above) ── */}
         <div className="relative hidden lg:block lg:h-[600px]">
           {/* Soft circular backdrop accent behind the final step (like reference) */}
-          <div className="pointer-events-none absolute -right-10 top-6 h-72 w-72 rounded-full bg-[#c89f2f]/[0.05]" />
+          <div className="pointer-events-none absolute -right-10 top-6 h-72 w-72 rounded-full bg-brand-slate/[0.05]" />
 
           {/* Top-Left Header Block */}
           <div className="relative z-20 max-w-md pt-2">
@@ -87,7 +87,7 @@ export function ProcessSection() {
               transition={{ duration: 0.5 }}
               className="mb-3"
             >
-              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c89f2f] sm:text-sm">
+              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-slate sm:text-sm">
                 How We Work
               </span>
             </motion.div>
@@ -99,15 +99,15 @@ export function ProcessSection() {
               className="font-serif text-4xl font-light leading-tight text-neutral-900 xl:text-5xl"
             >
               Our Design{" "}
-              <span className="italic text-[#c89f2f]">Process</span>
+              <span className="italic text-brand-slate">Process</span>
             </motion.h2>
 
             <motion.p
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="mt-2.5 text-base font-medium text-[#c89f2f]"
-              style={{ fontFamily: "'Noto Serif Bengali', serif" }}
+              className="mt-2.5 text-base font-medium text-brand-slate"
+              style={{ fontFamily: 'var(--font-noto-bengali), "Noto Sans Bengali", sans-serif' }}
             >
               নকশা থেকে বাস্তবায়ন, প্রতিটি ধাপে যত্ন
             </motion.p>
@@ -129,7 +129,7 @@ export function ProcessSection() {
             >
               <Link
                 href="/how-we-work"
-                className="group inline-flex items-center gap-2 rounded-full border border-neutral-900 bg-neutral-900 px-7 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:border-[#c89f2f] hover:bg-[#c89f2f] hover:text-black"
+                className="group inline-flex items-center gap-2 rounded-full border border-neutral-900 bg-neutral-900 px-7 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:border-brand-slate-medium hover:bg-brand-slate hover:text-black"
               >
                 See Full Process
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -146,13 +146,13 @@ export function ProcessSection() {
           >
             <defs>
               <filter id="processCurveShadow" x="-10%" y="-20%" width="120%" height="150%">
-                <feDropShadow dx="0" dy="10" stdDeviation="8" floodColor="#c89f2f" floodOpacity="0.18" />
+                <feDropShadow dx="0" dy="10" stdDeviation="8" floodColor="var(--brand-slate-medium)" floodOpacity="0.18" />
               </filter>
             </defs>
             <motion.path
               d={CURVE_PATH}
               fill="none"
-              stroke="#c89f2f"
+              stroke="var(--brand-slate-medium)"
               strokeWidth="3.5"
               strokeLinecap="round"
               filter="url(#processCurveShadow)"
@@ -179,7 +179,7 @@ export function ProcessSection() {
               >
                 {/* Node centered directly on the curve coordinate */}
                 <div className="relative -translate-x-1/2 -translate-y-1/2">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#c89f2f]/25 bg-white text-[#c89f2f] shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group-hover:scale-110 group-hover:border-[#c89f2f] group-hover:bg-[#c89f2f] group-hover:text-black">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-brand-slate-medium/25 bg-white text-brand-slate shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group-hover:scale-110 group-hover:border-brand-slate-medium group-hover:bg-brand-slate group-hover:text-black">
                     <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </div>
                 </div>
@@ -189,13 +189,13 @@ export function ProcessSection() {
                   {/* Large subtle watermark number (like 1, 2, 3 in reference) */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-5 right-0 select-none font-serif text-7xl font-bold leading-none text-neutral-100 transition-colors duration-300 group-hover:text-[#c89f2f]/15"
+                    className="pointer-events-none absolute -top-5 right-0 select-none font-serif text-7xl font-bold leading-none text-neutral-100 transition-colors duration-300 group-hover:text-brand-slate/15"
                   >
                     {step.shortNumber}
                   </span>
 
                   <div className="relative z-10">
-                    <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#c89f2f]">
+                    <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-slate">
                       {step.number} · {step.tag}
                     </span>
                     <h3 className="mb-1.5 font-serif text-lg font-medium leading-snug text-neutral-900">
@@ -214,15 +214,15 @@ export function ProcessSection() {
         {/* ── Mobile & Tablet Layout (< lg) ── */}
         <div className="lg:hidden">
           <div className="mb-12 max-w-xl">
-            <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.3em] text-[#c89f2f] sm:text-sm">
+            <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.3em] text-brand-slate sm:text-sm">
               How We Work
             </span>
             <h2 className="font-serif text-4xl font-light leading-tight text-neutral-900 sm:text-5xl">
-              Our Design <span className="italic text-[#c89f2f]">Process</span>
+              Our Design <span className="italic text-brand-slate">Process</span>
             </h2>
             <p
-              className="mt-3 text-base font-medium text-[#c89f2f] sm:text-lg"
-              style={{ fontFamily: "'Noto Serif Bengali', serif" }}
+              className="mt-3 text-base font-medium text-brand-slate sm:text-lg"
+              style={{ fontFamily: 'var(--font-noto-bengali), "Noto Sans Bengali", sans-serif' }}
             >
               নকশা থেকে বাস্তবায়ন, প্রতিটি ধাপে যত্ন
             </p>
@@ -232,7 +232,7 @@ export function ProcessSection() {
             <div className="mt-6">
               <Link
                 href="/how-we-work"
-                className="group inline-flex items-center gap-2 rounded-full border border-neutral-900 bg-neutral-900 px-7 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:border-[#c89f2f] hover:bg-[#c89f2f] hover:text-black sm:text-sm"
+                className="group inline-flex items-center gap-2 rounded-full border border-neutral-900 bg-neutral-900 px-7 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:border-brand-slate-medium hover:bg-brand-slate hover:text-black sm:text-sm"
               >
                 See Full Process
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -240,7 +240,7 @@ export function ProcessSection() {
             </div>
           </div>
 
-          <div className="relative space-y-8 pl-8 before:absolute before:bottom-4 before:left-5 before:top-4 before:w-0.5 before:bg-gradient-to-b before:from-[#c89f2f] before:via-[#c89f2f]/60 before:to-[#c89f2f]/20">
+          <div className="relative space-y-8 pl-8 before:absolute before:bottom-4 before:left-5 before:top-4 before:w-0.5 before:bg-gradient-to-b before:from-brand-slate-medium before:via-brand-slate-medium/60 before:to-brand-slate-medium/20">
             {processSteps.map((step, index) => {
               const Icon = step.icon
               return (
@@ -251,7 +251,7 @@ export function ProcessSection() {
                   transition={{ duration: 0.45, delay: index * 0.08 }}
                   className="relative pl-6"
                 >
-                  <div className="absolute -left-8 top-0 flex h-10 w-10 items-center justify-center rounded-xl border border-[#c89f2f]/30 bg-white text-[#c89f2f] shadow-md">
+                  <div className="absolute -left-8 top-0 flex h-10 w-10 items-center justify-center rounded-xl border border-brand-slate-medium/30 bg-white text-brand-slate shadow-md">
                     <Icon className="h-4 w-4" strokeWidth={1.75} />
                   </div>
                   <div className="relative">
@@ -261,7 +261,7 @@ export function ProcessSection() {
                     >
                       {step.shortNumber}
                     </span>
-                    <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-[#c89f2f]">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-brand-slate">
                       {step.number} · {step.tag}
                     </span>
                     <h3 className="mb-1 font-serif text-xl font-medium text-neutral-900">

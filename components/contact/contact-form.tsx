@@ -105,7 +105,7 @@ export function ContactForm() {
       className="space-y-8"
     >
       <div>
-        <h2 className="font-serif text-3xl md:text-4xl font-light text-[#0d3d3d] text-balance">
+        <h2 className="font-serif text-3xl md:text-4xl font-light text-brand-slate text-balance">
           Send us a Message
         </h2>
         <p className="mt-3 text-black/60">
@@ -150,7 +150,7 @@ export function ContactForm() {
             className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 transition-all ${
               errors.name
                 ? "border-red-500 focus:ring-red-500"
-                : "border-gray-200 focus:ring-[#a57c00]"
+                : "border-gray-200 focus:ring-brand-slate-medium"
             }`}
           />
           {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
@@ -172,7 +172,7 @@ export function ContactForm() {
             className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 transition-all ${
               errors.email
                 ? "border-red-500 focus:ring-red-500"
-                : "border-gray-200 focus:ring-[#a57c00]"
+                : "border-gray-200 focus:ring-brand-slate-medium"
             }`}
           />
           {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
@@ -193,7 +193,7 @@ export function ContactForm() {
             className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 transition-all ${
               errors.phone
                 ? "border-red-500 focus:ring-red-500"
-                : "border-gray-200 focus:ring-[#a57c00]"
+                : "border-gray-200 focus:ring-brand-slate-medium"
             }`}
           />
           {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
@@ -215,7 +215,7 @@ export function ContactForm() {
             className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 transition-all resize-none ${
               errors.message
                 ? "border-red-500 focus:ring-red-500"
-                : "border-gray-200 focus:ring-[#a57c00]"
+                : "border-gray-200 focus:ring-brand-slate-medium"
             }`}
           />
           {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message}</p>}
@@ -225,7 +225,7 @@ export function ContactForm() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-[#a57c00] text-white hover:bg-[#c99a00] rounded-lg py-3 font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full bg-brand-slate text-white hover:bg-brand-slate rounded-lg py-3 font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting ? "Sending..." : "Send Message"}
         </Button>

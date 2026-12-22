@@ -10,13 +10,13 @@ export function CommercialFeaturedProject() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-8 bg-[#a57c00]" />
-            <p className="text-[#0d3d3d] text-sm uppercase tracking-widest font-medium">
+            <div className="h-px w-8 bg-brand-slate" />
+            <p className="text-brand-slate text-sm uppercase tracking-widest font-medium">
               Featured Work
             </p>
-            <div className="h-px w-8 bg-[#a57c00]" />
+            <div className="h-px w-8 bg-brand-slate" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-serif font-light text-[#0d3d3d]">
+          <h2 className="text-4xl md:text-5xl font-serif font-light text-brand-slate">
             Featured Interior Architecture Project
           </h2>
         </div>
@@ -31,7 +31,7 @@ export function CommercialFeaturedProject() {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="aspect-[4/3] rounded-lg overflow-hidden bg-[#e8e4de] relative">
+            <div className="aspect-[4/3] rounded-lg overflow-hidden bg-brand-slate-light relative">
               <Image
                 src="/modern-commercial-office-interior.jpg"
                 alt="Featured living room interior design"
@@ -40,10 +40,10 @@ export function CommercialFeaturedProject() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
               {/* Hover Overlay */}
-              <div className="absolute inset-0 bg-[#0d3d3d]/0 hover:bg-[#0d3d3d]/10 transition-colors duration-300" />
+              <div className="absolute inset-0 bg-brand-slate/0 hover:bg-brand-slate/10 transition-colors duration-300" />
             </div>
             {/* Decorative element */}
-            <div className="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-[#a57c00] rounded-lg -z-10" />
+            <div className="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-brand-slate-medium rounded-lg -z-10" />
           </motion.div>
 
           {/* Details */}
@@ -57,45 +57,45 @@ export function CommercialFeaturedProject() {
               {/* Project Meta */}
               <div className="flex flex-wrap gap-6">
                 <div>
-                  <p className="text-sm text-[#a57c00] uppercase tracking-wider mb-1">Project Type</p>
-                  <p className="text-[#0d3d3d] font-medium">Commercial Interior</p>
+                  <p className="text-sm text-brand-slate uppercase tracking-wider mb-1">Project Type</p>
+                  <p className="text-brand-slate font-medium">Commercial Interior</p>
                 </div>
                 <div>
-                  <p className="text-sm text-[#a57c00] uppercase tracking-wider mb-1">Scope</p>
-                  <p className="text-[#0d3d3d] font-medium">Interior Architectural Design</p>
+                  <p className="text-sm text-brand-slate uppercase tracking-wider mb-1">Scope</p>
+                  <p className="text-brand-slate font-medium">Interior Architectural Design</p>
                 </div>
                 <div>
-                  <p className="text-sm text-[#a57c00] uppercase tracking-wider mb-1">Location</p>
-                  <p className="text-[#0d3d3d] font-medium">Mumbai, India</p>
+                  <p className="text-sm text-brand-slate uppercase tracking-wider mb-1">Location</p>
+                  <p className="text-brand-slate font-medium">Mumbai, India</p>
                 </div>
               </div>
 
               {/* Design Focus */}
               <div>
-                <p className="text-sm text-[#a57c00] uppercase tracking-wider mb-2">Design Focus</p>
-                <p className="text-[#0d3d3d]/80 leading-relaxed">
+                <p className="text-sm text-brand-slate uppercase tracking-wider mb-2">Design Focus</p>
+                <p className="text-brand-slate/80 leading-relaxed">
                   Efficient planning, natural light integration, and built-in architectural elements that serve both form and function. Premium materials including marble flooring and custom millwork.
                 </p>
               </div>
 
               {/* Description */}
-              <p className="text-lg text-[#0d3d3d]/70 leading-relaxed">
+              <p className="text-lg text-brand-slate/70 leading-relaxed">
                 A carefully structured interior where every space serves a clear purpose. The design emphasizes clean sight lines, material continuity, and seamless transitions between zones. Featuring a contemporary entertainment wall with integrated fireplace and natural stone accents.
               </p>
 
               {/* Project Stats */}
-              <div className="flex gap-8 py-4 border-y border-[#0d3d3d]/10">
+              <div className="flex gap-8 py-4 border-y border-brand-slate/10">
                 <div>
-                  <p className="font-serif text-3xl text-[#0d3d3d]">450</p>
-                  <p className="text-sm text-[#0d3d3d]/50">Sq. Ft.</p>
+                  <p className="font-serif text-3xl text-brand-slate">450</p>
+                  <p className="text-sm text-brand-slate/50">Sq. Ft.</p>
                 </div>
                 <div>
-                  <p className="font-serif text-3xl text-[#0d3d3d]">2024</p>
-                  <p className="text-sm text-[#0d3d3d]/50">Year</p>
+                  <p className="font-serif text-3xl text-brand-slate">2024</p>
+                  <p className="text-sm text-brand-slate/50">Year</p>
                 </div>
                 <div>
-                  <p className="font-serif text-3xl text-[#0d3d3d]">12</p>
-                  <p className="text-sm text-[#0d3d3d]/50">Weeks</p>
+                  <p className="font-serif text-3xl text-brand-slate">12</p>
+                  <p className="text-sm text-brand-slate/50">Weeks</p>
                 </div>
               </div>
 
@@ -103,7 +103,7 @@ export function CommercialFeaturedProject() {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 text-[#a57c00] font-medium hover:text-[#c99a00] transition-colors mt-4"
+                className="inline-flex items-center gap-2 text-brand-slate font-medium hover:text-brand-slate transition-colors mt-4"
               >
                 View Full Project
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

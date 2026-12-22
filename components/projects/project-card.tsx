@@ -52,7 +52,7 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
         )}
       >
         <div>
-          <span className="text-[#a57c00] text-xs uppercase tracking-widest font-semibold block mb-0.5">
+          <span className="text-brand-slate text-xs uppercase tracking-widest font-semibold block mb-0.5">
             {project.category}
           </span>
           <h3 className="font-serif text-xl font-light text-white drop-shadow-md">
@@ -60,7 +60,7 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
           </h3>
         </div>
         <div className="flex items-center gap-1 text-xs text-white/80 bg-white/10 px-3 py-1 rounded-full backdrop-blur-xs border border-white/10">
-          <MapPin className="w-3 h-3 text-[#a57c00]" />
+          <MapPin className="w-3 h-3 text-brand-slate" />
           <span>{project.location}</span>
         </div>
       </div>
@@ -74,12 +74,12 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
       >
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="bg-[#a57c00] text-white text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
+            <span className="bg-brand-slate text-white text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
               {project.category}
             </span>
             {project.featured && (
               <span className="bg-white/20 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded-full font-medium flex items-center gap-1 border border-white/20">
-                <Sparkles className="w-3.5 h-3.5 text-[#a57c00]" /> Featured
+                <Sparkles className="w-3.5 h-3.5 text-brand-slate" /> Featured
               </span>
             )}
           </div>
@@ -89,7 +89,7 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
           </h3>
 
           <div className="flex items-center gap-2 text-xs md:text-sm text-white/80">
-            <MapPin className="w-4 h-4 text-[#a57c00]" />
+            <MapPin className="w-4 h-4 text-brand-slate" />
             <span>{project.location}</span>
             {project.completionYear && (
               <span className="text-white/60">• Completed {project.completionYear}</span>
@@ -100,7 +100,7 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
             {project.description}
           </p>
 
-          <div className="pt-2 flex items-center text-xs md:text-sm font-semibold text-[#a57c00] tracking-wider uppercase">
+          <div className="pt-2 flex items-center text-xs md:text-sm font-semibold text-brand-slate tracking-wider uppercase">
             <span>Click to View Full Project Details</span>
             <ArrowUpRight className="w-4 h-4 ml-1.5" />
           </div>

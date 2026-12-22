@@ -56,11 +56,11 @@ export function WhatWeDo() {
   }, [])
 
   return (
-    <section className="py-24 bg-[#1a3a2f]">
+    <section className="py-24 bg-brand-slate">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="inline-block text-[#a57c00] text-sm tracking-[0.2em] uppercase font-medium mb-4">
+          <span className="inline-block text-brand-slate text-sm tracking-[0.2em] uppercase font-medium mb-4">
             Our Services
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-white mb-6 text-balance">What We Do</h2>
@@ -91,8 +91,8 @@ export function WhatWeDo() {
               {/* Overlay */}
               <div
                 className={`absolute inset-0 transition-all duration-500 ${hoveredIndex === index
-                    ? "bg-[#1a3a2f]/90"
-                    : "bg-gradient-to-t from-[#1a3a2f]/80 via-transparent to-transparent"
+                    ? "bg-brand-slate/90"
+                    : "bg-gradient-to-t from-brand-slate/80 via-transparent to-transparent"
                   }`}
               />
 
@@ -100,7 +100,7 @@ export function WhatWeDo() {
               <div className="absolute inset-0 p-6 flex flex-col justify-end">
                 <div className={`transition-all duration-500 ${hoveredIndex === index ? "mb-0" : "mb-0"}`}>
                   <div
-                    className={`w-12 h-12 rounded-xl bg-[#a57c00] flex items-center justify-center mb-4 transition-all duration-300 ${hoveredIndex === index ? "scale-110" : ""
+                    className={`w-12 h-12 rounded-xl bg-brand-slate flex items-center justify-center mb-4 transition-all duration-300 ${hoveredIndex === index ? "scale-110" : ""
                       }`}
                   >
                     <service.icon className="w-5 h-5 text-white" />
@@ -113,7 +113,7 @@ export function WhatWeDo() {
                     {service.description}
                   </p>
                   <div
-                    className={`flex items-center gap-2 text-[#a57c00] text-sm font-medium mt-3 transition-all duration-500 ${hoveredIndex === index ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+                    className={`flex items-center gap-2 text-brand-slate text-sm font-medium mt-3 transition-all duration-500 ${hoveredIndex === index ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
                       }`}
                   >
                     View More <ArrowRight className="w-4 h-4" />

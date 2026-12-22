@@ -92,7 +92,7 @@ export function PartnersSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="mb-2 block text-xs font-semibold uppercase tracking-[0.3em] text-[#c89f2f] sm:text-sm"
+            className="mb-2 block text-xs font-semibold uppercase tracking-[0.3em] text-brand-slate sm:text-sm"
           >
             Brand Partnerships
           </motion.span>
@@ -103,7 +103,7 @@ export function PartnersSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-serif text-3xl font-light leading-tight text-neutral-900 sm:text-4xl lg:text-5xl"
           >
-            Trusted By Leading <span className="italic text-[#c89f2f]">Global Brands</span>
+            Trusted By Leading <span className="italic text-brand-slate">Global Brands</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -133,7 +133,7 @@ export function PartnersSection() {
           {[...partners, ...partners, ...partners].map((partner, index) => (
             <div
               key={`${partner.name}-${index}`}
-              className="group flex h-28 w-52 shrink-0 flex-col items-center justify-center rounded-2xl border border-neutral-200/80 bg-neutral-50/50 p-5 transition-all duration-400 hover:-translate-y-1 hover:border-[#c89f2f] hover:bg-white hover:shadow-md sm:h-32 sm:w-60"
+              className="group flex h-28 w-52 shrink-0 flex-col items-center justify-center rounded-2xl border border-neutral-200/80 bg-neutral-50/50 p-5 transition-all duration-400 hover:-translate-y-1 hover:border-brand-slate-medium hover:bg-white hover:shadow-md sm:h-32 sm:w-60"
             >
               <div className="relative h-12 w-36 grayscale opacity-75 transition-all duration-400 group-hover:grayscale-0 group-hover:opacity-100">
                 <Image
@@ -145,7 +145,7 @@ export function PartnersSection() {
                   className="object-contain"
                 />
               </div>
-              <span className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-neutral-400 transition-colors duration-300 group-hover:text-[#c89f2f]">
+              <span className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-neutral-400 transition-colors duration-300 group-hover:text-brand-slate">
                 {partner.category}
               </span>
             </div>

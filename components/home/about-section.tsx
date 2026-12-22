@@ -18,8 +18,8 @@ export function AboutSection() {
             />
           </div>
           <div>
-            <span className="text-sm uppercase tracking-widest text-[#a57c00]">About Us</span>
-            <h2 className="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl leading-tight text-[#0d3d3d] text-balance">
+            <span className="text-sm uppercase tracking-widest text-brand-slate">About Us</span>
+            <h2 className="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl leading-tight text-brand-slate text-balance">
               A design studio built around people, not just spaces.
             </h2>
             <p className="mt-6 text-muted-foreground leading-relaxed">

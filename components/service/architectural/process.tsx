@@ -82,13 +82,13 @@ function TimelineStep({ step, index, isLast }: { step: typeof processSteps[0]; i
             initial={{ scale: 0, opacity: 0 }}
             animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="relative z-10 w-16 h-16 rounded-full bg-white border-2 border-[#a57c00] flex items-center justify-center shadow-lg"
+            className="relative z-10 w-16 h-16 rounded-full bg-white border-2 border-brand-slate-medium flex items-center justify-center shadow-lg"
           >
             <motion.div
               initial={{ scale: 0 }}
               animate={isInView ? { scale: 1 } : { scale: 0 }}
               transition={{ duration: 0.3, delay: 0.4 }}
-              className="text-[#a57c00]"
+              className="text-brand-slate"
             >
               {step.icon}
             </motion.div>
@@ -98,7 +98,7 @@ function TimelineStep({ step, index, isLast }: { step: typeof processSteps[0]; i
               initial={{ height: 0 }}
               animate={isInView ? { height: "100%" } : { height: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="w-0.5 bg-gradient-to-b from-[#a57c00] to-[#a57c00]/20 flex-1 min-h-[80px]"
+              className="w-0.5 bg-gradient-to-b from-brand-slate-medium to-brand-slate-medium/20 flex-1 min-h-[80px]"
             />
           )}
         </div>
@@ -110,10 +110,10 @@ function TimelineStep({ step, index, isLast }: { step: typeof processSteps[0]; i
           transition={{ duration: 0.6, delay: 0.3 }}
           className="flex-1 pb-12"
         >
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#0d3d3d]/5 hover:shadow-lg hover:border-[#a57c00]/20 transition-all duration-300">
-            <span className="text-[#a57c00] font-serif text-4xl opacity-20">{step.number}</span>
-            <h3 className="text-xl font-serif text-[#0d3d3d] mt-2 mb-3">{step.title}</h3>
-            <p className="text-[#0d3d3d]/60 leading-relaxed text-sm">{step.description}</p>
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-brand-slate/5 hover:shadow-lg hover:border-brand-slate-medium/20 transition-all duration-300">
+            <span className="text-brand-slate font-serif text-4xl opacity-20">{step.number}</span>
+            <h3 className="text-xl font-serif text-brand-slate mt-2 mb-3">{step.title}</h3>
+            <p className="text-brand-slate/60 leading-relaxed text-sm">{step.description}</p>
           </div>
         </motion.div>
       </div>
@@ -127,24 +127,24 @@ function TimelineStep({ step, index, isLast }: { step: typeof processSteps[0]; i
               initial={{ opacity: 0, x: -50 }}
               animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-white rounded-2xl p-8 shadow-sm border border-[#0d3d3d]/5 hover:shadow-xl hover:border-[#a57c00]/30 transition-all duration-500 group"
+              className="bg-white rounded-2xl p-8 shadow-sm border border-brand-slate/5 hover:shadow-xl hover:border-brand-slate-medium/30 transition-all duration-500 group"
             >
               <motion.span 
-                className="text-[#a57c00] font-serif text-6xl opacity-10 group-hover:opacity-30 transition-opacity"
+                className="text-brand-slate font-serif text-6xl opacity-10 group-hover:opacity-30 transition-opacity"
               >
                 {step.number}
               </motion.span>
-              <h3 className="text-2xl font-serif text-[#0d3d3d] mt-2 mb-4 group-hover:text-[#a57c00] transition-colors">
+              <h3 className="text-2xl font-serif text-brand-slate mt-2 mb-4 group-hover:text-brand-slate transition-colors">
                 {step.title}
               </h3>
-              <p className="text-[#0d3d3d]/60 leading-relaxed">{step.description}</p>
+              <p className="text-brand-slate/60 leading-relaxed">{step.description}</p>
               
               {/* Decorative Line */}
               <motion.div
                 initial={{ width: 0 }}
                 animate={isInView ? { width: 60 } : { width: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
-                className="h-0.5 bg-[#a57c00] mt-6 ml-auto"
+                className="h-0.5 bg-brand-slate mt-6 ml-auto"
               />
             </motion.div>
           )}
@@ -163,15 +163,15 @@ function TimelineStep({ step, index, isLast }: { step: typeof processSteps[0]; i
               initial={{ scale: 0.8, opacity: 0 }}
               animate={isInView ? { scale: [0.8, 1.2, 1], opacity: [0, 0.5, 0] } : {}}
               transition={{ duration: 1, delay: 0.3, repeat: isInView ? Infinity : 0, repeatDelay: 2 }}
-              className="absolute inset-0 rounded-full border-2 border-[#a57c00]"
+              className="absolute inset-0 rounded-full border-2 border-brand-slate-medium"
             />
             
-            <div className="w-20 h-20 rounded-full bg-white border-2 border-[#a57c00] flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 cursor-pointer group">
+            <div className="w-20 h-20 rounded-full bg-white border-2 border-brand-slate-medium flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 cursor-pointer group">
               <motion.div
                 initial={{ scale: 0, rotate: -180 }}
                 animate={isInView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
-                className="text-[#a57c00] group-hover:text-[#c99a00] transition-colors"
+                className="text-brand-slate group-hover:text-brand-slate transition-colors"
               >
                 {step.icon}
               </motion.div>
@@ -183,7 +183,7 @@ function TimelineStep({ step, index, isLast }: { step: typeof processSteps[0]; i
               initial={{ height: 0 }}
               animate={isInView ? { height: 120 } : { height: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="w-0.5 bg-gradient-to-b from-[#a57c00] to-[#a57c00]/20 mt-4"
+              className="w-0.5 bg-gradient-to-b from-brand-slate-medium to-brand-slate-medium/20 mt-4"
             />
           )}
         </div>
@@ -195,24 +195,24 @@ function TimelineStep({ step, index, isLast }: { step: typeof processSteps[0]; i
               initial={{ opacity: 0, x: 50 }}
               animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-white rounded-2xl p-8 shadow-sm border border-[#0d3d3d]/5 hover:shadow-xl hover:border-[#a57c00]/30 transition-all duration-500 group"
+              className="bg-white rounded-2xl p-8 shadow-sm border border-brand-slate/5 hover:shadow-xl hover:border-brand-slate-medium/30 transition-all duration-500 group"
             >
               <motion.span 
-                className="text-[#a57c00] font-serif text-6xl opacity-10 group-hover:opacity-30 transition-opacity"
+                className="text-brand-slate font-serif text-6xl opacity-10 group-hover:opacity-30 transition-opacity"
               >
                 {step.number}
               </motion.span>
-              <h3 className="text-2xl font-serif text-[#0d3d3d] mt-2 mb-4 group-hover:text-[#a57c00] transition-colors">
+              <h3 className="text-2xl font-serif text-brand-slate mt-2 mb-4 group-hover:text-brand-slate transition-colors">
                 {step.title}
               </h3>
-              <p className="text-[#0d3d3d]/60 leading-relaxed">{step.description}</p>
+              <p className="text-brand-slate/60 leading-relaxed">{step.description}</p>
               
               {/* Decorative Line */}
               <motion.div
                 initial={{ width: 0 }}
                 animate={isInView ? { width: 60 } : { width: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
-                className="h-0.5 bg-[#a57c00] mt-6"
+                className="h-0.5 bg-brand-slate mt-6"
               />
             </motion.div>
           )}
@@ -235,7 +235,7 @@ export function Process() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"])
 
   return (
-    <section ref={containerRef} className="py-24 lg:py-32 bg-[#f9f7f4] relative overflow-hidden">
+    <section ref={containerRef} className="py-24 lg:py-32 bg-brand-white relative overflow-hidden">
       {/* Background Pattern */}
       <motion.div 
         style={{ y: backgroundY }}
@@ -245,7 +245,7 @@ export function Process() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, #0d3d3d 1px, transparent 0)",
+              "radial-gradient(circle at 1px 1px, var(--brand-slate) 1px, transparent 0)",
             backgroundSize: "50px 50px",
           }}
         />
@@ -264,16 +264,16 @@ export function Process() {
                 initial={{ width: 0 }}
                 animate={isHeaderInView ? { width: 32 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="h-px bg-[#a57c00]" 
+                className="h-px bg-brand-slate" 
               />
-              <p className="text-[#0d3d3d] text-sm uppercase tracking-widest font-medium">
+              <p className="text-brand-slate text-sm uppercase tracking-widest font-medium">
                 How We Work
               </p>
               <motion.div 
                 initial={{ width: 0 }}
                 animate={isHeaderInView ? { width: 32 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="h-px bg-[#a57c00]" 
+                className="h-px bg-brand-slate" 
               />
             </div>
           </motion.div>
@@ -282,18 +282,18 @@ export function Process() {
             initial={{ opacity: 0, y: 30 }}
             animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-[#0d3d3d] mb-6"
+            className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-brand-slate mb-6"
           >
             Our Interior Design
             <br />
-            <span className="italic text-[#a57c00]">Process</span>
+            <span className="italic text-brand-slate">Process</span>
           </motion.h2>
           
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-[#0d3d3d]/60 max-w-2xl mx-auto leading-relaxed text-lg"
+            className="text-brand-slate/60 max-w-2xl mx-auto leading-relaxed text-lg"
           >
             A structured approach to transforming spaces, from initial concept to final execution.
           </motion.p>
@@ -302,7 +302,7 @@ export function Process() {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical Line - Desktop Only (Behind content) */}
-          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-[#a57c00]/10 -translate-x-1/2" />
+          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-brand-slate-medium/10 -translate-x-1/2" />
 
           <div className="space-y-8 lg:space-y-0">
             {processSteps.map((step, index) => (
@@ -323,11 +323,11 @@ export function Process() {
           viewport={{ once: true }}
           className="text-center mt-20"
         >
-          <p className="text-[#0d3d3d]/60 mb-6">Ready to start your project?</p>
+          <p className="text-brand-slate/60 mb-6">Ready to start your project?</p>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-[#0d3d3d] text-white rounded-full hover:bg-[#0d3d3d]/90 transition-colors font-medium"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-brand-slate text-white rounded-full hover:bg-brand-slate/90 transition-colors font-medium"
           >
             Start Your Journey
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

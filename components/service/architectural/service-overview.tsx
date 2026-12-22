@@ -53,16 +53,16 @@ const itemVariants = {
 
 export function ServiceOverview() {
   return (
-    <section className="py-24 lg:py-32 bg-[#0d3d3d]">
+    <section className="py-24 lg:py-32 bg-brand-slate">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-8 bg-[#a57c00]" />
-            <p className="text-[#a57c00] text-sm uppercase tracking-widest font-medium">
+            <div className="h-px w-8 bg-brand-slate" />
+            <p className="text-brand-slate text-sm uppercase tracking-widest font-medium">
               What We Offer
             </p>
-            <div className="h-px w-8 bg-[#a57c00]" />
+            <div className="h-px w-8 bg-brand-slate" />
           </div>
           <h2 className="text-4xl md:text-5xl font-serif font-light text-white mb-6">
             Interior Architecture Services
@@ -86,8 +86,8 @@ export function ServiceOverview() {
               variants={itemVariants}
               className="group p-8 rounded-lg bg-white/5 hover:bg-white/10 transition-colors duration-300"
             >
-              <div className="w-12 h-12 rounded-full bg-[#a57c00]/20 flex items-center justify-center mb-6 group-hover:bg-[#a57c00]/30 transition-colors">
-                <service.icon className="w-6 h-6 text-[#a57c00]" />
+              <div className="w-12 h-12 rounded-full bg-brand-slate-medium/20 flex items-center justify-center mb-6 group-hover:bg-brand-slate-medium/30 transition-colors">
+                <service.icon className="w-6 h-6 text-brand-slate" />
               </div>
               <h3 className="text-xl font-serif text-white mb-3">
                 {service.title}

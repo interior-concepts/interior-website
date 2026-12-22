@@ -92,7 +92,7 @@ export function FeaturedProjectsCarousel() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-[#a57c00] text-xs uppercase tracking-widest font-medium mb-6"
+            className="text-brand-slate text-xs uppercase tracking-widest font-medium mb-6"
           >
             Featured Collection
           </motion.p>
@@ -100,7 +100,7 @@ export function FeaturedProjectsCarousel() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-6xl md:text-7xl lg:text-8xl font-serif font-light text-[#0d3d3d] mb-8 text-balance"
+            className="text-6xl md:text-7xl lg:text-8xl font-serif font-light text-brand-slate mb-8 text-balance"
           >
             Luxury Interior Design
           </motion.h1>
@@ -108,7 +108,7 @@ export function FeaturedProjectsCarousel() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-lg md:text-xl text-[#0d3d3d]/60 font-light max-w-2xl mx-auto"
+            className="text-lg md:text-xl text-brand-slate/60 font-light max-w-2xl mx-auto"
           >
             Explore our curated selection of premium residential projects crafted with meticulous attention to detail
           </motion.p>
@@ -119,8 +119,8 @@ export function FeaturedProjectsCarousel() {
             transition={{ duration: 2, repeat: Infinity }}
             className="mt-16 flex flex-col items-center gap-2"
           >
-            <p className="text-[#0d3d3d]/40 text-xs uppercase tracking-widest">Scroll to begin</p>
-            <div className="w-px h-6 bg-gradient-to-b from-[#a57c00] to-transparent" />
+            <p className="text-brand-slate/40 text-xs uppercase tracking-widest">Scroll to begin</p>
+            <div className="w-px h-6 bg-gradient-to-b from-brand-slate-medium to-transparent" />
           </motion.div>
         </div>
       </motion.section>
@@ -174,10 +174,10 @@ export function FeaturedProjectsCarousel() {
                     transition={{ delay: 0.2 }}
                     className="flex items-center gap-4"
                   >
-                    <p className="text-[#a57c00] text-sm font-light tracking-widest font-mono">
+                    <p className="text-brand-slate text-sm font-light tracking-widest font-mono">
                       {String(idx + 1).padStart(2, '0')} / {String(featuredProjects.length).padStart(2, '0')}
                     </p>
-                    <div className="h-px flex-grow bg-[#a57c00]/30" />
+                    <div className="h-px flex-grow bg-brand-slate-medium/30" />
                   </motion.div>
 
                   {/* Title Section */}
@@ -187,13 +187,13 @@ export function FeaturedProjectsCarousel() {
                     transition={{ delay: 0.2 }}
                     className="space-y-4"
                   >
-                    <p className="text-[#a57c00] text-xs uppercase tracking-widest font-medium">
+                    <p className="text-brand-slate text-xs uppercase tracking-widest font-medium">
                       {project.type}
                     </p>
-                    <h2 className="text-5xl md:text-6xl font-serif font-light text-[#0d3d3d] leading-tight">
+                    <h2 className="text-5xl md:text-6xl font-serif font-light text-brand-slate leading-tight">
                       {project.title}
                     </h2>
-                    <p className="text-[#0d3d3d]/50 font-light">{project.location}</p>
+                    <p className="text-brand-slate/50 font-light">{project.location}</p>
                   </motion.div>
 
                   {/* Description */}
@@ -201,7 +201,7 @@ export function FeaturedProjectsCarousel() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
-                    className="text-lg text-[#0d3d3d]/70 leading-relaxed font-light pr-4"
+                    className="text-lg text-brand-slate/70 leading-relaxed font-light pr-4"
                   >
                     {project.description}
                   </motion.p>
@@ -221,8 +221,8 @@ export function FeaturedProjectsCarousel() {
                         transition={{ delay: 0.4 + fidx * 0.1 }}
                         className="flex items-center gap-3"
                       >
-                        <motion.div className="w-1.5 h-1.5 bg-[#a57c00] rounded-full" />
-                        <span className="text-[#0d3d3d]/80 font-light">{feature}</span>
+                        <motion.div className="w-1.5 h-1.5 bg-brand-slate rounded-full" />
+                        <span className="text-brand-slate/80 font-light">{feature}</span>
                       </motion.div>
                     ))}
                   </motion.div>
@@ -238,7 +238,7 @@ export function FeaturedProjectsCarousel() {
                 key={dotIdx}
                 className={cn(
                   'h-1.5 rounded-full transition-all duration-300',
-                  activeProject === dotIdx ? 'bg-[#a57c00] w-6' : 'bg-[#a57c00]/20 w-1.5'
+                  activeProject === dotIdx ? 'bg-brand-slate w-6' : 'bg-brand-slate-medium/20 w-1.5'
                 )}
               />
             ))}
@@ -255,16 +255,16 @@ export function FeaturedProjectsCarousel() {
             transition={{ duration: 0.8 }}
             className="space-y-6"
           >
-            <h3 className="text-5xl md:text-6xl font-serif font-light text-[#0d3d3d]">
+            <h3 className="text-5xl md:text-6xl font-serif font-light text-brand-slate">
               Ready to Transform Your Space?
             </h3>
-            <p className="text-lg text-[#0d3d3d]/60 font-light">
+            <p className="text-lg text-brand-slate/60 font-light">
               Explore how our design expertise can elevate your residential project
             </p>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="mt-8 px-8 py-4 bg-[#a57c00] text-white rounded-full hover:bg-[#8a6600] transition-colors duration-300 font-light"
+              className="mt-8 px-8 py-4 bg-brand-slate text-white rounded-full hover:bg-brand-slate transition-colors duration-300 font-light"
             >
               Get in Touch
             </motion.button>

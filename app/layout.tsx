@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Playfair, Roboto } from "next/font/google"
+import { Montserrat, Lato, Cormorant_Garamond, Noto_Sans_Bengali } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { Header } from "@/components/header"
@@ -9,17 +9,32 @@ import WhatsAppButton from "@/components/whatsAppButton"
 import { LocalBusinessJsonLd, ServiceJsonLd } from "@/components/seo/json-ld"
 import { siteUrl } from "@/lib/site"
 
-const playfair = Playfair({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-playfair",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-montserrat",
   display: "swap",
 })
 
-const roboto = Roboto({
+const lato = Lato({
   subsets: ["latin"],
-  weight: ["100", "300", "400", "500", "700", "900"],
-  variable: "--font-roboto",
+  weight: ["300", "400", "700", "900"],
+  variable: "--font-lato",
+  display: "swap",
+})
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["italic", "normal"],
+  variable: "--font-cormorant",
+  display: "swap",
+})
+
+const notoSansBengali = Noto_Sans_Bengali({
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-bengali",
   display: "swap",
 })
 
@@ -84,10 +99,10 @@ export const metadata: Metadata = {
   generator: "v0.app",
   icons: {
     icon: [
-      { url: "/Logo/interior-concept-icon-dark.png", type: "image/png" },
+      { url: "/LogoAndIcon/ICS Icon.png", type: "image/png" },
     ],
-    shortcut: "/Logo/interior-concept-icon-dark.png",
-    apple: "/Logo/interior-concept-icon-dark.png",
+    shortcut: "/LogoAndIcon/ICS Icon.png",
+    apple: "/LogoAndIcon/ICS Icon.png",
   },
 }
 
@@ -97,7 +112,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${roboto.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${lato.variable} ${cormorant.variable} ${notoSansBengali.variable}`}>
       <body className="font-sans antialiased" suppressHydrationWarning={true}>
         <Header />
         <LocalBusinessJsonLd />

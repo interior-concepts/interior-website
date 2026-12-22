@@ -65,7 +65,7 @@ export function ContactInfo() {
       className="space-y-8 lg:sticky lg:top-32"
     >
       <motion.div variants={itemVariants}>
-        <h2 className="font-serif text-3xl md:text-4xl font-light text-[#0d3d3d] text-balance">
+        <h2 className="font-serif text-3xl md:text-4xl font-light text-brand-slate text-balance">
           Get in Touch
         </h2>
         <p className="mt-3 text-black/60">
@@ -83,11 +83,11 @@ export function ContactInfo() {
               className="group"
             >
               <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-[#a57c00]/10 flex items-center justify-center group-hover:bg-[#a57c00]/20 transition-colors duration-200">
-                  <Icon className="h-6 w-6 text-[#a57c00]" />
+                <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-brand-slate-medium/10 flex items-center justify-center group-hover:bg-brand-slate-medium/20 transition-colors duration-200">
+                  <Icon className="h-6 w-6 text-brand-slate" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-[#0d3d3d] text-lg">
+                  <h3 className="font-semibold text-brand-slate text-lg">
                     {method.title}
                   </h3>
                   <p className="text-black/70 text-sm mt-1">
@@ -105,7 +105,7 @@ export function ContactInfo() {
         variants={itemVariants}
         className="pt-8 border-t border-black/10"
       >
-        <h3 className="font-serif text-xl font-light text-[#0d3d3d] mb-4">
+        <h3 className="font-serif text-xl font-light text-brand-slate mb-4">
           Why Work With Us?
         </h3>
         <ul className="space-y-3">
@@ -120,7 +120,7 @@ export function ContactInfo() {
               variants={itemVariants}
               className="flex gap-3 items-start"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#a57c00] mt-2 flex-shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-slate mt-2 flex-shrink-0" />
               <span className="text-black/70 text-sm">{item}</span>
             </motion.li>
           ))}

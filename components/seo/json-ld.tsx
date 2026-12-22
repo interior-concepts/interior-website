@@ -10,7 +10,7 @@ export function LocalBusinessJsonLd() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: siteName,
-    image: absoluteUrl("/images/logo3.png"),
+    image: absoluteUrl("/LogoAndIcon/Interior Concepts Studio Logo.png"),
     url: siteUrl,
     telephone: "+8801334935532",
     email: "interiorconceptsstudio@gmail.com",

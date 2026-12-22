@@ -50,10 +50,10 @@ export function TrustSection() {
           whileInView={{ opacity: 1, y: 0 }}
           className="text-center mb-20"
         >
-          <p className="text-[#a57c00] text-sm uppercase tracking-widest font-medium mb-4">
+          <p className="text-brand-slate text-sm uppercase tracking-widest font-medium mb-4">
             Our Impact
           </p>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-[#0d3d3d] text-balance">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-brand-slate text-balance">
             Trusted by Homeowners Nationwide
           </h2>
         </motion.div>
@@ -73,21 +73,21 @@ export function TrustSection() {
                 whileInView={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <span className="text-7xl md:text-8xl font-serif font-light text-[#a57c00]">
+                <span className="text-7xl md:text-8xl font-serif font-light text-brand-slate">
                   <AnimatedCounter from={0} to={1000} duration={2} />
                 </span>
-                <span className="text-3xl md:text-4xl text-[#a57c00] font-light">+</span>
+                <span className="text-3xl md:text-4xl text-brand-slate font-light">+</span>
               </motion.div>
               <motion.div 
-                className="absolute -top-4 right-0 w-2 h-2 bg-[#a57c00] rounded-full"
+                className="absolute -top-4 right-0 w-2 h-2 bg-brand-slate rounded-full"
                 animate={{ scale: [1, 1.5, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
               />
             </div>
-            <h3 className="text-2xl md:text-3xl font-serif font-light text-[#0d3d3d] mb-3 text-center">
+            <h3 className="text-2xl md:text-3xl font-serif font-light text-brand-slate mb-3 text-center">
               Projects Completed
             </h3>
-            <p className="text-[#0d3d3d]/70 leading-relaxed text-center">
+            <p className="text-brand-slate/70 leading-relaxed text-center">
               From intimate apartments to sprawling homes, we've transformed over a thousand residential spaces with precision and care.
             </p>
           </motion.div>
@@ -105,21 +105,21 @@ export function TrustSection() {
                 whileInView={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <span className="text-7xl md:text-8xl font-serif font-light text-[#a57c00]">
+                <span className="text-7xl md:text-8xl font-serif font-light text-brand-slate">
                   <AnimatedCounter from={0} to={95} duration={2} />
                 </span>
-                <span className="text-3xl md:text-4xl text-[#a57c00] font-light">%</span>
+                <span className="text-3xl md:text-4xl text-brand-slate font-light">%</span>
               </motion.div>
               <motion.div 
-                className="absolute -top-4 right-0 w-2 h-2 bg-[#a57c00] rounded-full"
+                className="absolute -top-4 right-0 w-2 h-2 bg-brand-slate rounded-full"
                 animate={{ scale: [1, 1.5, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
               />
             </div>
-            <h3 className="text-2xl md:text-3xl font-serif font-light text-[#0d3d3d] mb-3 text-center">
+            <h3 className="text-2xl md:text-3xl font-serif font-light text-brand-slate mb-3 text-center">
               Client Satisfaction
             </h3>
-            <p className="text-[#0d3d3d]/70 leading-relaxed text-center">
+            <p className="text-brand-slate/70 leading-relaxed text-center">
               Nearly all our clients recommend us to friends and family. Our commitment to quality and attention to detail speaks for itself.
             </p>
           </motion.div>
@@ -130,7 +130,7 @@ export function TrustSection() {
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-20 md:mt-24 h-px bg-gradient-to-r from-transparent via-[#a57c00]/30 to-transparent origin-center"
+          className="mt-20 md:mt-24 h-px bg-gradient-to-r from-transparent via-brand-slate-medium/30 to-transparent origin-center"
         />
 
         {/* Bottom message */}
@@ -139,7 +139,7 @@ export function TrustSection() {
           whileInView={{ opacity: 1 }}
           className="mt-16 md:mt-20 text-center"
         >
-          <p className="text-[#0d3d3d]/80 text-lg leading-relaxed max-w-2xl mx-auto">
+          <p className="text-brand-slate/80 text-lg leading-relaxed max-w-2xl mx-auto">
             Every project is a partnership. We listen, we understand, and we create spaces that exceed expectations. Your home deserves nothing less.
           </p>
         </motion.div>

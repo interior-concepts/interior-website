@@ -52,11 +52,11 @@ export function CtaSection() {
   return (
     <section ref={sectionRef} className="py-24 md:py-32 bg-white relative overflow-hidden">
       {/* Subtle teal top border */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#0d3d3d] to-transparent opacity-20" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-brand-slate to-transparent opacity-20" />
 
       {/* Background decorative shapes */}
-      <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#a57c00]/5 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-[#0d3d3d]/4 blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-brand-slate-medium/5 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-brand-slate/4 blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Main CTA block */}
@@ -65,20 +65,20 @@ export function CtaSection() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <span className="inline-block text-xs font-sans tracking-[0.35em] uppercase font-semibold text-[#a57c00] mb-5">
+          <span className="inline-block text-xs font-sans tracking-[0.35em] uppercase font-semibold text-brand-slate-light mb-5">
             Begin Your Transformation
           </span>
           <div className="flex items-center justify-center gap-3 mb-8">
-            <div className="h-px w-12 bg-[#a57c00]/40" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#a57c00]" />
-            <div className="h-px w-12 bg-[#a57c00]/40" />
+            <div className="h-px w-12 bg-brand-slate-medium/40" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-slate" />
+            <div className="h-px w-12 bg-brand-slate-medium/40" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-[#0d3d3d] mb-6 text-balance leading-snug">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-brand-slate mb-6 text-balance leading-snug">
             Ready to Create Your
-            <span className="block text-[#a57c00] italic mt-1">Perfect Interior?</span>
+            <span className="block text-brand-slate-light italic mt-1">Perfect Interior?</span>
           </h2>
-          <p className="text-[#4a4a4a] font-sans text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+          <p className="text-brand-slate font-sans text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
             Whether you&apos;re planning a dream home or transforming a commercial space, our senior design team is
             ready to guide you — every step of the way.
           </p>
@@ -87,7 +87,7 @@ export function CtaSection() {
             <Button
               size="lg"
               onClick={() => router.push("/contact")}
-              className="bg-[#a57c00] text-white px-8 py-6 text-sm font-sans font-semibold rounded-full hover:bg-[#c99a00] transition-all duration-300 shadow-lg shadow-[#a57c00]/25 group"
+              className="bg-brand-slate text-white px-8 py-6 text-sm font-sans font-semibold rounded-full hover:bg-brand-slate transition-all duration-300 shadow-lg shadow-brand-slate-medium/25 group"
             >
               Book a Private Consultation
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -96,7 +96,7 @@ export function CtaSection() {
               size="lg"
               variant="outline"
               onClick={() => router.push("/contact")}
-              className="px-8 py-6 text-sm font-sans font-semibold rounded-full border-2 border-[#0d3d3d] text-[#0d3d3d] hover:bg-[#0d3d3d] hover:text-white transition-all duration-300 bg-transparent group"
+              className="px-8 py-6 text-sm font-sans font-semibold rounded-full border-2 border-brand-slate text-brand-slate hover:bg-brand-slate hover:text-white transition-all duration-300 bg-transparent group"
             >
               <Phone className="mr-2 h-4 w-4" />
               Call Us Now
@@ -118,15 +118,15 @@ export function CtaSection() {
                 onMouseLeave={() => setHoveredStat(null)}
                 className={`group relative rounded-2xl p-6 border-2 text-center cursor-default transition-all duration-400 ${
                   hoveredStat === index
-                    ? "border-[#a57c00]/40 bg-[#a57c00]/5 -translate-y-1 shadow-lg shadow-[#a57c00]/10"
-                    : "border-gray-100 bg-[#faf9f6] hover:border-[#a57c00]/20"
+                    ? "border-brand-slate-medium/40 bg-brand-slate-medium/5 -translate-y-1 shadow-lg shadow-brand-slate-medium/10"
+                    : "border-gray-100 bg-brand-white hover:border-brand-slate-medium/20"
                 }`}
                 style={{ transitionDelay: `${index * 80}ms` }}
               >
                 {/* Icon top right */}
                 <div
                   className={`absolute top-4 right-4 transition-all duration-300 ${
-                    hoveredStat === index ? "opacity-100 text-[#a57c00]" : "opacity-20 text-[#0d3d3d]"
+                    hoveredStat === index ? "opacity-100 text-brand-slate-light" : "opacity-20 text-brand-slate"
                   }`}
                 >
                   <stat.icon className="w-4 h-4" />
@@ -134,7 +134,7 @@ export function CtaSection() {
 
                 <p
                   className={`text-3xl md:text-4xl font-serif mb-1.5 transition-all duration-300 ${
-                    hoveredStat === index ? "text-[#a57c00] scale-110" : "text-[#0d3d3d]"
+                    hoveredStat === index ? "text-brand-slate-light scale-110" : "text-brand-slate"
                   }`}
                 >
                   {counters[index]}

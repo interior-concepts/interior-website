@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 export function CTASection() {
   return (
-    <section className="bg-[#0d3d3d] py-20 md:py-28 overflow-hidden">
+    <section className="bg-brand-slate py-20 md:py-28 overflow-hidden">
       <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
 
         {/* Section Tag */}
@@ -13,7 +13,7 @@ export function CTASection() {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-4 text-sm font-medium uppercase tracking-widest text-[#a57c00]"
+          className="mb-4 text-sm font-medium uppercase tracking-widest text-brand-slate-light"
         >
           Ready to Transform Your Space?
         </motion.p>
@@ -54,7 +54,7 @@ export function CTASection() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="rounded-full bg-[#a57c00] px-8 py-3 font-medium text-white shadow-lg transition-colors hover:bg-[#c99a00]"
+              className="rounded-full bg-brand-slate px-8 py-3 font-medium text-white shadow-lg transition-colors hover:bg-brand-slate"
             >
               Book a Consultation
             </motion.button>
@@ -64,7 +64,7 @@ export function CTASection() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="rounded-full border-2 border-[#a57c00] px-8 py-3 font-medium text-[#a57c00] transition-colors hover:bg-[#a57c00] hover:text-white"
+              className="rounded-full border-2 border-brand-slate-medium px-8 py-3 font-medium text-brand-slate-light transition-colors hover:bg-brand-slate hover:text-white"
             >
               View Our Portfolio
             </motion.button>
@@ -86,7 +86,7 @@ export function CTASection() {
           <div className="space-y-2">
             <motion.a
               href="mailto:interiorconceptsstudio@gmail.com"
-              whileHover={{ color: '#a57c00' }}
+              whileHover={{ color: 'var(--brand-slate-medium)' }}
               className="block cursor-pointer font-medium text-white transition-colors"
             >
               interiorconceptsstudio@gmail.com
@@ -94,7 +94,7 @@ export function CTASection() {
 
             <motion.a
               href="tel:+8801334935532"
-              whileHover={{ color: '#a57c00' }}
+              whileHover={{ color: 'var(--brand-slate-medium)' }}
               className="block cursor-pointer text-white/70 transition-colors"
             >
               +880 1334-935532

@@ -101,16 +101,16 @@ export function ProjectGallery() {
   const hasMoreProjects = filteredProjects.length > INITIAL_DISPLAY_COUNT
 
   return (
-    <section id="project-gallery" className="py-20 md:py-32 bg-[#faf9f6] text-[#0d3d3d] border-t border-black/10">
+    <section id="project-gallery" className="py-20 md:py-32 bg-brand-white text-brand-slate border-t border-black/10">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#a57c00]/10 text-[#a57c00] text-xs font-semibold uppercase tracking-widest mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-slate-medium/10 text-brand-slate text-xs font-semibold uppercase tracking-widest mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             Our Portfolio
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-[#0d3d3d] text-balance">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-brand-slate text-balance">
             Explore Our Architectural & Interior Projects
           </h2>
           <p className="text-black/70 mt-4 text-base md:text-lg leading-relaxed text-balance">
@@ -138,7 +138,7 @@ export function ProjectGallery() {
               placeholder="Search by space title or city..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-black/15 rounded-full pl-11 pr-4 py-2.5 text-sm text-[#0d3d3d] focus:outline-none focus:border-[#0d3d3d] shadow-sm"
+              className="w-full bg-white border border-black/15 rounded-full pl-11 pr-4 py-2.5 text-sm text-brand-slate focus:outline-none focus:border-brand-slate shadow-sm"
             />
           </div>
         </div>
@@ -164,8 +164,8 @@ export function ProjectGallery() {
         {/* Empty State */}
         {filteredProjects.length === 0 && (
           <div className="text-center py-20 bg-white rounded-3xl border border-black/10 max-w-xl mx-auto shadow-sm">
-            <FolderOpen className="w-10 h-10 text-[#a57c00] mx-auto mb-3 opacity-60" />
-            <h3 className="font-serif text-2xl text-[#0d3d3d]">No Projects Found</h3>
+            <FolderOpen className="w-10 h-10 text-brand-slate mx-auto mb-3 opacity-60" />
+            <h3 className="font-serif text-2xl text-brand-slate">No Projects Found</h3>
             <p className="text-black/60 text-sm mt-1">Try searching for a different keyword or selecting another category.</p>
           </div>
         )}
@@ -177,7 +177,7 @@ export function ProjectGallery() {
               variant="outline"
               size="lg"
               onClick={() => setShowAll(!showAll)}
-              className="bg-[#0d3d3d] text-white hover:bg-[#092b2b] border-none font-semibold text-sm rounded-full px-10 py-6 shadow-lg transition-all duration-300"
+              className="bg-brand-slate text-white hover:bg-brand-slate border-none font-semibold text-sm rounded-full px-10 py-6 shadow-lg transition-all duration-300"
             >
               {showAll ? (
                 <>

@@ -56,7 +56,7 @@ export function OurStory() {
   return (
     <section ref={containerRef} className="relative overflow-hidden bg-white py-20 lg:py-28">
       {/* Top golden gradient accent */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#c89f2f]/30 to-transparent" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-brand-slate-medium/30 to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 xl:px-16">
         
@@ -66,7 +66,7 @@ export function OurStory() {
             initial={{ opacity: 0, y: 12 }}
             animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="mb-2 block text-xs font-semibold uppercase tracking-[0.3em] text-[#c89f2f] sm:text-sm"
+            className="mb-2 block text-xs font-semibold uppercase tracking-[0.3em] text-brand-slate sm:text-sm"
           >
             Our Journey
           </motion.span>
@@ -76,7 +76,7 @@ export function OurStory() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-serif text-3xl font-light leading-tight text-neutral-900 sm:text-4xl lg:text-5xl"
           >
-            Five Years of <span className="italic text-[#c89f2f]">Defining Spaces</span>
+            Five Years of <span className="italic text-brand-slate">Defining Spaces</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -95,7 +95,7 @@ export function OurStory() {
           <div className="absolute left-1/2 top-0 hidden h-full w-0.5 -translate-x-1/2 bg-neutral-200 lg:block">
             <motion.div
               style={{ scaleY }}
-              className="h-full w-full origin-top bg-gradient-to-b from-[#c89f2f] via-[#c89f2f] to-[#0a0a0a]"
+              className="h-full w-full origin-top bg-gradient-to-b from-brand-slate-medium via-brand-slate-medium to-brand-slate"
             />
           </div>
 
@@ -103,7 +103,7 @@ export function OurStory() {
           <div className="absolute left-6 top-0 h-full w-0.5 bg-neutral-200 lg:hidden">
             <motion.div
               style={{ scaleY }}
-              className="h-full w-full origin-top bg-gradient-to-b from-[#c89f2f] via-[#c89f2f] to-[#0a0a0a]"
+              className="h-full w-full origin-top bg-gradient-to-b from-brand-slate-medium via-brand-slate-medium to-brand-slate"
             />
           </div>
 
@@ -152,9 +152,9 @@ function TimelineCard({
         transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
         className={`w-full lg:w-1/2 ${isEven ? "lg:pr-16 lg:text-right" : "lg:pl-16 lg:text-left"}`}
       >
-        <div className="group rounded-2xl border border-neutral-200/80 bg-neutral-50/50 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#c89f2f] hover:bg-white hover:shadow-xl lg:p-8">
+        <div className="group rounded-2xl border border-neutral-200/80 bg-neutral-50/50 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-brand-slate-medium hover:bg-white hover:shadow-xl lg:p-8">
           {/* Year */}
-          <span className="font-serif text-3xl font-light text-[#c89f2f] sm:text-4xl">
+          <span className="font-serif text-3xl font-light text-brand-slate sm:text-4xl">
             {step.year}
           </span>
 
@@ -178,7 +178,7 @@ function TimelineCard({
         className="absolute left-6 top-8 -translate-x-1/2 lg:left-1/2 lg:top-1/2 lg:-translate-y-1/2 z-20"
       >
         <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-neutral-900 shadow-md transition-colors duration-300">
-          <div className="h-3 w-3 rounded-full bg-[#c89f2f]" />
+          <div className="h-3 w-3 rounded-full bg-brand-slate" />
         </div>
       </motion.div>
 

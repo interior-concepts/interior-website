@@ -44,8 +44,8 @@ export function Footer() {
   return (
     <footer id="contact" className="bg-black text-white relative overflow-hidden">
       {/* Decorative Elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-[#a57c00]/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#a57c00]/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" />
+      <div className="absolute top-0 left-0 w-96 h-96 bg-brand-slate-medium/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-brand-slate-medium/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
       {/* Newsletter Section */}
       <motion.div
@@ -69,9 +69,9 @@ export function Footer() {
             <input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-3 text-white placeholder:text-white/50 focus:outline-none focus:border-[#a57c00] transition-colors"
+              className="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-3 text-white placeholder:text-white/50 focus:outline-none focus:border-brand-slate-medium transition-colors"
             />
-            <Button className="bg-[#a57c00] text-white hover:bg-[#c99a00] rounded-full px-6 flex items-center gap-2">
+            <Button className="bg-brand-slate text-white hover:bg-brand-slate rounded-full px-6 flex items-center gap-2">
               Subscribe <ArrowRight className="h-4 w-4" />
             </Button>
           </motion.div>
@@ -95,7 +95,7 @@ export function Footer() {
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <Image
-                  src="/Logo/interior-concept-logo-dark.png"
+                  src="/LogoAndIcon/Interior Concepts dark Logo veritcal.png"
                   alt="Interior Concepts Studio"
                   width={160}
                   height={70}
@@ -120,7 +120,7 @@ export function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white/70 hover:bg-[#a57c00] hover:border-[#a57c00] hover:text-white transition-all duration-300"
+                      className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white/70 hover:bg-brand-slate hover:border-brand-slate-medium hover:text-white transition-all duration-300"
                       title={link.name}
                     >
                       <IconComponent className="h-5 w-5" />
@@ -133,15 +133,15 @@ export function Footer() {
 
           {/* Quick Links */}
           <motion.div variants={itemVariants}>
-            <h3 className="font-semibold text-sm uppercase tracking-widest text-[#a57c00] mb-6">Navigation</h3>
+            <h3 className="font-semibold text-sm uppercase tracking-widest text-brand-slate-light mb-6">Navigation</h3>
             <ul className="space-y-4">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-white/70 text-sm hover:text-[#a57c00] transition-colors inline-flex items-center gap-2 group"
+                    className="text-white/70 text-sm hover:text-brand-slate-light transition-colors inline-flex items-center gap-2 group"
                   >
-                    <span className="w-1 h-1 rounded-full bg-[#a57c00]/0 group-hover:bg-[#a57c00] transition-colors" />
+                    <span className="w-1 h-1 rounded-full bg-brand-slate-medium/0 group-hover:bg-brand-slate transition-colors" />
                     {link.name}
                   </Link>
                 </li>
@@ -151,24 +151,24 @@ export function Footer() {
 
           {/* Contact Info */}
           <motion.div variants={itemVariants}>
-            <h3 className="font-semibold text-sm uppercase tracking-widest text-[#a57c00] mb-6">Contact</h3>
+            <h3 className="font-semibold text-sm uppercase tracking-widest text-brand-slate-light mb-6">Contact</h3>
             <div className="space-y-4">
               <motion.a
                 href="https://maps.google.com/?q=174/1+Lake+View+Road+Gulshan-1+Dhaka+1212"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ x: 5 }}
-                className="flex items-start gap-3 text-white/70 hover:text-[#a57c00] transition-colors group"
+                className="flex items-start gap-3 text-white/70 hover:text-brand-slate-light transition-colors group"
               >
-                <MapPin className="h-5 w-5 text-[#a57c00] mt-0.5 flex-shrink-0" />
+                <MapPin className="h-5 w-5 text-brand-slate-light mt-0.5 flex-shrink-0" />
                 <span className="text-sm">174/1, Lake View Road, Gulshan-1, Dhaka, Bangladesh, 1212</span>
               </motion.a>
               <motion.a
                 href="tel:+8801334935532"
                 whileHover={{ x: 5 }}
-                className="flex items-center gap-3 text-white/70 hover:text-[#a57c00] transition-colors"
+                className="flex items-center gap-3 text-white/70 hover:text-brand-slate-light transition-colors"
               >
-                <Phone className="h-5 w-5 text-[#a57c00] flex-shrink-0" />
+                <Phone className="h-5 w-5 text-brand-slate-light flex-shrink-0" />
                 <span className="text-sm">01334-935532</span>
               </motion.a>
               <motion.a
@@ -176,17 +176,17 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ x: 5 }}
-                className="flex items-center gap-3 text-white/70 hover:text-[#a57c00] transition-colors"
+                className="flex items-center gap-3 text-white/70 hover:text-brand-slate-light transition-colors"
               >
-                {(() => { const FaWhatsappIcon = FaWhatsapp as any; return <FaWhatsappIcon className="h-5 w-5 text-[#a57c00] flex-shrink-0" />; })()}
+                {(() => { const FaWhatsappIcon = FaWhatsapp as any; return <FaWhatsappIcon className="h-5 w-5 text-brand-slate-light flex-shrink-0" />; })()}
                 <span className="text-sm">01334-935532 (WhatsApp)</span>
               </motion.a>
               <motion.a
                 href="mailto:interiorconceptsstudio@gmail.com"
                 whileHover={{ x: 5 }}
-                className="flex items-center gap-3 text-white/70 hover:text-[#a57c00] transition-colors"
+                className="flex items-center gap-3 text-white/70 hover:text-brand-slate-light transition-colors"
               >
-                <Mail className="h-5 w-5 text-[#a57c00] flex-shrink-0" />
+                <Mail className="h-5 w-5 text-brand-slate-light flex-shrink-0" />
                 <span className="text-sm break-all">interiorconceptsstudio@gmail.com</span>
               </motion.a>
             </div>
@@ -207,8 +207,8 @@ export function Footer() {
             © {new Date().getFullYear()} Interior Concepts Studio. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-white/50">
-            <Link href="#" className="hover:text-[#a57c00] transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-[#a57c00] transition-colors">Terms of Service</Link>
+            <Link href="#" className="hover:text-brand-slate-light transition-colors">Privacy Policy</Link>
+            <Link href="#" className="hover:text-brand-slate-light transition-colors">Terms of Service</Link>
           </div>
         </div>
       </motion.div>

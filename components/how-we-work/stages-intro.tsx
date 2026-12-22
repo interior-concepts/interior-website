@@ -48,22 +48,22 @@ export function StagesIntro() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <span className="inline-block text-xs font-sans tracking-[0.35em] uppercase font-semibold text-[#a57c00] mb-5">
+          <span className="inline-block text-xs font-sans tracking-[0.35em] uppercase font-semibold text-brand-slate mb-5">
             How It Works
           </span>
           {/* Accent line */}
           <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-12 bg-[#a57c00]/40" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#a57c00]" />
-            <div className="h-px w-12 bg-[#a57c00]/40" />
+            <div className="h-px w-12 bg-brand-slate-medium/40" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-slate" />
+            <div className="h-px w-12 bg-brand-slate-medium/40" />
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-light text-[#0d3d3d] mb-6 text-balance">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-light text-brand-slate mb-6 text-balance">
             Your Dream Interior
           </h2>
-          <p className="text-4xl sm:text-5xl lg:text-6xl font-serif font-light text-[#a57c00] mb-8 text-balance italic">
+          <p className="text-4xl sm:text-5xl lg:text-6xl font-serif font-light text-brand-slate mb-8 text-balance italic">
             in 5 Simple Stages
           </p>
-          <p className="text-[#4a4a4a] font-sans text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-brand-slate font-sans text-lg max-w-xl mx-auto leading-relaxed">
             From the first conversation to the final handover — every step is thoughtfully crafted around you.
           </p>
         </div>
@@ -77,7 +77,7 @@ export function StagesIntro() {
           {/* Desktop: horizontal timeline */}
           <div className="hidden md:block relative">
             {/* Connecting track */}
-            <div className="absolute top-10 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-[#0d3d3d]/15 to-transparent" />
+            <div className="absolute top-10 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-brand-slate/15 to-transparent" />
 
             <div className="flex justify-between items-start max-w-3xl mx-auto">
               {[1, 2, 3, 4, 5].map((num, index) => (
@@ -90,7 +90,7 @@ export function StagesIntro() {
                 >
                   {/* Pulse ring */}
                   <div
-                    className={`absolute top-0 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-[#a57c00]/10 transition-all duration-500 ${
+                    className={`absolute top-0 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-brand-slate-medium/10 transition-all duration-500 ${
                       hoveredStage === num ? "scale-150 opacity-100" : "scale-100 opacity-0"
                     }`}
                   />
@@ -98,8 +98,8 @@ export function StagesIntro() {
                   <div
                     className={`relative w-20 h-20 rounded-full flex flex-col items-center justify-center border-2 transition-all duration-400 font-sans font-medium ${
                       hoveredStage === num
-                        ? "bg-[#a57c00] border-[#a57c00] text-white scale-110 shadow-xl shadow-[#a57c00]/30"
-                        : "bg-white border-[#0d3d3d]/20 text-[#0d3d3d] hover:border-[#a57c00]/60"
+                        ? "bg-brand-slate border-brand-slate-medium text-white scale-110 shadow-xl shadow-brand-slate-medium/30"
+                        : "bg-white border-brand-slate/20 text-brand-slate hover:border-brand-slate-medium/60"
                     }`}
                     style={{ transitionDelay: `${index * 40}ms` }}
                   >
@@ -110,7 +110,7 @@ export function StagesIntro() {
                   <div className="text-center">
                     <p
                       className={`text-sm font-sans font-semibold transition-colors duration-300 ${
-                        hoveredStage === num ? "text-[#a57c00]" : "text-[#0d3d3d]"
+                        hoveredStage === num ? "text-brand-slate" : "text-brand-slate"
                       }`}
                     >
                       {stageLabels[index]}
@@ -130,13 +130,13 @@ export function StagesIntro() {
               <button
                 key={num}
                 onClick={() => scrollToStage(num)}
-                className="w-full flex items-center gap-4 p-4 rounded-xl border border-[#0d3d3d]/10 hover:border-[#a57c00]/40 hover:bg-[#a57c00]/5 transition-all duration-300"
+                className="w-full flex items-center gap-4 p-4 rounded-xl border border-brand-slate/10 hover:border-brand-slate-medium/40 hover:bg-brand-slate-medium/5 transition-all duration-300"
               >
-                <div className="w-12 h-12 rounded-full bg-[#0d3d3d] text-white flex items-center justify-center font-sans font-semibold text-sm flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-brand-slate text-white flex items-center justify-center font-sans font-semibold text-sm flex-shrink-0">
                   {String(num).padStart(2, "0")}
                 </div>
                 <div className="text-left">
-                  <p className="text-sm font-semibold text-[#0d3d3d]">{stageLabels[index]}</p>
+                  <p className="text-sm font-semibold text-brand-slate">{stageLabels[index]}</p>
                   <p className="text-xs text-gray-400">{stageDescriptions[index]}</p>
                 </div>
               </button>

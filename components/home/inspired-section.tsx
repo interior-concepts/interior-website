@@ -53,7 +53,7 @@ export function InspiredSection() {
     <section
       ref={sectionRef}
       className="inspired-section relative w-full overflow-hidden"
-      style={{ background: "#f7f5f0" }}
+      style={{ background: "var(--brand-slate-light)" }}
     >
       {/* ── BG: architectural grid ── */}
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{
@@ -115,11 +115,11 @@ export function InspiredSection() {
           >
             {/* eyebrow */}
             <div className="flex items-center gap-3" style={{ marginBottom: "1.5rem" }}>
-              <span style={{ display:"inline-block", height:"1px", minWidth:"2.2rem", background:"#c89f2f" }} />
+              <span style={{ display:"inline-block", height:"1px", minWidth:"2.2rem", background:"var(--brand-slate-medium)" }} />
               <span className="inspired-eyebrow" style={{
                 fontFamily: "var(--font-roboto,sans-serif)",
                 letterSpacing: "0.26em", textTransform: "uppercase",
-                color: "#c89f2f", fontWeight: 600,
+                color: "var(--brand-slate-medium)", fontWeight: 600,
               }}>Let&apos;s get inspired.</span>
             </div>
 
@@ -127,15 +127,15 @@ export function InspiredSection() {
             <h2 className="inspired-h2" style={{
               fontFamily: "var(--font-playfair,Georgia,serif)",
               fontWeight: 700, lineHeight: 1.06,
-              color: "#0d3d3d", letterSpacing: "-0.015em", margin: 0,
+              color: "var(--brand-slate)", letterSpacing: "-0.015em", margin: 0,
               marginBottom: "1.25rem",
             }}>
               Interior<br />
-              <span style={{ color: "#c89f2f" }}>Concepts.</span>
+              <span style={{ color: "var(--brand-slate-medium)" }}>Concepts.</span>
             </h2>
 
             {/* rule */}
-            <div style={{ width:"3.5rem", height:"2px", background:"linear-gradient(90deg,#c89f2f,transparent)", marginBottom:"1.5rem" }} />
+            <div style={{ width:"3.5rem", height:"2px", background:"linear-gradient(90deg,var(--brand-slate-medium),transparent)", marginBottom:"1.5rem" }} />
 
             {/* body */}
             <p className="inspired-body" style={{
@@ -166,12 +166,12 @@ export function InspiredSection() {
                   display:"inline-flex", alignItems:"center", gap:"0.6rem",
                   fontFamily:"var(--font-roboto,sans-serif)",
                   letterSpacing:"0.2em", textTransform:"uppercase",
-                  color:"#0d3d3d", fontWeight:700, textDecoration:"none",
-                  borderBottom:"1px solid rgba(13,61,61,0.3)", paddingBottom:"2px",
+                  color:"var(--brand-slate)", fontWeight:700, textDecoration:"none",
+                  borderBottom:"1px solid rgba(74,81,92,0.3)", paddingBottom:"2px",
                   transition:"color 0.25s,border-color 0.25s",
                 }}
-                onMouseEnter={e=>{const a=e.currentTarget as HTMLAnchorElement;a.style.color="#c89f2f";a.style.borderBottomColor="#c89f2f"}}
-                onMouseLeave={e=>{const a=e.currentTarget as HTMLAnchorElement;a.style.color="#0d3d3d";a.style.borderBottomColor="rgba(13,61,61,0.3)"}}
+                onMouseEnter={e=>{const a=e.currentTarget as HTMLAnchorElement;a.style.color="var(--brand-slate-medium)";a.style.borderBottomColor="var(--brand-slate-medium)"}}
+                onMouseLeave={e=>{const a=e.currentTarget as HTMLAnchorElement;a.style.color="var(--brand-slate)";a.style.borderBottomColor="rgba(74,81,92,0.3)"}}
               >
                 View Our Work <span style={{ fontSize:"1.1rem", lineHeight:1 }}>→</span>
               </a>
@@ -210,7 +210,7 @@ export function InspiredSection() {
               <div className="inspired-stage" style={{
                 position:"relative", width:"100%",
                 overflow:"hidden", zIndex:1,
-                background:"#111",
+                background:"var(--brand-slate)",
               }}>
                 {/* outgoing */}
                 {prevIndex !== null && (
@@ -259,7 +259,7 @@ export function InspiredSection() {
                   position:"absolute", bottom:"1rem", left:"1rem", zIndex:4,
                   display:"flex", flexDirection:"column", gap:"0.28rem", pointerEvents:"none",
                 }}>
-                  <span style={{ display:"block", width:"1.8rem", height:"1.5px", background:"#c89f2f", opacity:0.85 }} />
+                  <span style={{ display:"block", width:"1.8rem", height:"1.5px", background:"var(--brand-slate-medium)", opacity:0.85 }} />
                   <span style={{
                     fontFamily:"var(--font-roboto,sans-serif)", fontSize:"0.55rem",
                     letterSpacing:"0.18em", textTransform:"uppercase",
@@ -274,7 +274,7 @@ export function InspiredSection() {
                       display:"block",
                       width: i===currentIndex ? "1.5rem" : "0.32rem",
                       height:"0.32rem", borderRadius:"999px",
-                      background: i===currentIndex ? "#c89f2f" : "rgba(255,255,255,0.32)",
+                      background: i===currentIndex ? "var(--brand-slate-medium)" : "rgba(255,255,255,0.32)",
                       transition:"width 0.5s cubic-bezier(0.4,0,0.2,1),background 0.5s ease",
                     }} />
                   ))}

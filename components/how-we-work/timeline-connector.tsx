@@ -29,11 +29,11 @@ export function TimelineConnector({ fromStage, toStage }: TimelineConnectorProps
   }, [])
 
   return (
-    <div ref={connectorRef} className="flex items-center justify-center py-8" style={{ backgroundColor: "#f8f6f2" }}>
+    <div ref={connectorRef} className="flex items-center justify-center py-8" style={{ backgroundColor: "var(--brand-slate-light)" }}>
       <div className="flex items-center gap-4">
         <div
           className="w-12 h-12 rounded-full flex items-center justify-center text-white font-medium"
-          style={{ backgroundColor: "#0d3d3d" }}
+          style={{ backgroundColor: "var(--brand-slate)" }}
         >
           {fromStage}
         </div>
@@ -42,12 +42,12 @@ export function TimelineConnector({ fromStage, toStage }: TimelineConnectorProps
             className={`absolute inset-y-0 left-0 rounded-full transition-all duration-1000 ease-out ${
               isVisible ? "w-full" : "w-0"
             }`}
-            style={{ backgroundColor: "#a57c00" }}
+            style={{ backgroundColor: "var(--brand-slate-medium)" }}
           />
         </div>
         <div
           className="w-12 h-12 rounded-full flex items-center justify-center text-white font-medium"
-          style={{ backgroundColor: "#0d3d3d" }}
+          style={{ backgroundColor: "var(--brand-slate)" }}
         >
           {toStage}
         </div>

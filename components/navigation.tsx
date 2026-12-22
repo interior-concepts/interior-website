@@ -32,8 +32,8 @@ function NavLink({
       : "text-black hover:text-black/70"
     : `${
         isActive
-          ? "text-[#e6c660] font-medium"
-          : "text-white/90 hover:text-[#e6c660]"
+          ? "text-brand-slate-light font-medium"
+          : "text-white/90 hover:text-brand-slate-light"
       } drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]`
 
   return (
@@ -73,7 +73,7 @@ export function MobileNavigation({ onClose }: { onClose?: () => void }) {
               key={item.name}
               href={item.href}
               className={`text-sm transition-colors ${
-                isActive ? "text-[#e6c660] font-medium" : "text-white/90 hover:text-[#e6c660]"
+                isActive ? "text-brand-slate-light font-medium" : "text-white/90 hover:text-brand-slate-light"
               }`}
               onClick={() => onClose?.()}
             >
@@ -83,7 +83,7 @@ export function MobileNavigation({ onClose }: { onClose?: () => void }) {
         })}
 
         <Button
-          className="mt-2 w-full rounded-full bg-[#c89f2f] text-black font-semibold hover:bg-[#e6c660]"
+          className="mt-2 w-full rounded-full bg-brand-slate text-black font-semibold hover:bg-brand-slate-light"
           onClick={() => {
             router.push("/contact")
             onClose?.()

@@ -179,10 +179,10 @@ export function VideoGallerySection() {
 
 			<div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
 				<div className="text-center max-w-2xl mx-auto mb-4">
-					<span className="inline-block px-4 py-2 bg-[#a57c00]/10 text-[#a57c00] rounded-full text-sm uppercase tracking-widest font-semibold">
+					<span className="inline-block px-4 py-2 bg-brand-slate-medium/10 text-brand-slate rounded-full text-sm uppercase tracking-widest font-semibold">
 						Visual Stories
 					</span>
-					<h2 className="mt-6 font-serif text-4xl md:text-5xl lg:text-6xl text-[#0d3d3d] text-balance font-light">
+					<h2 className="mt-6 font-serif text-4xl md:text-5xl lg:text-6xl text-brand-slate text-balance font-light">
 						Watch our design stories
 					</h2>
 					<p className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
@@ -221,7 +221,7 @@ export function VideoGallerySection() {
 							}}
 						/>
 					</div>
-					<div className="absolute inset-0 bg-gradient-to-t from-[#0d3d3d]/35 via-transparent to-transparent pointer-events-none" />
+					<div className="absolute inset-0 bg-gradient-to-t from-brand-slate/35 via-transparent to-transparent pointer-events-none" />
 				</div>
 
 				{/* Other videos: small items with title & duration */}
@@ -262,23 +262,23 @@ export function VideoGallerySection() {
 
 							{/* Overlay */}
 							<div
-								className={`absolute inset-0 bg-gradient-to-t from-[#0d3d3d]/80 via-[#0d3d3d]/40 to-transparent flex flex-col items-center justify-center transition-all duration-300 ${
+								className={`absolute inset-0 bg-gradient-to-t from-brand-slate/80 via-brand-slate/40 to-transparent flex flex-col items-center justify-center transition-all duration-300 ${
 									hoveredVideo === video.id ? "opacity-100" : "opacity-0"
 								}`}
 							>
-								<div className="w-16 h-16 rounded-full bg-[#a57c00] flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 shadow-lg">
+								<div className="w-16 h-16 rounded-full bg-brand-slate flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 shadow-lg">
 									<Play className="h-7 w-7 text-white fill-white ml-1" />
 								</div>
 							</div>
 
 							{/* Duration Badge */}
-							<div className="absolute top-3 right-3 px-3 py-1 bg-[#0d3d3d]/95 backdrop-blur-sm rounded-full text-white text-xs font-semibold tracking-wide">
+							<div className="absolute top-3 right-3 px-3 py-1 bg-brand-slate/95 backdrop-blur-sm rounded-full text-white text-xs font-semibold tracking-wide">
 								{video.duration}
 							</div>
 
 							{/* Title */}
 							<div className="mt-4 px-1">
-								<h3 className="text-sm font-medium text-foreground line-clamp-2 group-hover:text-[#a57c00] transition-colors duration-300">
+								<h3 className="text-sm font-medium text-foreground line-clamp-2 group-hover:text-brand-slate transition-colors duration-300">
 									{titles[video.youtubeId] ?? video.title}
 								</h3>
 							</div>
@@ -290,7 +290,7 @@ export function VideoGallerySection() {
 				<div className="mt-16 text-center">
 					<Button
 						asChild
-						className="rounded-full px-8 py-3 text-sm font-semibold bg-[#0d3d3d] text-white hover:bg-[#1a5a5a] transition-all duration-300 group shadow-lg hover:shadow-xl"
+						className="rounded-full px-8 py-3 text-sm font-semibold bg-brand-slate text-white hover:bg-brand-slate transition-all duration-300 group shadow-lg hover:shadow-xl"
 					>
 						<a
 							href="https://www.youtube.com/@AestheticInteriorofficial"
@@ -311,7 +311,7 @@ export function VideoGallerySection() {
 					onClick={() => setPlayingVideo(null)}
 				>
 					<button
-						className="absolute top-4 right-4 text-white hover:text-[#a57c00] transition-colors"
+						className="absolute top-4 right-4 text-white hover:text-brand-slate transition-colors"
 						onClick={() => setPlayingVideo(null)}
 					>
 						<X className="h-8 w-8" />

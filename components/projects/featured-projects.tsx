@@ -89,11 +89,11 @@ export function FeaturedProjects() {
   }
 
   return (
-    <section className="py-16 md:py-24 bg-[#0d3d3d]">
+    <section className="py-16 md:py-24 bg-brand-slate">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <p className="text-[#a57c00] text-sm uppercase tracking-widest mb-3 font-medium">Highlights</p>
+          <p className="text-brand-slate text-sm uppercase tracking-widest mb-3 font-medium">Highlights</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-white text-balance">
             Featured Projects
           </h2>
@@ -139,7 +139,7 @@ export function FeaturedProjects() {
                   onClick={() => setCurrentImage(idx)}
                   className={cn(
                     "w-2 h-2 rounded-full transition-all",
-                    currentImage === idx ? "bg-[#a57c00] w-6" : "bg-white/50",
+                    currentImage === idx ? "bg-brand-slate w-6" : "bg-white/50",
                   )}
                 />
               ))}
@@ -148,7 +148,7 @@ export function FeaturedProjects() {
 
           {/* Project Details */}
           <div>
-            <span className="text-[#a57c00] text-xs uppercase tracking-widest font-medium">{project.type}</span>
+            <span className="text-brand-slate text-xs uppercase tracking-widest font-medium">{project.type}</span>
             <h3 className="text-2xl md:text-3xl font-serif font-light text-white mt-3">{project.title}</h3>
             <p className="text-white/60 text-sm mt-2">{project.location}</p>
             <p className="text-white/80 leading-relaxed mt-6">{project.description}</p>
@@ -165,8 +165,8 @@ export function FeaturedProjects() {
                   className={cn(
                     "px-4 py-2 text-sm rounded-full transition-all",
                     currentProject === idx
-                      ? "bg-[#a57c00] text-white"
-                      : "border border-white/30 text-white/70 hover:border-[#a57c00] hover:text-[#a57c00]",
+                      ? "bg-brand-slate text-white"
+                      : "border border-white/30 text-white/70 hover:border-brand-slate-medium hover:text-brand-slate",
                   )}
                 >
                   {proj.title}

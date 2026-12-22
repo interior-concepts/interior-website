@@ -1,84 +1,94 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* New warm, elegant interior design theme */
+/* Global Slate & Blue-Gray Theme */
 :root {
-  --background: oklch(0.97 0.005 80);
-  --foreground: oklch(0.2 0.02 60);
-  --card: oklch(0.99 0.003 80);
-  --card-foreground: oklch(0.2 0.02 60);
-  --popover: oklch(0.99 0.003 80);
-  --popover-foreground: oklch(0.2 0.02 60);
-  --primary: oklch(0.25 0.02 60);
-  --primary-foreground: oklch(0.97 0.005 80);
-  --secondary: oklch(0.94 0.01 80);
-  --secondary-foreground: oklch(0.25 0.02 60);
-  --muted: oklch(0.92 0.01 80);
-  --muted-foreground: oklch(0.45 0.02 60);
-  --accent: oklch(0.6 0.08 45);
-  --accent-foreground: oklch(0.99 0.003 80);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.88 0.01 80);
-  --input: oklch(0.92 0.01 80);
-  --ring: oklch(0.5 0.05 60);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --brand-slate: #4A515C;
+  --brand-slate-light: #D8DEE7;
+  --brand-slate-medium: #B6BEC9;
+  --brand-white: #FEFEFE;
+
+  --background: #FEFEFE;
+  --foreground: #4A515C;
+  --card: #FEFEFE;
+  --card-foreground: #4A515C;
+  --popover: #FEFEFE;
+  --popover-foreground: #4A515C;
+  --primary: #4A515C;
+  --primary-foreground: #FEFEFE;
+  --secondary: #D8DEE7;
+  --secondary-foreground: #4A515C;
+  --muted: #D8DEE7;
+  --muted-foreground: #4A515C;
+  --accent: #B6BEC9;
+  --accent-foreground: #4A515C;
+  --destructive: #4A515C;
+  --destructive-foreground: #FEFEFE;
+  --border: #D8DEE7;
+  --input: #D8DEE7;
+  --ring: #B6BEC9;
+  --chart-1: #4A515C;
+  --chart-2: #B6BEC9;
+  --chart-3: #D8DEE7;
+  --chart-4: #4A515C;
+  --chart-5: #B6BEC9;
   --radius: 0.5rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #FEFEFE;
+  --sidebar-foreground: #4A515C;
+  --sidebar-primary: #4A515C;
+  --sidebar-primary-foreground: #FEFEFE;
+  --sidebar-accent: #D8DEE7;
+  --sidebar-accent-foreground: #4A515C;
+  --sidebar-border: #D8DEE7;
+  --sidebar-ring: #B6BEC9;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --background: #4A515C;
+  --foreground: #FEFEFE;
+  --card: #4A515C;
+  --card-foreground: #FEFEFE;
+  --popover: #4A515C;
+  --popover-foreground: #FEFEFE;
+  --primary: #FEFEFE;
+  --primary-foreground: #4A515C;
+  --secondary: #B6BEC9;
+  --secondary-foreground: #4A515C;
+  --muted: #B6BEC9;
+  --muted-foreground: #D8DEE7;
+  --accent: #D8DEE7;
+  --accent-foreground: #4A515C;
+  --destructive: #4A515C;
+  --destructive-foreground: #FEFEFE;
+  --border: #B6BEC9;
+  --input: #B6BEC9;
+  --ring: #D8DEE7;
+  --chart-1: #FEFEFE;
+  --chart-2: #D8DEE7;
+  --chart-3: #B6BEC9;
+  --chart-4: #D8DEE7;
+  --chart-5: #B6BEC9;
+  --sidebar: #4A515C;
+  --sidebar-foreground: #FEFEFE;
+  --sidebar-primary: #D8DEE7;
+  --sidebar-primary-foreground: #4A515C;
+  --sidebar-accent: #B6BEC9;
+  --sidebar-accent-foreground: #4A515C;
+  --sidebar-border: #B6BEC9;
+  --sidebar-ring: #D8DEE7;
 }
 
 @theme inline {
-  --font-sans: var(--font-roboto), "Roboto", sans-serif;
-  --font-serif: var(--font-playfair), "Playfair", serif;
+  --color-brand-slate: var(--brand-slate);
+  --color-brand-slate-light: var(--brand-slate-light);
+  --color-brand-slate-medium: var(--brand-slate-medium);
+  --color-brand-white: var(--brand-white);
+  --font-sans: var(--font-lato), var(--font-noto-bengali), "Lato", "Noto Sans Bengali", sans-serif;
+  --font-serif: var(--font-montserrat), var(--font-noto-bengali), "Montserrat", "Noto Sans Bengali", sans-serif;
+  --font-heading: var(--font-montserrat), var(--font-noto-bengali), "Montserrat", "Noto Sans Bengali", sans-serif;
+  --font-italic: var(--font-cormorant), var(--font-noto-bengali), "Cormorant Garamond", "Noto Sans Bengali", serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -124,13 +134,17 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-family: var(--font-roboto), "Roboto", sans-serif;
+    font-family: var(--font-lato), var(--font-noto-bengali), "Lato", "Noto Sans Bengali", sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-playfair), "Playfair", serif;
+    font-family: var(--font-montserrat), var(--font-noto-bengali), "Montserrat", "Noto Sans Bengali", sans-serif;
   }
   p {
-    font-family: var(--font-roboto), "Roboto", sans-serif;
+    font-family: var(--font-lato), var(--font-noto-bengali), "Lato", "Noto Sans Bengali", sans-serif;
+  }
+  em, i, .italic {
+    font-family: var(--font-cormorant), var(--font-noto-bengali), "Cormorant Garamond", "Noto Sans Bengali", serif;
+    font-style: italic;
   }
 }
 

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function CommercialServicePage() {
   return (
-    <main className="bg-[#f9f7f4]">
+    <main className="bg-brand-white">
       <BreadcrumbJsonLd items={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: 'Commercial', path: '/services/commercial' }]} />
       
       {/* 1. Hero Section */}

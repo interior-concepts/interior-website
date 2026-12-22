@@ -141,10 +141,10 @@ export function TestimonialsSection() {
   return (
     <section className="py-20 lg:py-32 bg-card border-t border-border overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-8 mb-12 text-center">
-        <span className="text-sm uppercase tracking-widest text-[#a57c00]">
+        <span className="text-sm uppercase tracking-widest text-brand-slate">
           Testimonials
         </span>
-        <h2 className="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl text-[#0d3d3d]">
+        <h2 className="mt-4 font-serif text-3xl md:text-4xl lg:text-5xl text-brand-slate">
           What our clients say
         </h2>
       </div>
@@ -168,14 +168,14 @@ export function TestimonialsSection() {
               className="w-full h-48 object-cover object-top rounded-lg mb-4"
             />
 
-            <Quote className="h-6 w-6 text-[#a57c00]/40 mx-auto mb-4" />
+            <Quote className="h-6 w-6 text-brand-slate/40 mx-auto mb-4" />
 
             <p className="italic text-gray-700 text-base leading-relaxed break-words">
               “{t.quote}”
             </p>
 
             <div className="mt-4 pt-4 border-t border-border">
-              <span className="font-medium text-[#0d3d3d]">{t.author}</span>
+              <span className="font-medium text-brand-slate">{t.author}</span>
               <span className="block text-sm text-gray-500 mt-1">
                 {t.project}
               </span>

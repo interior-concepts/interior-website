@@ -27,7 +27,7 @@ const floatingBrands = [
     rotateClass: "-rotate-6",
     delay: 0.05,
     badge: "Hardware",
-    badgeColor: "bg-[#c89f2f] text-black",
+    badgeColor: "bg-brand-slate text-black",
   },
   {
     name: "Hafele",
@@ -59,7 +59,7 @@ const floatingBrands = [
     rotateClass: "-rotate-6",
     delay: 0.3,
     badge: "Precision",
-    badgeColor: "bg-[#c89f2f] text-black",
+    badgeColor: "bg-brand-slate text-black",
   },
   {
     name: "Siemens",
@@ -89,7 +89,7 @@ export function OurPhilosophy() {
       className="relative overflow-hidden bg-white py-24 lg:py-36"
     >
       {/* Subtle top divider */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#c89f2f]/30 to-transparent" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-brand-slate-medium/30 to-transparent" />
 
       <div className="relative mx-auto max-w-6xl px-6 lg:min-h-[620px] lg:px-10 flex flex-col justify-center">
         {/* Curved SVG connector arcs (desktop) */}
@@ -102,24 +102,24 @@ export function OurPhilosophy() {
         >
           <defs>
             <linearGradient id="phil-arc-1" x1="160" y1="250" x2="295" y2="130" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#171717" stopOpacity="0.5" />
-              <stop offset="65%" stopColor="#171717" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#171717" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--brand-slate)" stopOpacity="0.5" />
+              <stop offset="65%" stopColor="var(--brand-slate)" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="var(--brand-slate)" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="phil-arc-2" x1="1030" y1="190" x2="1085" y2="285" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#171717" stopOpacity="0.5" />
-              <stop offset="65%" stopColor="#171717" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#171717" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--brand-slate)" stopOpacity="0.5" />
+              <stop offset="65%" stopColor="var(--brand-slate)" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="var(--brand-slate)" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="phil-arc-3" x1="660" y1="535" x2="845" y2="545" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#171717" stopOpacity="0.5" />
-              <stop offset="65%" stopColor="#171717" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#171717" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--brand-slate)" stopOpacity="0.5" />
+              <stop offset="65%" stopColor="var(--brand-slate)" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="var(--brand-slate)" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="phil-arc-4" x1="595" y1="555" x2="595" y2="615" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#171717" stopOpacity="0.45" />
-              <stop offset="70%" stopColor="#171717" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="#171717" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--brand-slate)" stopOpacity="0.45" />
+              <stop offset="70%" stopColor="var(--brand-slate)" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="var(--brand-slate)" stopOpacity="0" />
             </linearGradient>
           </defs>
           <motion.path
@@ -197,7 +197,7 @@ export function OurPhilosophy() {
             initial={{ opacity: 0, y: 10 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.45 }}
-            className="mb-2 block text-xs font-semibold uppercase tracking-[0.3em] text-[#c89f2f] sm:text-sm"
+            className="mb-2 block text-xs font-semibold uppercase tracking-[0.3em] text-brand-slate sm:text-sm"
           >
             Our Philosophy
           </motion.span>
@@ -209,7 +209,7 @@ export function OurPhilosophy() {
             className="font-serif text-3xl font-light leading-tight text-neutral-900 sm:text-4xl lg:text-5xl"
           >
             Principles That Shape{" "}
-            <span className="italic text-[#c89f2f]">Every Space</span>
+            <span className="italic text-brand-slate">Every Space</span>
           </motion.h2>
 
           {/* 3-Column Statements */}

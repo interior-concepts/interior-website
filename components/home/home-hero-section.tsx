@@ -99,7 +99,7 @@ export function HomeHeroSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="select-none flex flex-col items-center"
         >
-          <span className="mb-4 text-[10px] font-medium uppercase tracking-[0.55em] text-[#d4af37] sm:text-xs">
+          <span className="mb-4 text-[10px] font-medium uppercase tracking-[0.55em] text-brand-slate-light sm:text-xs">
             Architecture · Interior Design
           </span>
 
@@ -113,11 +113,11 @@ export function HomeHeroSection() {
           </h1>
 
           <div className="mt-6 flex items-center gap-4">
-            <span className="h-px w-8 bg-[#d4af37]/70 sm:w-14" />
+            <span className="h-px w-8 bg-brand-slate-medium/70 sm:w-14" />
             <p className="text-[10px] font-light uppercase tracking-[0.45em] text-white/80 sm:text-xs">
               Studio · Art Meets Design
             </p>
-            <span className="h-px w-8 bg-[#d4af37]/70 sm:w-14" />
+            <span className="h-px w-8 bg-brand-slate-medium/70 sm:w-14" />
           </div>
         </motion.div>
 

@@ -69,7 +69,7 @@ export function TeamSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-24 md:py-32 bg-[#faf9f6]">
+    <section ref={sectionRef} className="py-24 md:py-32 bg-brand-white">
       <div className="container mx-auto px-6">
         {/* Header */}
         <div
@@ -77,18 +77,18 @@ export function TeamSection() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <span className="inline-block text-xs font-sans tracking-[0.35em] uppercase font-semibold text-[#a57c00] mb-5">
+          <span className="inline-block text-xs font-sans tracking-[0.35em] uppercase font-semibold text-brand-slate mb-5">
             Your Dedicated Team
           </span>
           <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-12 bg-[#a57c00]/40" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#a57c00]" />
-            <div className="h-px w-12 bg-[#a57c00]/40" />
+            <div className="h-px w-12 bg-brand-slate-medium/40" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-slate" />
+            <div className="h-px w-12 bg-brand-slate-medium/40" />
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-[#0d3d3d] mb-4 text-balance">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-brand-slate mb-4 text-balance">
             The People Behind Your Space
           </h2>
-          <p className="text-[#4a4a4a] font-sans text-base max-w-xl mx-auto leading-relaxed">
+          <p className="text-brand-slate font-sans text-base max-w-xl mx-auto leading-relaxed">
             A hand-picked team of professionals — each an expert in their discipline — working together to deliver
             an interior that exceeds expectations.
           </p>
@@ -109,14 +109,14 @@ export function TeamSection() {
               <div
                 className={`relative rounded-2xl p-7 border-2 cursor-pointer h-full transition-all duration-400 overflow-hidden ${
                   hoveredIndex === index
-                    ? "border-[#0d3d3d] bg-[#0d3d3d] shadow-2xl shadow-[#0d3d3d]/15 -translate-y-2"
-                    : "border-gray-100 bg-white hover:border-[#0d3d3d]/20"
+                    ? "border-brand-slate bg-brand-slate shadow-2xl shadow-brand-slate/15 -translate-y-2"
+                    : "border-gray-100 bg-white hover:border-brand-slate/20"
                 }`}
               >
                 {/* Watermark number */}
                 <span
                   className={`absolute -top-4 -right-2 text-8xl font-serif font-bold select-none pointer-events-none transition-all duration-400 ${
-                    hoveredIndex === index ? "text-white/[0.06]" : "text-[#0d3d3d]/[0.04]"
+                    hoveredIndex === index ? "text-white/[0.06]" : "text-brand-slate/[0.04]"
                   }`}
                 >
                   {String(index + 1).padStart(2, "0")}
@@ -125,12 +125,12 @@ export function TeamSection() {
                 {/* Icon */}
                 <div
                   className={`w-14 h-14 rounded-xl flex items-center justify-center mb-5 transition-all duration-400 ${
-                    hoveredIndex === index ? "bg-[#a57c00] scale-110 rotate-3" : "bg-[#f5f2ee]"
+                    hoveredIndex === index ? "bg-brand-slate scale-110 rotate-3" : "bg-brand-slate-light"
                   }`}
                 >
                   <member.icon
                     className={`w-7 h-7 transition-colors duration-300 ${
-                      hoveredIndex === index ? "text-white" : "text-[#0d3d3d]"
+                      hoveredIndex === index ? "text-white" : "text-brand-slate"
                     }`}
                   />
                 </div>
@@ -138,7 +138,7 @@ export function TeamSection() {
                 {/* Role badge */}
                 <p
                   className={`text-xs font-sans tracking-widest uppercase font-semibold mb-1.5 transition-colors duration-300 ${
-                    hoveredIndex === index ? "text-[#a57c00]" : "text-[#a57c00]/70"
+                    hoveredIndex === index ? "text-brand-slate" : "text-brand-slate/70"
                   }`}
                 >
                   {member.role}
@@ -147,7 +147,7 @@ export function TeamSection() {
                 {/* Title */}
                 <h3
                   className={`text-lg font-serif font-light mb-3 transition-colors duration-300 ${
-                    hoveredIndex === index ? "text-white" : "text-[#0d3d3d]"
+                    hoveredIndex === index ? "text-white" : "text-brand-slate"
                   }`}
                 >
                   {member.title}
@@ -156,7 +156,7 @@ export function TeamSection() {
                 {/* Divider */}
                 <div
                   className={`w-8 h-0.5 mb-4 transition-all duration-400 ${
-                    hoveredIndex === index ? "bg-[#a57c00] w-12" : "bg-gray-200"
+                    hoveredIndex === index ? "bg-brand-slate w-12" : "bg-gray-200"
                   }`}
                 />
 
@@ -173,8 +173,8 @@ export function TeamSection() {
                 <div
                   className={`mt-5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-sans font-medium transition-all duration-400 ${
                     hoveredIndex === index
-                      ? "bg-[#a57c00]/20 text-[#a57c00]"
-                      : "bg-[#0d3d3d]/5 text-[#0d3d3d]/60"
+                      ? "bg-brand-slate-medium/20 text-brand-slate"
+                      : "bg-brand-slate/5 text-brand-slate/60"
                   }`}
                 >
                   <div className="w-1 h-1 rounded-full bg-current" />

@@ -88,7 +88,7 @@ export function InteractiveAppointmentDesk() {
         
         {/* Section Header */}
         <div className="mb-12">
-          <h2 className="font-serif text-3xl md:text-5xl font-light text-[#0d3d3d] leading-tight text-balance">
+          <h2 className="font-serif text-3xl md:text-5xl font-light text-brand-slate leading-tight text-balance">
             Book a Design Consultation
           </h2>
           <p className="mt-4 text-base md:text-lg text-black/70 max-w-3xl leading-relaxed">
@@ -105,8 +105,8 @@ export function InteractiveAppointmentDesk() {
             {/* Step 1: Project Scope */}
             <div className="space-y-5">
               <div className="flex items-center justify-between pb-2 border-b border-black/10">
-                <h3 className="font-serif text-2xl md:text-3xl font-light text-[#0d3d3d] flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-[#a57c00]/15 text-[#a57c00] font-bold text-sm flex items-center justify-center">1</span>
+                <h3 className="font-serif text-2xl md:text-3xl font-light text-brand-slate flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-brand-slate-medium/15 text-brand-slate font-bold text-sm flex items-center justify-center">1</span>
                   Select Project Scope
                 </h3>
                 <span className="text-sm text-black/50 font-medium">Step 1 of 3</span>
@@ -123,24 +123,24 @@ export function InteractiveAppointmentDesk() {
                       onClick={() => setSelectedProjectType(type.id)}
                       className={`relative flex flex-col justify-between p-5 rounded-2xl text-left transition-all border ${
                         isSelected
-                          ? "bg-[#a57c00]/5 border-[#a57c00] text-[#0d3d3d] shadow-sm ring-1 ring-[#a57c00]"
+                          ? "bg-brand-slate-medium/5 border-brand-slate-medium text-brand-slate shadow-sm ring-1 ring-brand-slate-medium"
                           : "bg-white border-black/10 text-black/70 hover:border-black/30"
                       }`}
                     >
                       {isSelected && (
-                        <span className="absolute top-4 right-4 text-[#a57c00]">
-                          <CheckCircle2 className="w-5 h-5 fill-[#a57c00] text-white" />
+                        <span className="absolute top-4 right-4 text-brand-slate">
+                          <CheckCircle2 className="w-5 h-5 fill-brand-slate-medium text-white" />
                         </span>
                       )}
                       <div>
                         <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 ${
-                          isSelected ? "bg-[#0d3d3d] text-white" : "bg-[#a57c00]/10 text-[#a57c00]"
+                          isSelected ? "bg-brand-slate text-white" : "bg-brand-slate-medium/10 text-brand-slate"
                         }`}>
                           <Icon className="w-5.5 h-5.5" />
                         </div>
-                        <h4 className="font-semibold text-[#0d3d3d] text-base md:text-lg">{type.title}</h4>
+                        <h4 className="font-semibold text-brand-slate text-base md:text-lg">{type.title}</h4>
                       </div>
-                      <span className="mt-4 text-xs font-semibold text-[#a57c00] uppercase tracking-wider">
+                      <span className="mt-4 text-xs font-semibold text-brand-slate uppercase tracking-wider">
                         {type.badge}
                       </span>
                     </button>
@@ -152,8 +152,8 @@ export function InteractiveAppointmentDesk() {
             {/* Step 2: Consultation Format */}
             <div className="space-y-5">
               <div className="flex items-center justify-between pb-2 border-b border-black/10">
-                <h3 className="font-serif text-2xl md:text-3xl font-light text-[#0d3d3d] flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-[#a57c00]/15 text-[#a57c00] font-bold text-sm flex items-center justify-center">2</span>
+                <h3 className="font-serif text-2xl md:text-3xl font-light text-brand-slate flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-brand-slate-medium/15 text-brand-slate font-bold text-sm flex items-center justify-center">2</span>
                   Choose Consultation Format
                 </h3>
                 <span className="text-sm text-black/50 font-medium">Step 2 of 3</span>
@@ -170,17 +170,17 @@ export function InteractiveAppointmentDesk() {
                       onClick={() => setSelectedMode(mode.id)}
                       className={`w-full flex items-center gap-4 p-5 rounded-2xl text-left transition-all border ${
                         isSelected
-                          ? "bg-[#a57c00]/5 border-[#a57c00] text-[#0d3d3d] ring-1 ring-[#a57c00]"
+                          ? "bg-brand-slate-medium/5 border-brand-slate-medium text-brand-slate ring-1 ring-brand-slate-medium"
                           : "bg-white border-black/10 text-black/70 hover:border-black/30"
                       }`}
                     >
-                      <div className={`p-3 rounded-xl ${isSelected ? "bg-[#0d3d3d] text-white" : "bg-[#a57c00]/10 text-[#a57c00]"}`}>
+                      <div className={`p-3 rounded-xl ${isSelected ? "bg-brand-slate text-white" : "bg-brand-slate-medium/10 text-brand-slate"}`}>
                         <ModeIcon className="w-5 h-5" />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center justify-between">
-                          <h4 className="font-semibold text-[#0d3d3d] text-base md:text-lg">{mode.title}</h4>
-                          {isSelected && <span className="text-xs md:text-sm text-[#a57c00] font-bold">Selected</span>}
+                          <h4 className="font-semibold text-brand-slate text-base md:text-lg">{mode.title}</h4>
+                          {isSelected && <span className="text-xs md:text-sm text-brand-slate font-bold">Selected</span>}
                         </div>
                         <p className="text-sm text-black/70 mt-1">{mode.detail}</p>
                       </div>
@@ -193,8 +193,8 @@ export function InteractiveAppointmentDesk() {
             {/* Step 3: Time Slot */}
             <div className="space-y-5">
               <div className="flex items-center justify-between pb-2 border-b border-black/10">
-                <h3 className="font-serif text-2xl md:text-3xl font-light text-[#0d3d3d] flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-[#a57c00]/15 text-[#a57c00] font-bold text-sm flex items-center justify-center">3</span>
+                <h3 className="font-serif text-2xl md:text-3xl font-light text-brand-slate flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-brand-slate-medium/15 text-brand-slate font-bold text-sm flex items-center justify-center">3</span>
                   Select Preferred Time Slot
                 </h3>
                 <span className="text-sm text-black/50 font-medium">Step 3 of 3</span>
@@ -210,7 +210,7 @@ export function InteractiveAppointmentDesk() {
                       onClick={() => setSelectedTimeSlot(slot)}
                       className={`py-4 px-4 rounded-xl text-sm md:text-base font-semibold border text-center transition-all ${
                         isSelected
-                          ? "bg-[#0d3d3d] border-[#0d3d3d] text-white shadow-sm"
+                          ? "bg-brand-slate border-brand-slate text-white shadow-sm"
                           : "bg-white border-black/10 text-black/80 hover:border-black/30"
                       }`}
                     >
@@ -226,15 +226,15 @@ export function InteractiveAppointmentDesk() {
 
           {/* Right Column: Dynamic Consultation Overview Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-32">
-            <div className="bg-[#0d3d3d] text-white rounded-3xl p-6 md:p-8 space-y-7 shadow-xl border border-black/10">
+            <div className="bg-brand-slate text-white rounded-3xl p-6 md:p-8 space-y-7 shadow-xl border border-black/10">
               
               <div className="flex items-center justify-between pb-5 border-b border-white/15">
                 <div>
-                  <span className="text-xs md:text-sm uppercase tracking-widest text-[#a57c00] font-bold">Session Overview</span>
+                  <span className="text-xs md:text-sm uppercase tracking-widest text-brand-slate font-bold">Session Overview</span>
                   <h3 className="font-serif text-2xl md:text-3xl font-light text-white mt-1">Consultation Summary</h3>
                 </div>
                 <div className="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold">
-                  <Star className="w-4 h-4 fill-[#a57c00] text-[#a57c00]" />
+                  <Star className="w-4 h-4 fill-brand-slate-medium text-brand-slate" />
                   <span>4.9 / 5.0</span>
                 </div>
               </div>
@@ -255,7 +255,7 @@ export function InteractiveAppointmentDesk() {
                     </div>
                     <div className="flex justify-between items-center text-sm md:text-base">
                       <span className="text-white/70">Meeting Format:</span>
-                      <span className="text-[#a57c00] font-bold">
+                      <span className="text-brand-slate font-bold">
                         {CONSULTATION_MODES.find((m) => m.id === selectedMode)?.title}
                       </span>
                     </div>
@@ -270,7 +270,7 @@ export function InteractiveAppointmentDesk() {
                     <ul className="space-y-2.5">
                       {currentProject.deliverables.map((item, idx) => (
                         <li key={idx} className="flex items-center gap-3 text-sm md:text-base text-white/90">
-                          <CheckCircle2 className="w-4 h-4 text-[#a57c00] shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-brand-slate shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -279,18 +279,18 @@ export function InteractiveAppointmentDesk() {
 
                   <div className="grid grid-cols-2 gap-3 pt-1">
                     <div className="flex items-center gap-2 p-3 rounded-xl bg-white/10 border border-white/10 text-xs md:text-sm text-white/90 font-medium">
-                      <ShieldCheck className="w-4 h-4 text-[#a57c00] shrink-0" />
+                      <ShieldCheck className="w-4 h-4 text-brand-slate shrink-0" />
                       <span>100% Free Consultation</span>
                     </div>
                     <div className="flex items-center gap-2 p-3 rounded-xl bg-white/10 border border-white/10 text-xs md:text-sm text-white/90 font-medium">
-                      <Calendar className="w-4 h-4 text-[#a57c00] shrink-0" />
+                      <Calendar className="w-4 h-4 text-brand-slate shrink-0" />
                       <span>Zero Obligation</span>
                     </div>
                   </div>
 
                   <Button
                     onClick={handleConfirm}
-                    className="w-full bg-[#a57c00] hover:bg-[#c99a00] text-white font-semibold rounded-xl py-6 text-base md:text-lg transition-all shadow-md"
+                    className="w-full bg-brand-slate hover:bg-brand-slate text-white font-semibold rounded-xl py-6 text-base md:text-lg transition-all shadow-md"
                   >
                     <span>Proceed to Fill Details</span>
                     <ArrowRight className="w-5 h-5 ml-2" />

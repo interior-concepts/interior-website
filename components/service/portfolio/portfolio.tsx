@@ -74,11 +74,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </motion.div>
 
         {/* Overlay on hover */}
-        <div className="absolute inset-0 bg-[#0d3d3d]/0 group-hover:bg-[#0d3d3d]/40 transition-all duration-500" />
+        <div className="absolute inset-0 bg-brand-slate/0 group-hover:bg-brand-slate/40 transition-all duration-500" />
 
         {/* Corner Accents */}
-        <div className="absolute top-0 left-0 w-16 h-16 border-l-2 border-t-2 border-[#a57c00] opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-2 -translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0" />
-        <div className="absolute bottom-0 right-0 w-16 h-16 border-r-2 border-b-2 border-[#a57c00] opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-2 translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0" />
+        <div className="absolute top-0 left-0 w-16 h-16 border-l-2 border-t-2 border-brand-slate-medium opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-2 -translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0" />
+        <div className="absolute bottom-0 right-0 w-16 h-16 border-r-2 border-b-2 border-brand-slate-medium opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-2 translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0" />
 
         {/* Index Number */}
         <motion.div
@@ -88,7 +88,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           className={`absolute ${isEven ? "-right-4 lg:-right-12" : "-left-4 lg:-left-12"
             } top-1/2 -translate-y-1/2`}
         >
-          <span className="font-serif text-[120px] lg:text-[200px] text-[#a57c00]/10 leading-none select-none">
+          <span className="font-serif text-[120px] lg:text-[200px] text-brand-slate/10 leading-none select-none">
             {String(index + 1).padStart(2, "0")}
           </span>
         </motion.div>
@@ -106,24 +106,24 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           initial={{ width: 0 }}
           animate={isInView ? { width: 60 } : {}}
           transition={{ duration: 0.6 }}
-          className={`h-[2px] bg-[#a57c00] mb-4 ${!isEven && "lg:ml-auto"
+          className={`h-[2px] bg-brand-slate mb-4 ${!isEven && "lg:ml-auto"
             }`}
         />
 
-        <span className="text-[#a57c00] text-xs tracking-[0.3em] uppercase font-sans">
+        <span className="text-brand-slate text-xs tracking-[0.3em] uppercase font-sans">
           {project.category}
         </span>
 
-        <h3 className="font-serif text-3xl lg:text-4xl xl:text-5xl text-[#0d3d3d] mt-3 mb-4 leading-tight">
+        <h3 className="font-serif text-3xl lg:text-4xl xl:text-5xl text-brand-slate mt-3 mb-4 leading-tight">
           {project.title}
         </h3>
 
-        <p className="text-[#0d3d3d]/60 font-sans text-base lg:text-lg mb-6 leading-relaxed">
+        <p className="text-brand-slate/60 font-sans text-base lg:text-lg mb-6 leading-relaxed">
           {project.description}
         </p>
 
         <div
-          className={`flex items-center gap-6 text-sm text-[#0d3d3d]/50 font-sans mb-8 ${!isEven && "lg:justify-end"
+          className={`flex items-center gap-6 text-sm text-brand-slate/50 font-sans mb-8 ${!isEven && "lg:justify-end"
             }`}
         >
           <div className="flex items-center gap-2">
@@ -139,7 +139,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className={`group inline-flex items-center gap-3 px-6 py-3 bg-transparent border-2 border-[#0d3d3d] text-[#0d3d3d] hover:bg-[#0d3d3d] hover:text-white transition-all duration-300 font-sans text-sm tracking-wider uppercase rounded-full ${!isEven && "lg:ml-auto"
+          className={`group inline-flex items-center gap-3 px-6 py-3 bg-transparent border-2 border-brand-slate text-brand-slate hover:bg-brand-slate hover:text-white transition-all duration-300 font-sans text-sm tracking-wider uppercase rounded-full ${!isEven && "lg:ml-auto"
             }`}
         >
           View Project
@@ -193,7 +193,7 @@ function HorizontalScrollSection({ projects }: { projects: Project[] }) {
                     sizes="(max-width: 640px) 85vw, (max-width: 768px) 75vw, (max-width: 1024px) 60vw, 40vw"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d3d3d]/90 via-[#0d3d3d]/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-slate/90 via-brand-slate/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-500" />
 
                   <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8">
                     <motion.div
@@ -201,7 +201,7 @@ function HorizontalScrollSection({ projects }: { projects: Project[] }) {
                       whileInView={{ y: 0, opacity: 1 }}
                       transition={{ delay: 0.2 }}
                     >
-                      <span className="inline-block px-3 py-1 bg-[#a57c00] text-white text-xs tracking-widest uppercase font-sans mb-3 md:mb-4 rounded-full">
+                      <span className="inline-block px-3 py-1 bg-brand-slate text-white text-xs tracking-widest uppercase font-sans mb-3 md:mb-4 rounded-full">
                         {project.category}
                       </span>
                       <h3 className="font-serif text-xl md:text-2xl lg:text-3xl text-white mb-2 leading-tight">
@@ -214,7 +214,7 @@ function HorizontalScrollSection({ projects }: { projects: Project[] }) {
                         <span className="text-white/50 font-sans text-xs md:text-sm">
                           {project.location}
                         </span>
-                        <div className="w-8 md:w-10 h-8 md:h-10 border border-white/30 flex items-center justify-center group-hover:bg-[#a57c00] group-hover:border-[#a57c00] transition-all duration-300 rounded-full">
+                        <div className="w-8 md:w-10 h-8 md:h-10 border border-white/30 flex items-center justify-center group-hover:bg-brand-slate group-hover:border-brand-slate-medium transition-all duration-300 rounded-full">
                           <ArrowUpRight className="w-3 md:w-4 h-3 md:h-4 text-white" />
                         </div>
                       </div>
@@ -240,7 +240,7 @@ function HorizontalScrollSection({ projects }: { projects: Project[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#0d3d3d]/95 flex items-center justify-center"
+            className="fixed inset-0 z-50 bg-brand-slate/95 flex items-center justify-center"
             onClick={() => setLightboxOpen(false)}
           >
             <button
@@ -314,11 +314,11 @@ export function Portfolio({ projects, portfolioTitle, portfolioSubtitle, portfol
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"])
 
   return (
-    <section ref={containerRef} className="relative bg-[#faf9f7]">
+    <section ref={containerRef} className="relative bg-brand-white">
       {/* Progress Bar */}
       <motion.div
         style={{ width: progressWidth }}
-        className="fixed top-0 left-0 h-1 bg-[#a57c00] z-50"
+        className="fixed top-0 left-0 h-1 bg-brand-slate z-50"
       />
 
       {/* Header */}
@@ -331,7 +331,7 @@ export function Portfolio({ projects, portfolioTitle, portfolioSubtitle, portfol
             className="absolute inset-0"
             style={{
               backgroundImage:
-                "radial-gradient(circle at 1px 1px, #0d3d3d 1px, transparent 0)",
+                "radial-gradient(circle at 1px 1px, var(--brand-slate) 1px, transparent 0)",
               backgroundSize: "40px 40px",
             }}
           />
@@ -347,9 +347,9 @@ export function Portfolio({ projects, portfolioTitle, portfolioSubtitle, portfol
               initial={{ scaleX: 0 }}
               animate={isHeaderInView ? { scaleX: 1 } : {}}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="w-24 h-[2px] bg-[#a57c00] mx-auto mb-8"
+              className="w-24 h-[2px] bg-brand-slate mx-auto mb-8"
             />
-            <span className="text-[#a57c00] text-sm tracking-[0.4em] uppercase font-sans">
+            <span className="text-brand-slate text-sm tracking-[0.4em] uppercase font-sans">
               Portfolio
             </span>
           </motion.div>
@@ -358,11 +358,11 @@ export function Portfolio({ projects, portfolioTitle, portfolioSubtitle, portfol
             initial={{ opacity: 0, y: 50 }}
             animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="font-serif text-5xl md:text-7xl lg:text-8xl text-[#0d3d3d] mt-6 leading-[0.9]"
+            className="font-serif text-5xl md:text-7xl lg:text-8xl text-brand-slate mt-6 leading-[0.9]"
           >
             {portfolioTitle}
             <br />
-            <span className="italic font-light text-[#a57c00]">
+            <span className="italic font-light text-brand-slate">
               {portfolioSubtitle}
             </span>
           </motion.h1>
@@ -371,7 +371,7 @@ export function Portfolio({ projects, portfolioTitle, portfolioSubtitle, portfol
             initial={{ opacity: 0, y: 30 }}
             animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="font-sans text-[#0d3d3d]/60 text-lg md:text-xl max-w-xl mx-auto mt-8 leading-relaxed"
+            className="font-sans text-brand-slate/60 text-lg md:text-xl max-w-xl mx-auto mt-8 leading-relaxed"
           >
             {portfolioDescription}
           </motion.p>
@@ -388,10 +388,10 @@ export function Portfolio({ projects, portfolioTitle, portfolioSubtitle, portfol
               { value: "97%", label: "Satisfaction" },
             ].map((stat, idx) => (
               <div key={idx} className="text-center">
-                <span className="font-serif text-4xl md:text-5xl text-[#0d3d3d]">
+                <span className="font-serif text-4xl md:text-5xl text-brand-slate">
                   {stat.value}
                 </span>
-                <p className="text-sm text-[#0d3d3d]/50 font-sans mt-2 tracking-wider uppercase">
+                <p className="text-sm text-brand-slate/50 font-sans mt-2 tracking-wider uppercase">
                   {stat.label}
                 </p>
               </div>
@@ -407,9 +407,9 @@ export function Portfolio({ projects, portfolioTitle, portfolioSubtitle, portfol
             <motion.div
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-6 h-10 border-2 border-[#0d3d3d]/30 rounded-full flex justify-center pt-2"
+              className="w-6 h-10 border-2 border-brand-slate/30 rounded-full flex justify-center pt-2"
             >
-              <motion.div className="w-1.5 h-1.5 bg-[#a57c00] rounded-full" />
+              <motion.div className="w-1.5 h-1.5 bg-brand-slate rounded-full" />
             </motion.div>
           </motion.div>
         </div>
@@ -417,9 +417,9 @@ export function Portfolio({ projects, portfolioTitle, portfolioSubtitle, portfol
 
       {/* Horizontal Scroll Gallery */}
       <div className="relative">
-        <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-[#faf9f7] to-transparent z-10" />
+        <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-brand-white to-transparent z-10" />
         <HorizontalScrollSection projects={projects} />
-        <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-[#faf9f7] to-transparent z-10" />
+        <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-brand-white to-transparent z-10" />
       </div>
 
       {/* Alternating Project Cards */}
@@ -431,13 +431,13 @@ export function Portfolio({ projects, portfolioTitle, portfolioSubtitle, portfol
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <span className="text-[#a57c00] text-sm tracking-[0.3em] uppercase font-sans">
+            <span className="text-brand-slate text-sm tracking-[0.3em] uppercase font-sans">
               Detailed View
             </span>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#0d3d3d] mt-4">
+            <h2 className="font-serif text-4xl md:text-5xl text-brand-slate mt-4">
               Project Showcase
             </h2>
-            <div className="w-20 h-[2px] bg-[#a57c00] mx-auto mt-6" />
+            <div className="w-20 h-[2px] bg-brand-slate mx-auto mt-6" />
           </motion.div>
 
           {projects.slice(0, 5).map((project, index) => (

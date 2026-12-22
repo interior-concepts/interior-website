@@ -60,11 +60,7 @@ export function Header() {
 				<div className="flex h-20 items-center justify-between">
 					<Link href="/" className="flex items-center">
 						<Image
-							src={
-								isAboutPage
-									? "/Logo/interior-concept-logobg-removed.png"
-									: "/Logo/interior-concept-logo-dark-removebg-preview.png"
-							}
+							src="/LogoAndIcon/Interior Concepts Studio Logo.png"
 							alt="Interior Concepts Studio"
 							width={220}
 							height={72}
@@ -83,8 +79,8 @@ export function Header() {
 							<Button
 								className={
 									isAboutPage
-										? "rounded-full border border-black/25 bg-black/5 px-6 text-black backdrop-blur-md transition-all hover:border-[#e6c660] hover:bg-[#e6c660] hover:text-black"
-										: "rounded-full border border-white/25 bg-black/35 px-6 text-white backdrop-blur-md transition-all hover:border-[#e6c660] hover:bg-[#e6c660] hover:text-black"
+										? "rounded-full border border-black/25 bg-black/5 px-6 text-black backdrop-blur-md transition-all hover:border-brand-slate-medium hover:bg-brand-slate-light hover:text-black"
+										: "rounded-full border border-white/25 bg-black/35 px-6 text-white backdrop-blur-md transition-all hover:border-brand-slate-medium hover:bg-brand-slate-light hover:text-black"
 								}
 							>
 								Contact Us

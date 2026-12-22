@@ -170,8 +170,8 @@ function PizzaSlice({
           {/* Pizza slice wedge */}
           <path
             d={createSlicePath(startAngle, endAngle, INNER_R, OUTER_R)}
-            fill={isHovered || isActive ? "#ffffff" : "#fbfaf7"}
-            stroke={isHovered || isActive ? "#a57c00" : "#e5e0d5"}
+            fill={isHovered || isActive ? "var(--brand-white)" : "var(--brand-white)"}
+            stroke={isHovered || isActive ? "var(--brand-slate-medium)" : "var(--brand-slate-light)"}
             strokeWidth={isHovered ? 3 : isActive ? 2.5 : 1.5}
             strokeLinejoin="round"
             filter={isHovered ? "url(#sliceHoverShadow)" : "url(#sliceShadow)"}
@@ -181,7 +181,7 @@ function PizzaSlice({
           {/* Inner ring accent arc */}
           <path
             d={createSlicePath(startAngle + 1, endAngle - 1, INNER_R - 10, INNER_R + 15)}
-            fill={isGold ? "#a57c00" : "#0d3d3d"}
+            fill={isGold ? "var(--brand-slate-medium)" : "var(--brand-slate)"}
           />
 
           {/* Upright content inside slice with self-animating icon */}
@@ -207,16 +207,16 @@ function PizzaSlice({
                 }}
                 className={`mb-2 flex h-10 w-10 items-center justify-center rounded-xl shadow-sm ${
                   isGold
-                    ? "bg-[#a57c00]/15 text-[#a57c00]"
-                    : "bg-[#0d3d3d]/10 text-[#0d3d3d]"
+                    ? "bg-brand-slate-medium/15 text-brand-slate"
+                    : "bg-brand-slate/10 text-brand-slate"
                 }`}
               >
                 <IconComp className="h-5 w-5" />
               </motion.div>
-              <p className="text-sm font-serif font-medium leading-snug text-[#0d3d3d]">
+              <p className="text-sm font-serif font-medium leading-snug text-brand-slate">
                 {stage.subtitle}
               </p>
-              <p className="mt-0.5 text-[11px] font-sans leading-snug text-[#4a4a4a] line-clamp-2">
+              <p className="mt-0.5 text-[11px] font-sans leading-snug text-brand-slate line-clamp-2">
                 {stage.title}
               </p>
             </div>
@@ -224,19 +224,19 @@ function PizzaSlice({
 
           {/* Outer numbered badge */}
           <g filter="url(#badgeShadow)">
-            <circle cx={badgePos.x} cy={badgePos.y} r={25} fill="#ffffff" />
+            <circle cx={badgePos.x} cy={badgePos.y} r={25} fill="var(--brand-white)" />
             <circle
               cx={badgePos.x}
               cy={badgePos.y}
               r={21}
-              fill={isGold ? "#a57c00" : "#0d3d3d"}
+              fill={isGold ? "var(--brand-slate-medium)" : "var(--brand-slate)"}
             />
             <text
               x={badgePos.x}
               y={badgePos.y + 1}
               textAnchor="middle"
               dominantBaseline="central"
-              fill="#ffffff"
+              fill="var(--brand-white)"
               className="text-xs font-sans font-bold tracking-wider"
             >
               {stage.stageNumber}
@@ -249,7 +249,7 @@ function PizzaSlice({
       <motion.path
         d={createArcPath(arrowStart, arrowEnd, ARROW_R)}
         fill="none"
-        stroke="#0d3d3d"
+        stroke="var(--brand-slate)"
         strokeOpacity="0.38"
         strokeWidth="1.6"
         strokeLinecap="round"
@@ -322,10 +322,10 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
     .sort((a, b) => (a === hoveredIndex ? 1 : b === hoveredIndex ? -1 : a - b))
 
   return (
-    <section className="relative bg-[#faf9f6] text-[#0d3d3d]">
+    <section className="relative bg-brand-white text-brand-slate">
       {/* Subtle Background Glows */}
-      <div className="pointer-events-none absolute top-20 right-1/4 h-96 w-96 rounded-full bg-[#a57c00]/5 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-20 left-1/4 h-96 w-96 rounded-full bg-[#0d3d3d]/5 blur-3xl" />
+      <div className="pointer-events-none absolute top-20 right-1/4 h-96 w-96 rounded-full bg-brand-slate-medium/5 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-20 left-1/4 h-96 w-96 rounded-full bg-brand-slate/5 blur-3xl" />
 
       {/* Desktop: Full-Width Centered Scroll-Driven Pizza-Slice Diagram */}
       <div ref={containerRef} className="hidden lg:block relative h-[320vh]">
@@ -358,7 +358,7 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className={`absolute ${posClass} text-[#0d3d3d]/[0.06]`}
+                    className={`absolute ${posClass} text-brand-slate/[0.06]`}
                   >
                     <BgIcon className="h-20 w-20 xl:h-24 xl:w-24" />
                   </motion.div>
@@ -371,30 +371,30 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
             {/* Section Header (exact existing font & sizes) */}
             <div className="mb-4 flex items-end justify-between">
               <div>
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#a57c00]/20 bg-[#a57c00]/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-[#a57c00]">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-slate-medium/20 bg-brand-slate-medium/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-slate">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Step-by-Step Execution</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-[#0d3d3d] leading-tight">
-                  Our Design & Build <span className="italic text-[#a57c00]">Workflow</span>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-brand-slate leading-tight">
+                  Our Design & Build <span className="italic text-brand-slate">Workflow</span>
                 </h2>
               </div>
 
               <div className="text-right">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#0d3d3d]/60">
+                <span className="text-xs font-semibold uppercase tracking-widest text-brand-slate/60">
                   {isComplete ? (
-                    <strong className="text-[#a57c00]">All 5 Stages Connected</strong>
+                    <strong className="text-brand-slate">All 5 Stages Connected</strong>
                   ) : (
                     <>
                       Stage{" "}
-                      <strong className="text-[#a57c00]">
+                      <strong className="text-brand-slate">
                         {String(activeStage + 1).padStart(2, "0")}
                       </strong>{" "}
                       / {String(stages.length).padStart(2, "0")}
                     </>
                   )}
                 </span>
-                <p className="mt-1 text-xs text-[#4a4a4a]">Scroll to connect each stage</p>
+                <p className="mt-1 text-xs text-brand-slate">Scroll to connect each stage</p>
               </div>
             </div>
 
@@ -408,13 +408,13 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                 >
                   <defs>
                     <filter id="sliceShadow" x="-20%" y="-20%" width="140%" height="140%">
-                      <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0d3d3d" floodOpacity="0.08" />
+                      <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="var(--brand-slate)" floodOpacity="0.08" />
                     </filter>
                     <filter id="sliceHoverShadow" x="-30%" y="-30%" width="160%" height="160%">
-                      <feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#0d3d3d" floodOpacity="0.2" />
+                      <feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="var(--brand-slate)" floodOpacity="0.2" />
                     </filter>
                     <filter id="badgeShadow" x="-30%" y="-30%" width="160%" height="160%">
-                      <feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="#000000" floodOpacity="0.16" />
+                      <feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="var(--brand-slate)" floodOpacity="0.16" />
                     </filter>
                     <marker
                       id="arrowHead"
@@ -424,7 +424,7 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                       refY="4"
                       orient="auto"
                     >
-                      <path d="M 0 1 L 7 4 L 0 7 z" fill="#0d3d3d" fillOpacity="0.45" />
+                      <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--brand-slate)" fillOpacity="0.45" />
                     </marker>
                   </defs>
 
@@ -458,7 +458,7 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                       cy={CY}
                       r={INNER_R - 4}
                       fill="none"
-                      stroke="#a57c00"
+                      stroke="var(--brand-slate-medium)"
                       strokeWidth="6.5"
                       strokeDasharray="52 24"
                       strokeLinecap="round"
@@ -468,7 +468,7 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                       cy={CY}
                       r={INNER_R - 15}
                       fill="none"
-                      stroke="#0d3d3d"
+                      stroke="var(--brand-slate)"
                       strokeWidth="3"
                       strokeDasharray="30 34"
                       strokeLinecap="round"
@@ -487,8 +487,8 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                       cx={CX}
                       cy={CY}
                       r={INNER_R - 19}
-                      fill={isComplete ? "#0d3d3d" : "#ffffff"}
-                      stroke={isComplete ? "#a57c00" : "#e5e0d5"}
+                      fill={isComplete ? "var(--brand-slate)" : "var(--brand-white)"}
+                      stroke={isComplete ? "var(--brand-slate-medium)" : "var(--brand-slate-light)"}
                       strokeWidth={isComplete ? 4 : 2}
                       filter="url(#sliceShadow)"
                       className="transition-colors duration-500"
@@ -500,7 +500,7 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                         x={CX}
                         y={CY - 8}
                         textAnchor="middle"
-                        fill="#0d3d3d"
+                        fill="var(--brand-slate)"
                         className="text-xl font-serif font-medium"
                       >
                         Design & Build
@@ -509,7 +509,7 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                         x={CX}
                         y={CY + 18}
                         textAnchor="middle"
-                        fill="#a57c00"
+                        fill="var(--brand-slate-medium)"
                         className="text-sm font-sans font-semibold uppercase tracking-widest"
                       >
                         Process
@@ -518,11 +518,11 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
 
                     {/* Completed center text */}
                     <motion.g style={{ opacity: completeLabelOpacity }}>
-                      <circle cx={CX} cy={CY - 34} r={15} fill="#a57c00" />
+                      <circle cx={CX} cy={CY - 34} r={15} fill="var(--brand-slate-medium)" />
                       <path
                         d={`M ${CX - 6} ${CY - 34} l 4 4 l 8 -8`}
                         fill="none"
-                        stroke="#ffffff"
+                        stroke="var(--brand-white)"
                         strokeWidth="2.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -531,7 +531,7 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                         x={CX}
                         y={CY + 2}
                         textAnchor="middle"
-                        fill="#ffffff"
+                        fill="var(--brand-white)"
                         className="text-xl font-serif font-medium"
                       >
                         Project
@@ -540,7 +540,7 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                         x={CX}
                         y={CY + 26}
                         textAnchor="middle"
-                        fill="#e6c660"
+                        fill="var(--brand-slate-light)"
                         className="text-lg font-serif italic"
                       >
                         Complete
@@ -558,12 +558,12 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
       <div className="lg:hidden py-20 px-4 sm:px-6">
         <div className="container mx-auto">
           <div className="mb-10">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#a57c00]/20 bg-[#a57c00]/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-[#a57c00]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-slate-medium/20 bg-brand-slate-medium/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-slate">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Step-by-Step Execution</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-serif font-light text-[#0d3d3d] leading-tight">
-              Our Design & Build <span className="italic text-[#a57c00]">Workflow</span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-light text-brand-slate leading-tight">
+              Our Design & Build <span className="italic text-brand-slate">Workflow</span>
             </h2>
           </div>
 
@@ -578,12 +578,12 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.45, delay: idx * 0.05 }}
-                  className="rounded-3xl border border-[#0d3d3d]/10 bg-white p-6 shadow-sm"
+                  className="rounded-3xl border border-brand-slate/10 bg-white p-6 shadow-sm"
                 >
                   <div className="mb-3 flex items-center justify-between">
                     <span
                       className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-white ${
-                        isGold ? "bg-[#a57c00]" : "bg-[#0d3d3d]"
+                        isGold ? "bg-brand-slate" : "bg-brand-slate"
                       }`}
                     >
                       {stage.stageNumber}
@@ -591,16 +591,16 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
                     <motion.div
                       animate={{ y: [-2, 2, -2] }}
                       transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: idx * 0.3 }}
-                      className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#a57c00]"
+                      className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-slate"
                     >
                       <IconComp className="h-4 w-4" />
                       <span>{stage.subtitle}</span>
                     </motion.div>
                   </div>
-                  <h3 className="text-xl font-serif font-medium text-[#0d3d3d] mb-2">
+                  <h3 className="text-xl font-serif font-medium text-brand-slate mb-2">
                     {stage.title}
                   </h3>
-                  <p className="text-sm text-[#4a4a4a] leading-relaxed">
+                  <p className="text-sm text-brand-slate leading-relaxed">
                     {stage.description}
                   </p>
                 </motion.div>
@@ -613,13 +613,13 @@ export function InteractiveProcess({ stages }: InteractiveProcessProps) {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="flex flex-col items-center justify-center rounded-3xl bg-[#0d3d3d] p-8 text-center text-white shadow-lg"
+              className="flex flex-col items-center justify-center rounded-3xl bg-brand-slate p-8 text-center text-white shadow-lg"
             >
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#a57c00] text-white">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-slate text-white">
                 <Check className="h-6 w-6" />
               </div>
               <p className="text-2xl font-serif font-medium">
-                Project <span className="italic text-[#e6c660]">Complete</span>
+                Project <span className="italic text-brand-slate-light">Complete</span>
               </p>
             </motion.div>
           </div>

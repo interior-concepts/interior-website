@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function ServicePage() {
   return (
-    <main className="bg-[#f9f7f4]">
+    <main className="bg-brand-white">
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]} />
     
       <ServiceHero/>

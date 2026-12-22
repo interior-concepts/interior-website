@@ -59,14 +59,14 @@ export function ProcessStage({
             style={{ animationDelay: "0.2s" }}
           >
             <div className="mb-8">
-              <span className="text-6xl md:text-8xl font-light opacity-20" style={{ color: "#0d3d3d" }}>
+              <span className="text-6xl md:text-8xl font-light opacity-20" style={{ color: "var(--brand-slate)" }}>
                 {stageNumber}
               </span>
               <div className="-mt-8 md:-mt-12">
-                <p className="text-sm tracking-[0.2em] uppercase mb-2 font-medium" style={{ color: "#a57c00" }}>
+                <p className="text-sm tracking-[0.2em] uppercase mb-2 font-medium" style={{ color: "var(--brand-slate-medium)" }}>
                   {subtitle}
                 </p>
-                <h3 className="text-3xl md:text-4xl font-light" style={{ color: "#0d3d3d" }}>
+                <h3 className="text-3xl md:text-4xl font-light" style={{ color: "var(--brand-slate)" }}>
                   {title}
                 </h3>
               </div>
@@ -79,12 +79,12 @@ export function ProcessStage({
                 <div
                   key={index}
                   className="group p-5 rounded-xl transition-all duration-300 hover:shadow-lg cursor-pointer border border-transparent hover:border-gray-100"
-                  style={{ backgroundColor: "#f8f6f2" }}
+                  style={{ backgroundColor: "var(--brand-slate-light)" }}
                 >
                   <div className="flex items-start gap-4">
                     <div
                       className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110"
-                      style={{ backgroundColor: "#0d3d3d" }}
+                      style={{ backgroundColor: "var(--brand-slate)" }}
                     >
                       {step.icon ? (
                         <step.icon className="w-5 h-5 text-white" />
@@ -95,7 +95,7 @@ export function ProcessStage({
                     <div>
                       <h4
                         className="font-medium mb-1 group-hover:translate-x-1 transition-transform"
-                        style={{ color: "#0d3d3d" }}
+                        style={{ color: "var(--brand-slate)" }}
                       >
                         {step.title}
                       </h4>
@@ -117,7 +117,7 @@ export function ProcessStage({
             <div className="relative group">
               <div
                 className="absolute -inset-4 rounded-2xl opacity-50 blur-xl transition-opacity duration-300 group-hover:opacity-70"
-                style={{ backgroundColor: "#0d3d3d" }}
+                style={{ backgroundColor: "var(--brand-slate)" }}
               />
               <div className="relative overflow-hidden rounded-2xl">
                 <Image
@@ -128,13 +128,13 @@ export function ProcessStage({
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="w-full h-[400px] md:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 opacity-20" style={{ backgroundColor: "#0d3d3d" }} />
+                <div className="absolute inset-0 opacity-20" style={{ backgroundColor: "var(--brand-slate)" }} />
                 <div className="absolute bottom-6 left-6 right-6">
                   <div
                     className="backdrop-blur-md rounded-xl p-4 border border-white/20"
                     style={{ backgroundColor: "rgba(255,255,255,0.9)" }}
                   >
-                    <p className="text-sm font-medium" style={{ color: "#0d3d3d" }}>
+                    <p className="text-sm font-medium" style={{ color: "var(--brand-slate)" }}>
                       Stage {stageNumber}
                     </p>
                     <p className="text-gray-600 text-xs">{subtitle}</p>
