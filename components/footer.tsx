@@ -97,10 +97,10 @@ export function Footer() {
                 <Image
                   src="/LogoAndIcon/Interior_Concepts_Logo_vertical_transparent.png"
                   alt="Interior Concepts Studio"
-                  width={160}
-                  height={70}
+                  width={256}
+                  height={165}
                   loading="lazy"
-                  className="h-auto w-40 group-hover:opacity-80 transition-opacity"
+                  className="h-auto w-56 sm:w-64 group-hover:opacity-80 transition-opacity"
                 />
               </motion.div>
             </Link>

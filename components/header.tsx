@@ -11,6 +11,8 @@ import { DesktopNavigation, MobileNavigation } from "@/components/navigation"
 export function Header() {
 	const pathname = usePathname() || "/"
 	const isAboutPage = pathname === "/about" || pathname.startsWith("/about/")
+	const useLightHeaderLogo =
+		isAboutPage || pathname === "/how-we-work" || pathname.startsWith("/how-we-work/")
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 	const [isVisible, setIsVisible] = useState(true)
 	const [isScrolled, setIsScrolled] = useState(false)
@@ -60,12 +62,16 @@ export function Header() {
 				<div className="flex h-20 items-center justify-between">
 					<Link href="/" className="flex items-center">
 						<Image
-							src="/LogoAndIcon/Interior_Concepts_Logo_horizontal_transparent.png"
+							src={
+								useLightHeaderLogo
+									? "/LogoAndIcon/Interior_Concepts_Logo_horizontal_light_transparent.png"
+									: "/LogoAndIcon/Interior_Concepts_Logo_horizontal_transparent.png"
+							}
 							alt="Interior Concepts Studio"
-							width={220}
-							height={72}
+							width={260}
+							height={70}
 							priority
-							className={`h-12 w-auto ${
+							className={`w-[200px] sm:w-[250px] h-auto ${
 								isAboutPage ? "" : "drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
 							}`}
 						/>
