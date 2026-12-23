@@ -46,7 +46,7 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "group relative overflow-hidden rounded-2xl cursor-pointer bg-[#181B20] border border-black/[0.08] shadow-[0_12px_32px_-12px_rgba(15,20,28,0.22)] hover:shadow-[0_22px_44px_-12px_rgba(15,20,28,0.34)] transition-shadow duration-500 h-[300px] md:h-full w-full",
+        "group relative overflow-hidden rounded-2xl cursor-pointer bg-brand-slate border border-brand-slate-light/40 shadow-md hover:shadow-2xl transition-shadow duration-500 h-[300px] md:h-full w-full",
         spanClass
       )}
     >
@@ -71,15 +71,15 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
       />
 
       {/* Subtle Bottom Vignette */}
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent pointer-events-none z-10" />
 
       {/* Top-Left Card Text (Title + Scope/Location) */}
       <div className="absolute top-0 inset-x-0 p-5 md:p-6 z-20 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="font-serif text-lg md:text-xl font-medium text-white tracking-tight leading-snug line-clamp-2 drop-shadow-sm">
+          <h3 className="font-serif text-xl md:text-2xl font-light text-white tracking-tight leading-snug line-clamp-2 drop-shadow-sm">
             {project.title}
           </h3>
-          <p className="text-xs text-white/75 mt-1 font-normal tracking-wide capitalize truncate">
+          <p className="font-sans text-xs text-brand-slate-light/90 mt-1 font-normal tracking-wide capitalize truncate">
             {scopeSubtitle}
           </p>
         </div>
@@ -87,7 +87,7 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
         {/* Minimal Hover Action Indicator */}
         <span
           className={cn(
-            "shrink-0 w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-white transition-all duration-300",
+            "shrink-0 w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white transition-all duration-300",
             isHovered ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1"
           )}
         >
@@ -103,13 +103,13 @@ export function ProjectCard({ project, index, spanClass = "", onClick }: Project
         )}
       >
         {project.description ? (
-          <p className="text-xs text-white/85 line-clamp-1 font-light">
+          <p className="font-sans text-xs text-white/85 line-clamp-1 font-light">
             {project.description}
           </p>
         ) : (
           <span />
         )}
-        <span className="shrink-0 text-[11px] font-semibold uppercase tracking-widest text-[#E8B86D]">
+        <span className="shrink-0 font-sans text-[11px] font-semibold uppercase tracking-widest text-brand-slate-light">
           View Case
         </span>
       </div>

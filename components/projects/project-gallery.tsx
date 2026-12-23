@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { ProjectFilter } from "./project-filter"
 import { ProjectCard } from "./project-card"
 import { Button } from "@/components/ui/button"
-import { ChevronDown, ChevronUp, Search, FolderOpen } from "lucide-react"
+import { ChevronDown, ChevronUp, Search, FolderOpen, Sparkles } from "lucide-react"
 import { Project, fetchProjectsFromDatabase, getStoredProjects } from "@/lib/projects-data"
 
 const INITIAL_DISPLAY_COUNT = 14
@@ -99,16 +99,16 @@ export function ProjectGallery() {
   return (
     <section
       id="project-gallery"
-      className="relative overflow-hidden py-20 md:py-28 bg-[#FAF9F7] text-[#1E232B] border-t border-black/10"
+      className="relative overflow-hidden py-20 md:py-28 bg-brand-white text-brand-slate border-t border-brand-slate-light"
     >
-      {/* Architectural Topographic Contour Background Pattern */}
+      {/* Subtle Architectural Topographic Contour Background Pattern */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-[#C88D32]/[0.04] blur-3xl" />
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-brand-slate-light/30 blur-3xl" />
         <svg
-          className="absolute inset-0 w-full h-full opacity-[0.45] text-[#D8D3CA]"
+          className="absolute inset-0 w-full h-full opacity-55 text-brand-slate-light"
           viewBox="0 0 1440 900"
           fill="none"
           preserveAspectRatio="xMidYMid slice"
@@ -162,26 +162,27 @@ export function ProjectGallery() {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         {/* Editorial Section Header + Search */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#C88D32] mb-2">
-              Portfolio
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-slate-medium/15 text-brand-slate text-xs font-semibold uppercase tracking-widest mb-4">
+              <Sparkles className="w-3.5 h-3.5" />
+              Our Portfolio
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-[#1E232B]">
-              Explore our <span className="text-[#C88D32]">projects</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-brand-slate text-balance">
+              Explore Our <span className="font-normal italic text-brand-slate/80">Projects</span>
             </h2>
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-black/40" />
+            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-brand-slate/45" />
             <input
               type="text"
-              placeholder="Search space or city..."
+              placeholder="Search by space title or city..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/90 backdrop-blur-sm border border-black/10 rounded-full pl-10 pr-4 py-2.5 text-sm text-[#1E232B] placeholder:text-black/40 focus:outline-none focus:border-[#C88D32] shadow-xs transition-colors"
+              className="w-full bg-brand-white/90 backdrop-blur-sm border border-brand-slate-light rounded-full pl-11 pr-4 py-2.5 text-sm font-sans text-brand-slate placeholder:text-brand-slate/45 focus:outline-none focus:border-brand-slate shadow-xs transition-colors"
             />
           </div>
         </div>
@@ -220,10 +221,10 @@ export function ProjectGallery() {
 
         {/* Empty State */}
         {filteredProjects.length === 0 && (
-          <div className="text-center py-20 bg-white/80 backdrop-blur-sm rounded-3xl border border-black/10 max-w-xl mx-auto shadow-sm mt-6">
-            <FolderOpen className="w-10 h-10 text-[#C88D32] mx-auto mb-3 opacity-75" />
-            <h3 className="font-serif text-2xl text-[#1E232B]">No Projects Found</h3>
-            <p className="text-black/60 text-sm mt-1">
+          <div className="text-center py-20 bg-brand-white/85 backdrop-blur-sm rounded-3xl border border-brand-slate-light max-w-xl mx-auto shadow-sm mt-6">
+            <FolderOpen className="w-10 h-10 text-brand-slate mx-auto mb-3 opacity-60" />
+            <h3 className="font-serif text-2xl font-light text-brand-slate">No Projects Found</h3>
+            <p className="font-sans text-brand-slate/65 text-sm mt-1">
               Try searching for a different keyword or selecting another category.
             </p>
           </div>
@@ -236,7 +237,7 @@ export function ProjectGallery() {
               variant="outline"
               size="lg"
               onClick={() => setShowAll(!showAll)}
-              className="bg-[#1E232B] text-white hover:bg-[#C88D32] hover:text-white border-none font-semibold text-sm rounded-full px-10 py-6 shadow-lg transition-all duration-300 cursor-pointer"
+              className="bg-brand-slate text-white hover:bg-brand-slate/90 border-none font-semibold text-sm rounded-full px-10 py-6 shadow-lg transition-all duration-300 cursor-pointer"
             >
               {showAll ? (
                 <>
@@ -254,7 +255,7 @@ export function ProjectGallery() {
 
         {/* Project Counter */}
         <div className="text-center mt-6">
-          <p className="text-black/45 text-xs">
+          <p className="font-sans text-brand-slate/55 text-xs">
             Showing {displayedProjects.length} of {filteredProjects.length} projects
           </p>
         </div>
