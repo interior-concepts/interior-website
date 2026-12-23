@@ -5,23 +5,26 @@ import { motion, AnimatePresence } from "framer-motion"
 import { ProjectFilter } from "./project-filter"
 import { ProjectCard } from "./project-card"
 import { Button } from "@/components/ui/button"
-import { ChevronDown, ChevronUp, Search, FolderOpen, Sparkles } from "lucide-react"
+import { ChevronDown, ChevronUp, Search, FolderOpen } from "lucide-react"
 import { Project, fetchProjectsFromDatabase, getStoredProjects } from "@/lib/projects-data"
 
-const INITIAL_DISPLAY_COUNT = 10
+const INITIAL_DISPLAY_COUNT = 14
 
-// Asymmetrical row span pattern: mix of 2-image rows, 1-image full-width rows, and wide/narrow pairs
-const ROW_SPAN_PATTERNS = [
-  "col-span-12 md:col-span-7", // Row 1: Image 1 (Wide - 2 per row)
-  "col-span-12 md:col-span-5", // Row 1: Image 2 (Narrow)
-  "col-span-12 md:col-span-6", // Row 2: Image 3 (Equal - 2 per row)
-  "col-span-12 md:col-span-6", // Row 2: Image 4 (Equal)
-  "col-span-12",              // Row 3: Image 5 (1 Full-Width Image!)
-  "col-span-12 md:col-span-5", // Row 4: Image 6 (Narrow - 2 per row)
-  "col-span-12 md:col-span-7", // Row 4: Image 7 (Wide)
-  "col-span-12 md:col-span-6", // Row 5: Image 8 (Equal - 2 per row)
-  "col-span-12 md:col-span-6", // Row 5: Image 9 (Equal)
-  "col-span-12",              // Row 6: Image 10 (1 Full-Width Image!)
+/**
+ * 7-card repeating Bento Grid pattern on desktop (3 columns, 120px base rows, grid-flow-dense).
+ * Each 7-card cycle packs flush into 7 rows across 3 columns:
+ *  Col 1: Card 0 (3 rows) + Card 4 (4 rows) = 7 rows
+ *  Col 2: Card 1 (2 rows) + Card 3 (3 rows) + Card 5 (2 rows) = 7 rows
+ *  Col 3: Card 2 (5 rows tall hero) + Card 6 (2 rows) = 7 rows
+ */
+const BENTO_SPAN_PATTERNS = [
+  "md:col-span-1 md:row-span-3 lg:row-span-3",
+  "md:col-span-1 md:row-span-2 lg:row-span-2",
+  "md:col-span-1 md:row-span-3 lg:row-span-5",
+  "md:col-span-1 md:row-span-2 lg:row-span-3",
+  "md:col-span-1 md:row-span-3 lg:row-span-4",
+  "md:col-span-1 md:row-span-2 lg:row-span-2",
+  "md:col-span-2 md:row-span-2 lg:col-span-1 lg:row-span-2",
 ]
 
 export function ProjectGallery() {
@@ -31,11 +34,9 @@ export function ProjectGallery() {
   const [showAll, setShowAll] = useState(false)
 
   const loadProjects = async () => {
-    // 1. Initial cached display for instant rendering
     const cached = getStoredProjects()
     if (cached.length > 0) setProjectsList(cached)
 
-    // 2. Fetch live single source of truth from Neon PostgreSQL
     try {
       const live = await fetchProjectsFromDatabase()
       if (Array.isArray(live)) {
@@ -59,7 +60,6 @@ export function ProjectGallery() {
     }
   }, [])
 
-  // Dynamic category counts
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {
       all: projectsList.length,
@@ -77,7 +77,6 @@ export function ProjectGallery() {
     return counts
   }, [projectsList])
 
-  // Filtered projects
   const filteredProjects = useMemo(() => {
     return projectsList.filter((project) => {
       const matchesCategory =
@@ -92,33 +91,103 @@ export function ProjectGallery() {
     })
   }, [projectsList, activeFilter, searchQuery])
 
-  // Display initial 10 projects or show all if expanded
   const displayedProjects = showAll
     ? filteredProjects
     : filteredProjects.slice(0, INITIAL_DISPLAY_COUNT)
   const hasMoreProjects = filteredProjects.length > INITIAL_DISPLAY_COUNT
 
   return (
-    <section id="project-gallery" className="py-20 md:py-32 bg-brand-white text-brand-slate border-t border-black/10">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-slate-medium/10 text-brand-slate text-xs font-semibold uppercase tracking-widest mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            Our Portfolio
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-brand-slate text-balance">
-            Explore Our Architectural & Interior Projects
-          </h2>
-          <p className="text-black/70 mt-4 text-base md:text-lg leading-relaxed text-balance">
-            Discover our showcase of {projectsList.length}+ completed spaces. Hover over any image to reveal project scope, or click to open full details.
-          </p>
+    <section
+      id="project-gallery"
+      className="relative overflow-hidden py-20 md:py-28 bg-[#FAF9F7] text-[#1E232B] border-t border-black/10"
+    >
+      {/* Architectural Topographic Contour Background Pattern */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-[#C88D32]/[0.04] blur-3xl" />
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[0.45] text-[#D8D3CA]"
+          viewBox="0 0 1440 900"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M-120 180C180 90 420 290 740 210C1060 130 1240 20 1560 120"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <path
+            d="M-120 240C200 140 440 350 760 260C1080 170 1260 70 1560 170"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <path
+            d="M-120 300C220 190 460 410 780 310C1100 210 1280 120 1560 220"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <path
+            d="M-120 360C240 240 480 470 800 360C1120 250 1300 170 1560 270"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <path
+            d="M-120 460C260 360 520 580 840 470C1160 360 1340 280 1560 380"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <path
+            d="M-120 530C280 430 540 650 860 540C1180 430 1360 350 1560 450"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <path
+            d="M-120 600C300 500 560 720 880 610C1200 500 1380 420 1560 520"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <path
+            d="M-120 670C320 570 580 790 900 680C1220 570 1400 490 1560 590"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <path
+            d="M-120 750C340 650 600 870 920 760C1240 650 1420 570 1560 670"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        </svg>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-8">
+        {/* Editorial Section Header + Search */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#C88D32] mb-2">
+              Portfolio
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-[#1E232B]">
+              Explore our <span className="text-[#C88D32]">projects</span>
+            </h2>
+          </div>
+
+          <div className="relative w-full md:w-72">
+            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-black/40" />
+            <input
+              type="text"
+              placeholder="Search space or city..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-white/90 backdrop-blur-sm border border-black/10 rounded-full pl-10 pr-4 py-2.5 text-sm text-[#1E232B] placeholder:text-black/40 focus:outline-none focus:border-[#C88D32] shadow-xs transition-colors"
+            />
+          </div>
         </div>
 
-        {/* Filter & Search Bar */}
-        <div className="space-y-6 mb-14">
-          {/* Light Theme Category Pills */}
+        {/* Iconic Tabbed Filter Bar */}
+        <div className="mb-10">
           <ProjectFilter
             activeFilter={activeFilter}
             onFilterChange={(filter) => {
@@ -127,25 +196,16 @@ export function ProjectGallery() {
             }}
             counts={categoryCounts}
           />
-
-          {/* Search Input */}
-          <div className="relative max-w-md mx-auto">
-            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-black/40" />
-            <input
-              type="text"
-              placeholder="Search by space title or city..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-black/15 rounded-full pl-11 pr-4 py-2.5 text-sm text-brand-slate focus:outline-none focus:border-brand-slate shadow-sm"
-            />
-          </div>
         </div>
 
-        {/* Asymmetrical 12-Column Image Grid (Alternating 2 images per row & 1 image full-width) */}
-        <motion.div layout className="grid grid-cols-12 gap-6 md:gap-8 items-start">
+        {/* 3-Column Asymmetric Bento Grid */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:auto-rows-[120px] grid-flow-dense gap-5 md:gap-6"
+        >
           <AnimatePresence>
             {displayedProjects.map((project, index) => {
-              const spanClass = ROW_SPAN_PATTERNS[index % ROW_SPAN_PATTERNS.length]
+              const spanClass = BENTO_SPAN_PATTERNS[index % BENTO_SPAN_PATTERNS.length]
               return (
                 <ProjectCard
                   key={project.id}
@@ -160,21 +220,23 @@ export function ProjectGallery() {
 
         {/* Empty State */}
         {filteredProjects.length === 0 && (
-          <div className="text-center py-20 bg-white rounded-3xl border border-black/10 max-w-xl mx-auto shadow-sm">
-            <FolderOpen className="w-10 h-10 text-brand-slate mx-auto mb-3 opacity-60" />
-            <h3 className="font-serif text-2xl text-brand-slate">No Projects Found</h3>
-            <p className="text-black/60 text-sm mt-1">Try searching for a different keyword or selecting another category.</p>
+          <div className="text-center py-20 bg-white/80 backdrop-blur-sm rounded-3xl border border-black/10 max-w-xl mx-auto shadow-sm mt-6">
+            <FolderOpen className="w-10 h-10 text-[#C88D32] mx-auto mb-3 opacity-75" />
+            <h3 className="font-serif text-2xl text-[#1E232B]">No Projects Found</h3>
+            <p className="text-black/60 text-sm mt-1">
+              Try searching for a different keyword or selecting another category.
+            </p>
           </div>
         )}
 
-        {/* Show More Button (Appears after 10 projects if more exist) */}
+        {/* Show More Button */}
         {hasMoreProjects && (
-          <div className="flex justify-center mt-16">
+          <div className="flex justify-center mt-14">
             <Button
               variant="outline"
               size="lg"
               onClick={() => setShowAll(!showAll)}
-              className="bg-brand-slate text-white hover:bg-brand-slate border-none font-semibold text-sm rounded-full px-10 py-6 shadow-lg transition-all duration-300"
+              className="bg-[#1E232B] text-white hover:bg-[#C88D32] hover:text-white border-none font-semibold text-sm rounded-full px-10 py-6 shadow-lg transition-all duration-300 cursor-pointer"
             >
               {showAll ? (
                 <>
@@ -192,11 +254,10 @@ export function ProjectGallery() {
 
         {/* Project Counter */}
         <div className="text-center mt-6">
-          <p className="text-black/50 text-xs">
+          <p className="text-black/45 text-xs">
             Showing {displayedProjects.length} of {filteredProjects.length} projects
           </p>
         </div>
-
       </div>
     </section>
   )

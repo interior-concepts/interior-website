@@ -1,8 +1,13 @@
 "use client"
 
+import { motion } from "framer-motion"
+import { LayoutGrid, Home, Building2, Hammer, Armchair } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
+
 interface CategoryOption {
   id: string
   label: string
+  icon: LucideIcon
 }
 
 interface ProjectFilterProps {
@@ -11,45 +16,63 @@ interface ProjectFilterProps {
   counts?: Record<string, number>
 }
 
+const CATEGORIES: CategoryOption[] = [
+  { id: "all", label: "All Projects", icon: LayoutGrid },
+  { id: "residential", label: "Residential", icon: Home },
+  { id: "commercial", label: "Commercial", icon: Building2 },
+  { id: "renovation", label: "Renovation", icon: Hammer },
+  { id: "furniture", label: "Furniture", icon: Armchair },
+]
+
 export function ProjectFilter({ activeFilter, onFilterChange, counts }: ProjectFilterProps) {
-  const categories: CategoryOption[] = [
-    { id: "all", label: "All Projects" },
-    { id: "residential", label: "Residential" },
-    { id: "commercial", label: "Commercial" },
-    { id: "renovation", label: "Renovation" },
-    { id: "furniture", label: "Furniture" },
-  ]
-
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-2 rounded-full bg-brand-white border border-black/10 shadow-sm max-w-3xl mx-auto">
-      {categories.map((category) => {
-        const isSelected = activeFilter.toLowerCase() === category.id.toLowerCase()
-        const count = counts ? counts[category.id] : null
+    <div className="w-full border-b border-black/10">
+      <div className="flex items-center justify-start md:justify-center gap-2 sm:gap-6 md:gap-10 overflow-x-auto no-scrollbar">
+        {CATEGORIES.map((category) => {
+          const isSelected = activeFilter.toLowerCase() === category.id.toLowerCase()
+          const count = counts ? counts[category.id] : null
+          const Icon = category.icon
 
-        return (
-          <button
-            key={category.id}
-            type="button"
-            onClick={() => onFilterChange(category.id)}
-            className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
-              isSelected
-                ? "bg-brand-slate text-white shadow-md font-semibold"
-                : "bg-white text-black/70 border border-black/10 hover:border-brand-slate hover:text-brand-slate"
-            }`}
-          >
-            <span>{category.label}</span>
-            {count !== null && count !== undefined && (
-              <span
-                className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-                  isSelected ? "bg-brand-slate text-white" : "bg-black/10 text-black/60"
+          return (
+            <button
+              key={category.id}
+              type="button"
+              onClick={() => onFilterChange(category.id)}
+              className={`group relative flex items-center gap-3 px-3 py-4 text-left transition-colors duration-200 shrink-0 cursor-pointer ${
+                isSelected ? "text-[#1E232B]" : "text-black/50 hover:text-[#1E232B]"
+              }`}
+            >
+              <Icon
+                className={`w-5 h-5 shrink-0 transition-colors duration-200 ${
+                  isSelected
+                    ? "text-[#1E232B]"
+                    : "text-black/40 group-hover:text-[#1E232B]/75"
                 }`}
-              >
-                {count}
-              </span>
-            )}
-          </button>
-        )
-      })}
+                strokeWidth={1.6}
+              />
+
+              <div className="flex flex-col">
+                <span className="text-sm sm:text-[15px] font-semibold leading-tight tracking-tight">
+                  {category.label}
+                </span>
+                {count !== null && count !== undefined && (
+                  <span className="text-[11px] font-normal text-black/45 mt-0.5">
+                    {count} {count === 1 ? "project" : "projects"}
+                  </span>
+                )}
+              </div>
+
+              {isSelected && (
+                <motion.span
+                  layoutId="projectFilterUnderline"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute inset-x-0 -bottom-px h-[2.5px] bg-[#C88D32] rounded-full"
+                />
+              )}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
