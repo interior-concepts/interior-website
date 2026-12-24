@@ -47,6 +47,7 @@ import {
   Maximize2,
   Calendar,
   Users,
+  PencilRuler,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -148,6 +149,7 @@ export default function AdminSettingsPage() {
   const [uploadProgress, setUploadProgress] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const modalMultipleFileInputRef = useRef<HTMLInputElement>(null)
+  const planningFileInputRef = useRef<HTMLInputElement>(null)
   const bannerFileInputRef = useRef<HTMLInputElement>(null)
   const heroFileInputRef = useRef<HTMLInputElement>(null)
 
@@ -155,8 +157,10 @@ export default function AdminSettingsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingProject, setEditingProject] = useState<Project | null>(null)
   const [isModalUploading, setIsModalUploading] = useState(false)
+  const [isPlanningUploading, setIsPlanningUploading] = useState(false)
   const [isBannerUploading, setIsBannerUploading] = useState(false)
   const [manualPhotoUrl, setManualPhotoUrl] = useState("")
+  const [manualPlanningUrl, setManualPlanningUrl] = useState("")
 
   // ── Hero Image state ──────────────────────────────────────────────────────
   const [heroImages, setHeroImages] = useState<HeroImageRecord[]>([])
@@ -208,6 +212,7 @@ export default function AdminSettingsPage() {
     sqft: string
     image: string
     galleryImages: string[]
+    planningImages: string[]
     timelineAgreement: string
     timelineStart: string
     timelineSixtyPercent: string
@@ -228,6 +233,7 @@ export default function AdminSettingsPage() {
     sqft: "",
     image: "",
     galleryImages: [],
+    planningImages: [],
     timelineAgreement: "",
     timelineStart: "",
     timelineSixtyPercent: "",
@@ -706,6 +712,71 @@ export default function AdminSettingsPage() {
     }
   }
 
+  // Upload one or more 2D drawings / floor plans to Vercel Blob
+  const handlePlanningFilesUpload = async (files: FileList | File[]) => {
+    if (!files || files.length === 0) return
+
+    setIsPlanningUploading(true)
+    setUploadProgress(`Uploading ${files.length} planning image(s) to Vercel Blob...`)
+
+    try {
+      const uploadPromises = Array.from(files).map(async (file) => {
+        const data = new FormData()
+        data.append("file", file)
+        data.append("category", "planning")
+        data.append("title", file.name)
+        const res = await fetch("/api/upload", {
+          method: "POST",
+          body: data,
+        })
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}))
+          throw new Error(errBody.error || `Failed to upload ${file.name}`)
+        }
+        return (await res.json()) as { url: string }
+      })
+
+      const results = await Promise.all(uploadPromises)
+      const newUrls = results.map((r) => r.url).filter(Boolean)
+
+      if (newUrls.length > 0) {
+        setFormData((prev) => ({
+          ...prev,
+          planningImages: [...prev.planningImages, ...newUrls],
+        }))
+        setSuccessMsg(`Successfully uploaded ${newUrls.length} planning image(s)!`)
+        fetchBlobs()
+      }
+    } catch (err: any) {
+      console.error("Planning upload error:", err)
+      setErrorMsg(err.message || "Failed uploading planning images to Blob store.")
+    } finally {
+      setIsPlanningUploading(false)
+      setUploadProgress(null)
+      setTimeout(() => setSuccessMsg(""), 5000)
+      setTimeout(() => setErrorMsg(""), 6000)
+    }
+  }
+
+  const handleAddManualPlanningImage = () => {
+    if (!manualPlanningUrl.trim()) return
+    const url = manualPlanningUrl.trim()
+    setFormData((prev) => ({
+      ...prev,
+      planningImages: prev.planningImages.includes(url)
+        ? prev.planningImages
+        : [...prev.planningImages, url],
+    }))
+    setManualPlanningUrl("")
+  }
+
+  const handleRemovePlanningImage = (urlToRemove: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      planningImages: prev.planningImages.filter((u) => u !== urlToRemove),
+    }))
+  }
+
   const handleBlobSingleFileUpload = async (file: File) => {
     if (!file) return
 
@@ -782,6 +853,7 @@ export default function AdminSettingsPage() {
       sqft: "",
       image: "",
       galleryImages: [],
+      planningImages: [],
       timelineAgreement: "",
       timelineStart: "",
       timelineSixtyPercent: "",
@@ -795,6 +867,7 @@ export default function AdminSettingsPage() {
       featured: false,
     })
     setManualPhotoUrl("")
+    setManualPlanningUrl("")
     setIsModalOpen(true)
   }
 
@@ -813,6 +886,7 @@ export default function AdminSettingsPage() {
       sqft: proj.sqft || "",
       image: proj.image,
       galleryImages: gallery,
+      planningImages: proj.planningImages || [],
       timelineAgreement: proj.timelineAgreement || "",
       timelineStart: proj.timelineStart || "",
       timelineSixtyPercent: proj.timelineSixtyPercent || "",
@@ -826,6 +900,7 @@ export default function AdminSettingsPage() {
       featured: !!proj.featured,
     })
     setManualPhotoUrl("")
+    setManualPlanningUrl("")
     setIsModalOpen(true)
   }
 
@@ -890,6 +965,7 @@ export default function AdminSettingsPage() {
         sqft: formData.sqft,
         image: mainCover,
         galleryImages: fullGallery,
+        planningImages: formData.planningImages,
         timelineAgreement: formData.timelineAgreement,
         timelineStart: formData.timelineStart,
         timelineSixtyPercent: formData.timelineSixtyPercent,
@@ -1363,6 +1439,7 @@ export default function AdminSettingsPage() {
                     ? [project.image]
                     : []
                 const photoCount = gallery.length
+                const planning = project.planningImages || []
                 const bannerUrl = project.bannerImage || project.image || "/placeholder.svg"
                 const timelineFilled = [
                   { label: "Agreement", val: project.timelineAgreement },
@@ -1453,6 +1530,42 @@ export default function AdminSettingsPage() {
                                 </div>
                               ))}
                             </div>
+                          )}
+                        </div>
+
+                        {/* 5b. Planning Images (2D Drawings & Floor Plans) */}
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-[11px] text-brand-slate-light font-semibold uppercase tracking-wider">
+                            <span className="flex items-center gap-1.5">
+                              <PencilRuler className="w-3.5 h-3.5" />
+                              Planning Images
+                            </span>
+                            <span>{planning.length} Total</span>
+                          </div>
+                          {planning.length > 0 ? (
+                            <div className="grid grid-cols-4 gap-1.5">
+                              {planning.slice(0, 4).map((img, i) => (
+                                <div
+                                  key={`${img}-${i}`}
+                                  className="relative aspect-[4/3] rounded-lg overflow-hidden border border-white/15 bg-white"
+                                >
+                                  <Image
+                                    src={img}
+                                    alt={`Plan ${i + 1}`}
+                                    fill
+                                    className="object-contain p-0.5"
+                                    unoptimized
+                                  />
+                                  {i === 3 && planning.length > 4 && (
+                                    <div className="absolute inset-0 bg-black/75 flex items-center justify-center text-[10px] font-bold text-white">
+                                      +{planning.length - 4}
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="text-[10px] text-white/40">No 2D plans uploaded</p>
                           )}
                         </div>
 
@@ -2414,11 +2527,125 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
 
-              {/* 6. PROJECT TIMELINE */}
+              {/* 6. PLANNING IMAGES (2D DRAWINGS & FLOOR PLANS) */}
+              <div className="space-y-4 p-6 bg-black/40 border border-white/10 rounded-2xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <label className="block text-sm font-semibold text-white uppercase tracking-wider">
+                      6. Planning Images (2D Drawings &amp; Floor Plans)
+                    </label>
+                    <p className="text-xs text-white/60 font-light mt-0.5">
+                      Upload 2D house drawings / floor plans. They appear in the &quot;Planning Images&quot; section on the project page.
+                    </p>
+                  </div>
+
+                  <input
+                    type="file"
+                    ref={planningFileInputRef}
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files.length > 0) {
+                        handlePlanningFilesUpload(e.target.files)
+                      }
+                      e.target.value = ""
+                    }}
+                  />
+
+                  <Button
+                    type="button"
+                    onClick={() => planningFileInputRef.current?.click()}
+                    disabled={isPlanningUploading}
+                    className="bg-brand-slate hover:bg-brand-slate text-white font-medium text-xs px-5 py-3 rounded-full shrink-0 transition-all shadow-md flex items-center gap-2"
+                  >
+                    {isPlanningUploading ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        Uploading Plans...
+                      </>
+                    ) : (
+                      <>
+                        <CloudUpload className="w-3.5 h-3.5" />
+                        Upload Planning Images
+                      </>
+                    )}
+                  </Button>
+                </div>
+
+                {/* Manual URL input */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+                  <input
+                    type="text"
+                    value={manualPlanningUrl}
+                    onChange={(e) => setManualPlanningUrl(e.target.value)}
+                    placeholder="Or paste 2D drawing / plan image URL manually..."
+                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-white/30 focus:outline-none focus:border-brand-slate-medium"
+                  />
+                  <Button
+                    type="button"
+                    onClick={handleAddManualPlanningImage}
+                    className="bg-white/10 text-white hover:bg-white/20 font-medium text-xs px-4 py-2.5 rounded-xl transition-all"
+                  >
+                    Add URL
+                  </Button>
+                </div>
+
+                {/* Attached Planning Images */}
+                <div className="pt-2">
+                  <span className="text-xs uppercase tracking-wider text-brand-slate-light font-semibold block mb-3">
+                    Attached Planning Images ({formData.planningImages.length})
+                  </span>
+
+                  {formData.planningImages.length === 0 ? (
+                    <div className="p-6 text-center border border-dashed border-white/15 rounded-xl text-white/40 text-xs font-light">
+                      No planning images attached. Upload 2D floor plans or drawings above.
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                      {formData.planningImages.map((imgUrl, index) => (
+                        <div
+                          key={`${imgUrl}-${index}`}
+                          className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/10 bg-white group"
+                        >
+                          <Image
+                            src={imgUrl}
+                            alt={`Planning image ${index + 1}`}
+                            fill
+                            className="object-contain p-1.5"
+                            unoptimized
+                          />
+                          <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-1.5 p-1.5 transition-opacity">
+                            <a
+                              href={imgUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="w-full bg-white/15 text-white font-medium text-[10px] py-1 rounded-full hover:bg-white/25 transition-all flex items-center justify-center gap-1"
+                            >
+                              <ExternalLink className="w-3 h-3" />
+                              View
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => handleRemovePlanningImage(imgUrl)}
+                              className="w-full bg-red-600/90 text-white font-medium text-[10px] py-1 rounded-full hover:bg-red-600 transition-all flex items-center justify-center gap-1"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 7. PROJECT TIMELINE */}
               <div className="space-y-4 p-6 bg-black/40 border border-white/10 rounded-2xl">
                 <div>
                   <label className="block text-sm font-semibold text-white uppercase tracking-wider">
-                    6. Project Timeline
+                    7. Project Timeline
                   </label>
                   <p className="text-xs text-white/60 font-light mt-0.5">
                     Agreement — Start — 60 Percent Work — End — Handover Ceremony
@@ -2489,10 +2716,10 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
 
-              {/* 7. TEAM WORKED ON THIS PROJECT */}
+              {/* 8. TEAM WORKED ON THIS PROJECT */}
               <div>
                 <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
-                  7. Team Worked on This Project (Comma separated)
+                  8. Team Worked on This Project (Comma separated)
                 </label>
                 <input
                   type="text"
@@ -2503,11 +2730,11 @@ export default function AdminSettingsPage() {
                 />
               </div>
 
-              {/* 8. PROJECT DESCRIPTION */}
+              {/* 9. PROJECT DESCRIPTION */}
               <div className="space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
-                    8. Project Description — Short Summary *
+                    9. Project Description — Short Summary *
                   </label>
                   <textarea
                     required

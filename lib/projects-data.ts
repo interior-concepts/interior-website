@@ -6,6 +6,7 @@ export interface Project {
   image: string
   bannerImage?: string | null
   galleryImages?: string[]
+  planningImages?: string[]
   description: string
   fullDescription?: string | null
   clientName?: string | null

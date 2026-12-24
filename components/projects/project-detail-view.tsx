@@ -27,6 +27,7 @@ import {
   KeyRound,
   Pause,
   Play,
+  PencilRuler,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Project } from "@/lib/projects-data"
@@ -67,6 +68,7 @@ function formatSqft(sqft?: string | null): string {
 export function ProjectDetailView({ project }: ProjectDetailViewProps) {
   const [showAllImages, setShowAllImages] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const [planningLightboxIndex, setPlanningLightboxIndex] = useState<number | null>(null)
   const [activeSlide, setActiveSlide] = useState(0)
   const [isPlaying, setIsPlaying] = useState(true)
 
@@ -78,6 +80,8 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
       : project.image
       ? [project.image]
       : []
+
+  const planningImages = project.planningImages || []
 
   // Build deduplicated reel slides for the cinematic hero
   const heroSlides = useMemo(() => {
@@ -146,6 +150,16 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
   const prevLightbox = () => {
     if (lightboxIndex === null || allImages.length === 0) return
     setLightboxIndex((lightboxIndex - 1 + allImages.length) % allImages.length)
+  }
+
+  const nextPlanningLightbox = () => {
+    if (planningLightboxIndex === null || planningImages.length === 0) return
+    setPlanningLightboxIndex((planningLightboxIndex + 1) % planningImages.length)
+  }
+
+  const prevPlanningLightbox = () => {
+    if (planningLightboxIndex === null || planningImages.length === 0) return
+    setPlanningLightboxIndex((planningLightboxIndex - 1 + planningImages.length) % planningImages.length)
   }
 
   const currentMotion = KEN_BURNS_VARIANTS[activeSlide % KEN_BURNS_VARIANTS.length]
@@ -423,6 +437,56 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           )}
         </section>
 
+        {/* 5b. PLANNING IMAGES (2D DRAWINGS & FLOOR PLANS) */}
+        {planningImages.length > 0 && (
+          <section className="space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-brand-slate-light pb-4">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-slate/70 mb-2">
+                  <PencilRuler className="w-4 h-4" />
+                  2D Drawings &amp; Floor Plans
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light text-brand-slate">
+                  Planning Images
+                </h2>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-brand-slate-light/50 border border-brand-slate-medium/40 px-4 py-1.5 text-xs font-semibold text-brand-slate self-start sm:self-auto">
+                <PencilRuler className="w-3.5 h-3.5" />
+                <span>
+                  {planningImages.length} {planningImages.length === 1 ? "Plan" : "Plans"}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {planningImages.map((imgUrl, idx) => (
+                <motion.div
+                  key={`${imgUrl}-${idx}`}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: (idx % 4) * 0.05 }}
+                  onClick={() => setPlanningLightboxIndex(idx)}
+                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-brand-slate-light bg-white cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300"
+                >
+                  <Image
+                    src={imgUrl}
+                    alt={`${project.title} - Planning drawing ${idx + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-contain p-3 group-hover:scale-[1.02] transition-transform duration-500"
+                    unoptimized
+                  />
+                  <div className="absolute inset-0 bg-brand-slate/0 group-hover:bg-brand-slate/15 transition-colors flex items-end justify-between p-4 opacity-0 group-hover:opacity-100">
+                    <span className="rounded-full bg-brand-white/95 px-3 py-1 text-xs font-semibold text-brand-slate shadow">
+                      Plan {idx + 1} of {planningImages.length}
+                    </span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* 6. PROJECT TIMELINE (Agreement - Start - 60 Percent Work - End - Handover Ceremony) */}
         <section className="rounded-3xl bg-brand-slate text-brand-white p-8 sm:p-12 space-y-10 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-5">
@@ -627,6 +691,66 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
             />
             <div className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-4 py-1.5 text-xs font-semibold text-white">
               {lightboxIndex + 1} / {allImages.length}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lightbox Modal for Planning Images (2D Drawings) */}
+      {planningLightboxIndex !== null && planningImages[planningLightboxIndex] && (
+        <div
+          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
+          onClick={() => setPlanningLightboxIndex(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setPlanningLightboxIndex(null)}
+            className="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
+            aria-label="Close planning image viewer"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          {planningImages.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  prevPlanningLightbox()
+                }}
+                className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
+                aria-label="Previous planning image"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  nextPlanningLightbox()
+                }}
+                className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
+                aria-label="Next planning image"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </>
+          )}
+
+          <div
+            className="relative w-full max-w-5xl h-[80vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={planningImages[planningLightboxIndex]}
+              alt={`${project.title} - Planning drawing ${planningLightboxIndex + 1}`}
+              fill
+              className="object-contain"
+              unoptimized
+            />
+            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-4 py-1.5 text-xs font-semibold text-white">
+              Plan {planningLightboxIndex + 1} / {planningImages.length}
             </div>
           </div>
         </div>
